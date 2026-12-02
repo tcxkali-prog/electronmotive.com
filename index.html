@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electron Motive | EMX Power Commissioning</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0d0d0d;
+            --logo-green-dark: #063b19;
+            --logo-green-mid: #147a38;
+            --logo-green-bright: #34d366;
+            --metallic-gray: linear-gradient(180deg, #ffffff 0%, #d4d8dc 45%, #8a9199 55%, #cfd4d8 100%);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: #c8cdd2;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        header {
+            text-align: center;
+            padding: 60px 20px 50px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .logo-container img {
+            max-width: 340px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 25px;
+            display: block;
+            filter: drop-shadow(0 0 16px rgba(52, 211, 102, 0.2));
+        }
+        .metallic-text {
+            background: var(--metallic-gray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: #c8cdd2;
+        }
+        .hero-headline {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            max-width: 750px;
+            margin: 0 auto 16px;
+            line-height: 1.35;
+        }
+        .metallic-line {
+            display: block;
+            background: var(--metallic-gray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: #c8cdd2;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            max-width: 680px;
+            margin: 0 auto 35px;
+            background: var(--metallic-gray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: #c8cdd2;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #0d5225 0%, #052911 50%, #0a421d 100%);
+            border: 1.5px solid var(--logo-green-bright);
+            box-shadow: 0 0 12px rgba(52, 211, 102, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .cta-btn span {
+            background: var(--metallic-gray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: #e6f7ec;
+        }
+        .cta-btn:hover {
+            background: linear-gradient(180deg, #167d39 0%, #0a471f 50%, #126b30 100%);
+            box-shadow: 0 0 18px rgba(52, 211, 102, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #1a1a1a;
+            text-align: center;
+        }
+        h2 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 30px;
+            background: linear-gradient(180deg, #52e87d 0%, #147a38 55%, #2bc458 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: var(--logo-green-bright);
+        }
+        .scope-box {
+            background-color: var(--card-bg);
+            border: 1px solid #1c2e22;
+            padding: 35px 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.9;
+            text-align: center;
+        }
+        .pipe {
+            color: var(--logo-green-bright);
+            -webkit-text-fill-color: var(--logo-green-bright);
+            text-shadow: 0 0 8px rgba(52, 211, 102, 0.4);
+            font-weight: 700;
+            margin: 0 12px;
+        }
+        .contact-box {
+            text-align: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--logo-green-mid);
+            box-shadow: 0 0 15px rgba(20, 122, 56, 0.15);
+            padding: 40px 20px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        .contact-box a {
+            background: linear-gradient(180deg, #52e87d 0%, #147a38 60%, #2bc458 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 100% 1.6em;
+            color: var(--logo-green-bright);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .contact-box a:hover {
+            filter: brightness(1.2);
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="emx-logo.png" alt="EMX Power Commissioning Logo">
+            </div>
+            <h1 class="hero-headline">
+                <span class="metallic-line">Project Completion Assurance</span>
+                <span class="metallic-line">Operational Delivery</span>
+            </h1>
+            <p class="tagline">Commissioning and Startup execution bridge from construction completion to commercial operations across power plants, data centers, utilities, and critical infrastructure.</p>
+            <a href="mailto:deployment@electronmotive.com" class="cta-btn"><span>Request Scope &amp; Availability</span></a>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>Core Capabilities</h2>
+            <div class="scope-box">
+                <span class="metallic-text">Construction phase system level completion assurance</span> <span class="pipe">|</span>
+                <span class="metallic-text">QA/QC contract requirements for selected scope</span> <span class="pipe">|</span>
+                <span class="metallic-text">Specialty pre-commissioning services management</span> <span class="pipe">|</span>
+                <span class="metallic-text">OEM coordination and oversight</span> <span class="pipe">|</span>
+                <span class="metallic-text">Field execution of base mechanical and electrical commissioning scope</span> <span class="pipe">|</span>
+                <span class="metallic-text">Coordination &amp; performance of initial startup operations</span> <span class="pipe">|</span>
+                <span class="metallic-text">Facilitation of acceptance testing</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="contact-box">
+                <span class="metallic-text">Houston, TX</span> <span class="pipe">|</span> <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="metallic-text">&copy; 2026 Electron Motive LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
