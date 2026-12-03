@@ -3,187 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electron Motive | EMX Power &amp; Infrastructure</title>
+    <title>EMX | Electron Motive LLC — Power Commissioning</title>
     <style>
         :root {
-            --bg-color: #050505;
-            --card-bg: #0d0d0d;
-            --logo-green-dark: #063b19;
-            --logo-green-mid: #147a38;
-            --logo-green-bright: #34d366;
-            --metallic-gray: linear-gradient(180deg, #ffffff 0%, #d4d8dc 45%, #8a9199 55%, #cfd4d8 100%);
-            --metallic-green: linear-gradient(180deg, #52e87d 0%, #147a38 55%, #2bc458 100%);
+            --bg-obsidian: #050505;
+            --surface-dark: #0c0d0e;
+            --border-subtle: #1e2226;
+            --accent-green: #34d366;
+            --accent-green-dim: rgba(52, 211, 102, 0.12);
+            --text-primary: #e5e7eb;
+            --text-metallic: #9ca3af;
+            --text-muted: #6b7280;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
         }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-        body {
-            background-color: var(--bg-color);
-            color: #c8cdd2;
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
             line-height: 1.6;
-            text-align: center;
+            -webkit-font-smoothing: antialiased;
         }
+
+        body {
+            background-color: var(--bg-obsidian);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
         .container {
-            max-width: 1000px;
+            width: 100%;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 0 20px;
-            text-align: center;
+            padding: 0 24px;
         }
+
+        /* Header & Lockup */
         header {
-            text-align: center;
-            padding: 60px 20px 50px;
-            border-bottom: 1px solid #1a1a1a;
+            border-bottom: 1px solid var(--border-subtle);
+            background-color: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        .brand-top {
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 6px;
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 84px;
+            gap: 24px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 44px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 28px;
+            background-color: var(--border-subtle);
+        }
+
+        .brand-descriptor {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
+            color: var(--text-metallic);
+        }
+
+        .brand-descriptor span {
+            color: var(--accent-green);
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .header-nav a {
+            color: var(--text-metallic);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.15s ease;
+        }
+
+        .header-nav a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 96px 0 80px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            max-width: 840px;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: 1.15rem;
+            color: var(--text-metallic);
+            max-width: 680px;
+            margin-bottom: 40px;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            padding: 13px 26px;
+            background-color: var(--accent-green);
+            color: #050505;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #f3f4f6;
             margin-bottom: 14px;
         }
-        .logo-container img {
-            max-width: 440px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 28px;
+
+        .section-desc {
+            color: var(--text-metallic);
+            max-width: 660px;
+            font-size: 1.02rem;
+        }
+
+        /* Grid Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            padding: 32px 28px;
+            border-radius: 4px;
+            transition: border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(52, 211, 102, 0.45);
+        }
+
+        .card-index {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            margin-bottom: 16px;
             display: block;
-            image-rendering: -webkit-optimize-contrast;
-            filter: drop-shadow(0 0 16px rgba(52, 211, 102, 0.25));
         }
-        .metallic-text {
-            background: var(--metallic-gray);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: #c8cdd2;
-        }
-        .hero-headline {
-            font-size: 1.85rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            max-width: 750px;
-            margin: 0 auto 16px;
-            line-height: 1.35;
-        }
-        .metallic-line {
-            display: block;
-            background: var(--metallic-gray);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: #c8cdd2;
-        }
-        .tagline {
-            font-size: 1.1rem;
-            font-weight: 500;
-            max-width: 680px;
-            margin: 0 auto 35px;
-            background: var(--metallic-gray);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: #c8cdd2;
-        }
-        .cta-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #0d5225 0%, #052911 50%, #0a421d 100%);
-            border: 1.5px solid var(--logo-green-bright);
-            box-shadow: 0 0 12px rgba(52, 211, 102, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            padding: 12px 28px;
-            font-size: 1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-        .cta-btn span {
-            background: var(--metallic-gray);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: #e6f7ec;
-        }
-        .cta-btn:hover {
-            background: linear-gradient(180deg, #167d39 0%, #0a471f 50%, #126b30 100%);
-            box-shadow: 0 0 18px rgba(52, 211, 102, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-        section {
-            padding: 60px 0;
-            border-bottom: 1px solid #1a1a1a;
-            text-align: center;
-        }
-        h2 {
-            font-size: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 30px;
-            background: var(--metallic-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: var(--logo-green-bright);
-        }
-        .scope-box {
-            background-color: var(--card-bg);
-            border: 1px solid #1c2e22;
-            padding: 35px 30px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            line-height: 1.9;
-            text-align: center;
-        }
-        .scope-row {
-            margin-bottom: 0.75rem;
-            line-height: 1.8;
-        }
-        .scope-row:last-child {
-            margin-bottom: 0;
-        }
-        .pipe {
-            color: var(--logo-green-bright);
-            -webkit-text-fill-color: var(--logo-green-bright);
-            text-shadow: 0 0 8px rgba(52, 211, 102, 0.4);
-            font-weight: 700;
-            margin: 0 12px;
-        }
-        .contact-box {
-            text-align: center;
-            background-color: var(--card-bg);
-            border: 1px solid var(--logo-green-mid);
-            box-shadow: 0 0 15px rgba(20, 122, 56, 0.15);
-            padding: 40px 20px;
+
+        .card h3 {
             font-size: 1.15rem;
             font-weight: 600;
+            color: #f9fafb;
+            margin-bottom: 12px;
         }
-        .contact-box a {
-            background: linear-gradient(180deg, #52e87d 0%, #147a38 60%, #2bc458 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: var(--logo-green-bright);
-            text-decoration: none;
+
+        .card p {
+            color: var(--text-metallic);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Vector Analytics Strip */
+        .vector-panel {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-green);
+            padding: 36px;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .vector-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .metric-box {
+            background-color: var(--bg-obsidian);
+            border: 1px solid var(--border-subtle);
+            padding: 18px;
+            border-radius: 3px;
+        }
+
+        .metric-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 1.15rem;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Capabilities List */
+        .cap-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 32px;
+        }
+
+        .cap-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        .cap-marker {
+            color: var(--accent-green);
+            font-family: var(--font-mono);
             font-weight: 700;
+            line-height: 1.5;
         }
-        .contact-box a:hover {
-            filter: brightness(1.2);
-        }
+
+        /* Footer */
         footer {
-            text-align: center;
-            padding: 30px 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
+            margin-top: auto;
+            padding: 56px 0 40px;
+            background-color: var(--bg-obsidian);
         }
-        @media (max-width: 768px) {
-            .scope-row .pipe {
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 32px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .footer-brand {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #f3f4f6;
+            margin-bottom: 8px;
+        }
+
+        .footer-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-contact {
+            text-align: right;
+        }
+
+        .footer-contact a {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--accent-green);
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+
+        .footer-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-location {
+            font-size: 0.88rem;
+            color: var(--text-metallic);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .grid-3, .vector-panel {
+                grid-template-columns: 1fr;
+            }
+            .header-nav {
                 display: none;
             }
-            .scope-row .metallic-text {
-                display: block;
-                margin-bottom: 6px;
+        }
+
+        @media (max-width: 680px) {
+            .grid-2, .cap-list, .vector-metrics {
+                grid-template-columns: 1fr;
+            }
+            .footer-contact {
+                text-align: left;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .brand-divider, .brand-descriptor {
+                display: none;
             }
         }
     </style>
@@ -191,56 +436,184 @@
 <body>
 
     <header>
-        <div class="container">
-            <div class="brand-top metallic-text">ELECTRON MOTIVE X</div>
-            <div class="logo-container">
-                <img id="emx-logo" src="emx-logo-transparent.png" alt="EMX Power - Infrastructure Logo">
-            </div>
-            <h1 class="hero-headline">
-                <span class="metallic-line">Project Completion Assurance</span>
-                <span class="metallic-line">Operational Delivery</span>
-            </h1>
-            <p class="tagline">Commissioning and Startup execution bridge from construction completion to commercial operations across power plants, data centers, utilities, and critical infrastructure.</p>
-            <a href="mailto:deployment@electronmotive.com" class="cta-btn"><span>Request Scope &amp; Availability</span></a>
+        <div class="container header-inner">
+            <a href="#" class="brand-lockup">
+                <img src="emx-logo-transparent.png" alt="EMX Electron Motive" class="brand-logo">
+                <div class="brand-divider"></div>
+                <div class="brand-descriptor">Power <span>—</span> Commissioning</div>
+            </a>
+            <nav class="header-nav">
+                <a href="#assurance">Delivery</a>
+                <a href="#analytics">Vector Analytics</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#contact">Deploy</a>
+            </nav>
         </div>
     </header>
 
-    <section>
-        <div class="container">
-            <h2>Project Vector Analytics</h2>
-            <div class="scope-box">
-                <div class="scope-row">
-                    <span class="metallic-text">Zero-Cloud Data Sovereignty</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Anchor Baseline Visibility</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Dynamic Progress Drift</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Custom Parameter Modeling</span>
-                </div>
-                <div class="scope-row">
-                    <span class="metallic-text">Compounding Monte Carlo Scenarios</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Predictive Mitigation &amp; Move-Left Execution</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Criticality-Indexed Completion &amp; Delay Value</span> <span class="pipe">|</span>
-                    <span class="metallic-text">Criticality Shift Analysis</span>
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Electron Motive LLC // Utility &amp; Industrial Generation</span>
+                <h1>Project Completion Assurance and Operational Delivery</h1>
+                <p class="hero-lead">
+                    In the future we need tons of power. We deliver that part of the future. EMX embeds field-hardened commissioning and startup leadership directly into EPC-built simple-cycle, combined-cycle, and cogeneration facilities—taking iron from mechanical completion to grid-synchronized commercial operation.
+                </p>
+                <div class="hero-actions">
+                    <a href="mailto:deployment@electronmotive.com" class="btn-primary">Initiate Deployment</a>
+                    <a href="#capabilities" class="btn-secondary">Field Scope &amp; Systems</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section>
+        <section id="assurance">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">01 // Execution Discipline</span>
+                    <h2 class="section-title">Zero-Friction Transition from Construction to COD</h2>
+                    <p class="section-desc">
+                        Construction ends when bulk commodities are installed; generation begins when systems are energized, flushed, tuned, and proven under load.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="card-index">SYS // 01</span>
+                        <h3>System-Based Turnover</h3>
+                        <p>
+                            Converting area-driven construction progress into priority startup packages. Walkdowns, punchlist classification, and LOTO boundary control built around critical-path energization.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <span class="card-index">SYS // 02</span>
+                        <h3>Centerline &amp; Pre-Commissioning</h3>
+                        <p>
+                            Lube oil flushes, chemical cleaning, steam blows, hydro-testing, and loop checks executed to OEM tolerances before first fire or steam admission.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <span class="card-index">SYS // 03</span>
+                        <h3>First Fire to Performance Test</h3>
+                        <p>
+                            Full-load synchronization, emissions compliance tuning, and ASME PTC performance test oversight through final handover to plant O&amp;M.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">02 // Schedule &amp; Readiness Telemetry</span>
+                    <h2 class="section-title">Project Phase Vector Analytics</h2>
+                    <p class="section-desc">
+                        Real-time tracking of subsystem readiness, punchlist burn-down velocity, and critical-path dependencies so schedule drift is corrected weeks before synchronization.
+                    </p>
+                </div>
+
+                <div class="vector-panel">
+                    <div>
+                        <h3 style="font-size: 1.25rem; color: #f9fafb; margin-bottom: 14px;">Deterministic Critical-Path Control</h3>
+                        <p style="color: var(--text-metallic); font-size: 0.96rem; margin-bottom: 16px;">
+                            Traditional construction schedules hide commissioning bottlenecks until the final 90 days. EMX maps every pipe spool, cable termination, and instrument loop to its parent commissioning system, quantifying readiness by velocity rather than percent-complete estimates.
+                        </p>
+                        <p style="color: var(--text-metallic); font-size: 0.96rem;">
+                            Clear daily metrics for EPC executives, lenders, and owner representatives—no bloated slide decks.
+                        </p>
+                    </div>
+                    <div class="vector-metrics">
+                        <div class="metric-box">
+                            <div class="metric-label">Boundary Control</div>
+                            <div class="metric-value">100% LOTO</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-label">Turnover Unit</div>
+                            <div class="metric-value">SUBSYSTEM</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-label">Readiness Gate</div>
+                            <div class="metric-value">MC &rarr; RFSU</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-label">Execution Model</div>
+                            <div class="metric-value">FIELD-DIRECT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="capabilities">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">03 // Field Deployment</span>
+                    <h2 class="section-title">On-Site Capabilities</h2>
+                    <p class="section-desc">
+                        Targeted commissioning teams and technical leadership scaled to project phase and prime-mover architecture.
+                    </p>
+                </div>
+
+                <ul class="cap-list">
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Lead Startup &amp; Commissioning Management</strong> — Full site authority from early turnover planning through commercial operation.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Combustion &amp; Steam Turbine Centerline</strong> — Heavy-frame gas turbines, aeroderivatives, HRSGs, and condensing/extraction steam turbines.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Electrical &amp; Protection Energization</strong> — Switchyard backfeed, generator step-up transformers, medium-voltage switchgear, and relay testing.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Controls &amp; DCS/PLC Integration</strong> — Loop checkout, logic verification, cause-and-effect interlock testing, and alarm rationalization.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Balance of Plant &amp; Refinery Cogeneration</strong> — High-pressure steam headers, demineralized water treatment, fuel gas conditioning, and cooling loops.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div>
+                            <strong>Peaker Recommissioning &amp; Cold-Weather Retrofits</strong> — Restart of mothballed assets, independent scope/cost validation, and sub-zero ambient starting systems.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
         <div class="container">
-            <h2>On Site Capabilities</h2>
-            <div class="scope-box">
-                <span class="metallic-text">Construction phase system level completion assurance</span> <span class="pipe">|</span>
-                <span class="metallic-text">QA/QC contract requirements for selected scope</span> <span class="pipe">|</span>
-                <span class="metallic-text">Specialty pre-commissioning services management</span> <span class="pipe">|</span>
-                <span class="metallic-text">OEM coordination and oversight</span> <span class="pipe">|</span>
-                <span class="metallic-text">Field execution of base mechanical and electrical commissioning scope</span> <span class="pipe">|</span>
-                <span class="metallic-text">Coordination &amp; performance of initial startup operations</span> <span class="pipe">|</span>
-                <span class="metallic-text">Facilitation of acceptance testing</span>
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Electron Motive LLC (EMX)</div>
+                    <div class="footer-sub">Power Commissioning &amp; Operational Delivery</div>
+                </div>
+                <div class="footer-contact">
+                    <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a>
+                    <div class="footer-location">Houston, Texas</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 Electron Motive LLC. All rights reserved.</div>
+                <div>Built for utility-scale &amp; industrial generation.</div>
             </div>
         </div>
-    </section>
+    </footer>
 
-    <section>
-        <div class="container">
-            <div class="contact-box">
-                <span class="metallic-text">Houston, TX</span> <span class="pipe">|</span> <a href="mailto:deployment@electronmotive.com">deployment@
+</body>
+</html>
