@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electron Motive | EMX Power Commissioning</title>
+    <title>Electron Motive | EMX Power &amp; Infrastructure</title>
     <style>
         :root {
             --bg-color: #050505;
@@ -12,6 +12,7 @@
             --logo-green-mid: #147a38;
             --logo-green-bright: #34d366;
             --metallic-gray: linear-gradient(180deg, #ffffff 0%, #d4d8dc 45%, #8a9199 55%, #cfd4d8 100%);
+            --metallic-green: linear-gradient(180deg, #52e87d 0%, #147a38 55%, #2bc458 100%);
         }
         * {
             box-sizing: border-box;
@@ -60,12 +61,15 @@
             margin-bottom: 8px;
         }
         .brand-sub {
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.95rem;
+            font-weight: 700;
             letter-spacing: 5px;
             text-transform: uppercase;
+            background: var(--metallic-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 100% 1.6em;
             color: var(--logo-green-bright);
-            -webkit-text-fill-color: var(--logo-green-bright);
         }
         .metallic-text {
             background: var(--metallic-gray);
@@ -135,7 +139,7 @@
             text-transform: uppercase;
             letter-spacing: 1.5px;
             margin-bottom: 30px;
-            background: linear-gradient(180deg, #52e87d 0%, #147a38 55%, #2bc458 100%);
+            background: var(--metallic-green);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-size: 100% 1.6em;
@@ -209,7 +213,7 @@
             <div class="brand-lockup">
                 <div class="brand-top metallic-text">ELECTRON MOTIVE</div>
                 <div class="brand-main">EMX</div>
-                <div class="brand-sub metallic-text">POWER &nbsp; COMMISSIONING</div>
+                <div class="brand-sub">POWER &amp; INFRASTRUCTURE</div>
             </div>
             <h1 class="hero-headline">
                 <span class="metallic-line">Project Completion Assurance</span>
@@ -222,7 +226,7 @@
 
     <section>
         <div class="container">
-            <h2>Project Phase Vector Analytics</h2>
+            <h2>Phase Vector Analytics</h2>
             <div class="scope-box">
                 <div class="scope-row">
                     <span class="metallic-text">Zero-Cloud Data Sovereignty</span> <span class="pipe">|</span>
