@@ -37,39 +37,20 @@
             padding: 60px 20px 50px;
             border-bottom: 1px solid #1a1a1a;
         }
-        .brand-lockup {
-            margin: 0 auto 30px;
-            text-align: center;
-            user-select: none;
-        }
         .brand-top {
             font-size: 0.95rem;
             font-weight: 700;
             letter-spacing: 6px;
             text-transform: uppercase;
-            margin-bottom: 4px;
+            margin-bottom: 14px;
         }
-        .brand-main {
-            font-size: 4.5rem;
-            font-weight: 900;
-            letter-spacing: 8px;
-            line-height: 1;
-            background: linear-gradient(180deg, #ffffff 0%, #d4d8dc 48%, #7a828a 52%, #e2e6ea 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 18px rgba(52, 211, 102, 0.25));
-            margin-bottom: 8px;
-        }
-        .brand-sub {
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            background: var(--metallic-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 100% 1.6em;
-            color: var(--logo-green-bright);
+        .logo-container img {
+            max-width: 440px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 28px;
+            display: block;
+            filter: drop-shadow(0 0 16px rgba(52, 211, 102, 0.25));
         }
         .metallic-text {
             background: var(--metallic-gray);
@@ -210,10 +191,9 @@
 
     <header>
         <div class="container">
-            <div class="brand-lockup">
-                <div class="brand-top metallic-text">ELECTRON MOTIVE</div>
-                <div class="brand-main">EMX</div>
-                <div class="brand-sub">POWER &amp; INFRASTRUCTURE</div>
+            <div class="brand-top metallic-text">ELECTRON MOTIVE</div>
+            <div class="logo-container">
+                <img id="emx-logo" src="emx-logo-clean.png" alt="EMX Power - Infrastructure Logo">
             </div>
             <h1 class="hero-headline">
                 <span class="metallic-line">Project Completion Assurance</span>
@@ -226,7 +206,7 @@
 
     <section>
         <div class="container">
-            <h2>Phase Vector Analytics</h2>
+            <h2>Project Phase Vector Analytics</h2>
             <div class="scope-box">
                 <div class="scope-row">
                     <span class="metallic-text">Zero-Cloud Data Sovereignty</span> <span class="pipe">|</span>
@@ -272,6 +252,44 @@
             <p class="metallic-text">&copy; 2026 Electron Motive LLC. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const img = document.getElementById('emx-logo');
+            function removeWhiteBackground() {
+                if (!img.naturalWidth || img.dataset.cleaned) return;
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                ctx.drawImage(img, 0, 0);
+                try {
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imageData.data;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        const whiteness = Math.min(r, g, b);
+                        if (whiteness > 235) {
+                            data[i + 3] = 0;
+                        } else if (whiteness > 195 && Math.abs(r - b) < 25 && g - r < 30) {
+                            data[i + 3] = Math.round(255 * (1 - (whiteness - 195) / 40));
+                        }
+                    }
+                    ctx.putImageData(imageData, 0, 0);
+                    img.dataset.cleaned = 'true';
+                    img.src = canvas.toDataURL('image/png');
+                } catch (e) {
+                    // Fallback if opened via file:// in a browser that restricts local canvas pixel reads
+                    img.style.mixBlendMode = 'screen';
+                }
+            }
+            if (img.complete) {
+                removeWhiteBackground();
+            } else {
+                img.addEventListener('load', removeWhiteBackground);
+            }
+        })();
+    </script>
 
 </body>
 </html>
