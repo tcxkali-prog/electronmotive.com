@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive X LLC — Power Infrastructure</title>
+    <title>EMX | Electron Motive — Archer-Harmonia Capital-Gate Artifact Suite</title>
     <style>
         :root {
             --bg-obsidian: #050505;
@@ -20,7 +20,7 @@
             --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -102,13 +102,13 @@
         .header-nav {
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 24px;
         }
 
         .header-nav a {
             color: var(--text-metallic);
             text-decoration: none;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             transition: color 0.15s ease;
@@ -120,7 +120,7 @@
 
         /* Hero */
         .hero {
-            padding: 92px 0 68px;
+            padding: 96px 0 72px;
             border-bottom: 1px solid var(--border-subtle);
         }
 
@@ -135,11 +135,11 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+            font-size: clamp(2.45rem, 5.2vw, 4.1rem);
             font-weight: 700;
-            line-height: 1.05;
+            line-height: 1.06;
             letter-spacing: -0.025em;
-            max-width: 920px;
+            max-width: 960px;
             margin-bottom: 24px;
             background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 58%, #b4bcc8 100%);
             -webkit-background-clip: text;
@@ -154,9 +154,9 @@
         }
 
         .hero-lead {
-            font-size: 1.16rem;
+            font-size: 1.15rem;
             color: var(--text-metallic);
-            max-width: 760px;
+            max-width: 820px;
             margin-bottom: 36px;
             line-height: 1.65;
         }
@@ -240,16 +240,16 @@
         .mandate-bar {
             background-color: var(--surface-dark);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 48px 0;
+            padding: 52px 0;
         }
 
         .mandate-bar p {
             font-size: clamp(1.3rem, 2.5vw, 1.85rem);
             font-weight: 600;
-            line-height: 1.3;
+            line-height: 1.35;
             letter-spacing: -0.015em;
             color: #f3f4f6;
-            max-width: 940px;
+            max-width: 980px;
         }
 
         .mandate-bar span {
@@ -286,7 +286,7 @@
 
         .section-desc {
             color: var(--text-metallic);
-            max-width: 720px;
+            max-width: 800px;
             font-size: 1.02rem;
             line-height: 1.65;
         }
@@ -321,11 +321,16 @@
 
         .card-metric {
             font-family: var(--font-mono);
-            font-size: 2.1rem;
+            font-size: 2.05rem;
             font-weight: 700;
             color: #ffffff;
             line-height: 1.1;
             margin-bottom: 10px;
+        }
+
+        .card-metric span {
+            color: var(--accent-green);
+            font-size: 1.25rem;
         }
 
         .card h3 {
@@ -349,41 +354,138 @@
             color: var(--text-muted);
         }
 
-        .card-source a {
+        /* Tables & Panels */
+        .data-panel {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-top: 32px;
+        }
+
+        .data-panel-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--surface-elevated);
+        }
+
+        .data-panel-title {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .data-panel-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
             color: var(--accent-green);
-            text-decoration: none;
+            background-color: var(--accent-green-dim);
+            padding: 4px 10px;
+            border-radius: 2px;
+            letter-spacing: 0.06em;
         }
 
-        .card-source a:hover {
-            text-decoration: underline;
+        table.emx-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
         }
 
-        .section-footnote {
-            margin-top: 28px;
-            font-size: 0.94rem;
+        table.emx-table th {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
             color: var(--text-metallic);
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 20px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
         }
 
-        /* Buyer Lanes */
-        .buyer-card {
+        table.emx-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+        }
+
+        table.emx-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.emx-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        .mono-val {
+            font-family: var(--font-mono);
+            white-space: nowrap;
+        }
+
+        .mono-green {
+            font-family: var(--font-mono);
+            color: var(--accent-green);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .gate-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #050505;
+            background-color: var(--accent-green);
+            padding: 3px 9px;
+            border-radius: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Pipeline Steps */
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .pipe-step {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
             border-top: 2px solid var(--accent-green);
-            padding-top: 20px;
+            padding: 24px 22px;
+            border-radius: 4px;
         }
 
-        .buyer-card h3 {
-            font-size: 1.18rem;
-            color: #f9fafb;
-            margin-bottom: 10px;
+        .pipe-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-green);
+            letter-spacing: 0.14em;
+            margin-bottom: 8px;
+            display: block;
         }
 
-        .buyer-card p {
+        .pipe-step h3 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .pipe-step p {
+            font-size: 0.9rem;
             color: var(--text-metallic);
-            font-size: 0.95rem;
         }
 
-        /* Capabilities List */
+        /* Architecture & Canon */
         .cap-list {
             list-style: none;
             display: grid;
@@ -408,145 +510,6 @@
             line-height: 1.5;
         }
 
-        /* OEM Track Record Matrix */
-        .oem-table {
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .oem-row {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 16px 32px;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            align-items: baseline;
-        }
-
-        .oem-frame {
-            font-family: var(--font-mono);
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--accent-green);
-            letter-spacing: 0.03em;
-        }
-
-        .oem-projects {
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .client-roster {
-            margin-top: 32px;
-            padding: 24px;
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 4px;
-        }
-
-        .client-roster h3 {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--accent-green);
-            margin-bottom: 10px;
-        }
-
-        .client-roster p {
-            color: var(--text-metallic);
-            font-size: 0.94rem;
-            line-height: 1.65;
-        }
-
-        /* Principals */
-        .principal-card {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-top: 3px solid var(--accent-green);
-            padding: 36px 32px;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .principal-header {
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 16px;
-            margin-bottom: 4px;
-        }
-
-        .principal-header h3 {
-            font-size: 1.45rem;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .principal-role {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent-green);
-        }
-
-        .principal-card p {
-            color: var(--text-metallic);
-            font-size: 0.96rem;
-            line-height: 1.65;
-        }
-
-        /* 7-Day Diagnostic Wedge */
-        .assessment-box {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-green);
-            padding: 40px;
-            border-radius: 4px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .assessment-box h2 {
-            font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-            color: #ffffff;
-            margin-bottom: 14px;
-            line-height: 1.15;
-        }
-
-        .assessment-box p {
-            color: var(--text-metallic);
-            font-size: 0.98rem;
-            margin-bottom: 18px;
-        }
-
-        .assessment-terms {
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
-            color: var(--accent-green);
-            font-weight: 600;
-            letter-spacing: 0.04em;
-        }
-
-        .assessment-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .assessment-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            font-size: 0.95rem;
-            color: var(--text-primary);
-            line-height: 1.55;
-        }
-
         /* CTA & Footer */
         .cta-band {
             padding: 80px 0 64px;
@@ -566,13 +529,14 @@
             line-height: 1.1;
             letter-spacing: -0.02em;
             color: #ffffff;
-            max-width: 620px;
+            max-width: 680px;
             margin-bottom: 14px;
         }
 
         .cta-copy p {
             color: var(--text-metallic);
             font-size: 1.05rem;
+            max-width: 640px;
         }
 
         .cta-action {
@@ -621,7 +585,7 @@
 
         /* Responsive */
         @media (max-width: 960px) {
-            .grid-3, .grid-2, .assessment-box {
+            .grid-3, .grid-2, .pipeline-grid {
                 grid-template-columns: 1fr;
             }
             .proof-strip {
@@ -636,10 +600,6 @@
             .cap-list, .proof-strip {
                 grid-template-columns: 1fr;
             }
-            .oem-row {
-                grid-template-columns: 1fr;
-                gap: 6px;
-            }
             .brand-divider, .brand-descriptor {
                 display: none;
             }
@@ -651,7 +611,6 @@
     <header>
         <div class="container header-inner">
             <a href="#" class="brand-lockup" aria-label="EMX Home">
-                <!-- Beveled metallic green EMX mark only (no text above or below) -->
                 <svg class="brand-svg" viewBox="0 0 280 86" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMX">
                     <defs>
                         <linearGradient id="metal-emerald-fill" x1="140" y1="4" x2="140" y2="82" gradientUnits="userSpaceOnUse">
@@ -677,7 +636,6 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- E -->
                     <path d="M8 6 H84 V21 H26 V35 H72 V50 H26 V65 H84 V80 H8 Z"
                           fill="url(#metal-emerald-fill)"
                           stroke="url(#metal-emerald-rim)"
@@ -689,7 +647,6 @@
                           stroke-linecap="square"
                           opacity="0.7"/>
 
-                    <!-- M -->
                     <path d="M98 6 H119 L144 48 L169 6 H190 V80 H171 V36 L144 76 L117 36 V80 H98 Z"
                           fill="url(#metal-emerald-fill)"
                           stroke="url(#metal-emerald-rim)"
@@ -700,7 +657,6 @@
                           stroke-width="1.5"
                           opacity="0.65"/>
 
-                    <!-- X -->
                     <path d="M202 6 H224 L238 29 L252 6 H274 L249 43 L275 80 H253 L238 56 L223 80 H201 L227 43 Z"
                           fill="url(#metal-emerald-fill)"
                           stroke="url(#metal-emerald-rim)"
@@ -712,13 +668,13 @@
                           opacity="0.55"/>
                 </svg>
                 <div class="brand-divider"></div>
-                <div class="brand-descriptor">Power <span>//</span> Infrastructure</div>
+                <div class="brand-descriptor">Gate-Artifact <span>//</span> Analytics</div>
             </a>
             <nav class="header-nav">
-                <a href="#results">Results</a>
-                <a href="#capabilities">Capabilities</a>
-                <a href="#record">Track Record</a>
-                <a href="#principals">Principals</a>
+                <a href="#package">The Package</a>
+                <a href="#gates">Gate Artifacts</a>
+                <a href="#analytics">Analytics Engine</a>
+                <a href="#pipeline">Pipeline &amp; IP</a>
                 <a href="#contact">Deploy</a>
             </nav>
         </div>
@@ -727,32 +683,32 @@
     <main>
         <section class="hero">
             <div class="container">
-                <span class="eyebrow">Electron Motive X LLC // Heavy-Thrust Commissioning &amp; Startup</span>
-                <h1><span class="hero-accent">42 days</span> from first fire to commercial operation.</h1>
+                <span class="eyebrow">Electron Motive // Archer-Harmonia Capital-Gate Artifact System</span>
+                <h1>Advanced project analytics and gate artifacts <span class="hero-accent">with no rival.</span></h1>
                 <p class="hero-lead">
-                    That was Sewaren 7, a 540 MW GE 7HA.02 combined cycle plant—one of more than 30 power plants our two principals have delivered. No legacy bloat, no spectators. EMX locks onto the owner's side of the contract, drives contractors on the critical path, and takes simple-cycle, combined-cycle, and cogeneration facilities from cold iron to full power.
+                    This entire discipline just changed. EMX replaces ad-hoc schedule guesswork and padded percentage contingencies with standardized, fixed-fee capital-gate artifacts governed by DOE O 413.3C, GAO-20-195G, and EIA-748—backed by insight, accuracy, depth, and speed that have no competition. Built for decision-makers who stand directly in front of the truth.
                 </p>
                 <div class="hero-actions">
-                    <a href="#contact" class="btn-primary">Talk to a Principal</a>
-                    <a href="#record" class="btn-secondary">See the Track Record</a>
+                    <a href="#gates" class="btn-primary">See the Gate Artifacts</a>
+                    <a href="#analytics" class="btn-secondary">Inspect the Analytics Engine</a>
                 </div>
 
                 <div class="proof-strip">
                     <div>
-                        <div class="proof-stat">17,000<span> MW</span></div>
-                        <div class="proof-desc">Started up, built, or operated</div>
+                        <div class="proof-stat">20,000<span>+</span></div>
+                        <div class="proof-desc">Monte Carlo QRA trials per baseline run</div>
                     </div>
                     <div>
-                        <div class="proof-stat">30<span>+</span></div>
-                        <div class="proof-desc">Power plants, simple cycle to 4-block combined cycle</div>
+                        <div class="proof-stat">CD-1<span>&rarr;</span>CD-4</div>
+                        <div class="proof-desc">Fixed-fee gate artifacts for capital &amp; debt release</div>
                     </div>
                     <div>
-                        <div class="proof-stat">12</div>
-                        <div class="proof-desc">Countries of resident project experience</div>
+                        <div class="proof-stat">Zero<span> SaaS</span></div>
+                        <div class="proof-desc">Sovereign local execution &amp; air-gapped intake</div>
                     </div>
                     <div>
-                        <div class="proof-stat">70<span>+ yrs</span></div>
-                        <div class="proof-desc">Combined field leadership</div>
+                        <div class="proof-stat">100<span>%</span></div>
+                        <div class="proof-desc">Defined inputs to audit-grade outputs</div>
                     </div>
                 </div>
             </div>
@@ -760,284 +716,212 @@
 
         <div class="mandate-bar">
             <div class="container">
-                <p>Your contractors build the plant. <span>We make sure they build the one you paid for, on the date you were promised.</span></p>
+                <p>No rival matches the insight, accuracy, depth, or speed of this system. <span>We hold deep respect for clients who stand in front of the truth—and we deliver the exact gate artifacts required to prove it.</span></p>
             </div>
         </div>
 
-        <section id="results">
+        <section id="package">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">01 // Field Proof</span>
-                    <h2 class="section-title">Numbers from our own projects</h2>
+                    <span class="section-label">01 // Standardized Gate Artifacts, Not Ad-Hoc Guesswork</span>
+                    <h2 class="section-title">Exact inputs in. Ironclad gate artifacts out.</h2>
                     <p class="section-desc">
-                        Every figure below comes from a facility one of our principals led on site. Ask us about any of them.
+                        Builds governed by DOE LPO, federal grants, hyperscale power mandates, and institutional debt face strict capital gates—yet most submit fragmented schedules and unverified contingencies. EMX locks scope to exact canonical rules at a fixed fee.
                     </p>
                 </div>
 
                 <div class="grid-3">
                     <div class="card">
-                        <div class="card-metric">42 days</div>
-                        <h3>First fire to commercial operation</h3>
-                        <p>Sewaren 7, New Jersey. 540 MW 1x1 GE 7HA.02 for PSEG. Critical path rebuilt to hold the owner's COD date.</p>
+                        <div class="card-metric">Canon<span> Lock</span></div>
+                        <h3>DOE O 413.3C · GAO-20-195G · EIA-748</h3>
+                        <p>Every package aligns directly to federal gate authority, P50/P80/P90 quantitative risk confidence rules, independent cost/schedule rigor, and IMS/ORR readiness standards.</p>
+                        <div class="card-source">GOVERNANCE // DOE G 413.3-7A &amp; 413.3-21A</div>
                     </div>
                     <div class="card">
-                        <div class="card-metric">46 days</div>
-                        <h3>First fire to commercial operation</h3>
-                        <p>JFK Airport Cogeneration, New York. 100 MW 2x1 GE LM6000 plant with central heating and refrigeration for the airport.</p>
+                        <div class="card-metric">Empirical<span> Depth</span></div>
+                        <h3>Millions of Actuals &amp; Field Physics</h3>
+                        <p>Anonymized craft manhour and startup distributions across 15+ builds, DOE PARS, GAO audits, FERC/EIA COD variance logs, and modular Richardson/regional cost tables.</p>
+                        <div class="card-source">ACTUALS LIBRARY // PHYSICS SEPARATED FROM PRICING</div>
                     </div>
                     <div class="card">
-                        <div class="card-metric">9 months</div>
-                        <h3>Groundbreak to COD · 6 GTs in 3 mos.</h3>
-                        <p>Caledonia peaking plant, Mississippi (480 MW, 6x GE 7EA). Enron North America owner, NEPCO EPC. Six gas turbines commissioned in 3 months with one unit still on its foundation at startup arrival.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-metric">1 mo. early</div>
-                        <h3>Completed ahead of schedule</h3>
-                        <p>Thai-Nepco Sahacogen, Thailand. 2x1 GE LM6000 combined cycle cogeneration plant delivered ahead of target COD.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-metric">2,250 MW</div>
-                        <h3>Four power blocks, one startup team</h3>
-                        <p>El Dorado, Arkansas. Four 2x1 GE 7FA blocks. 40 startup engineers and a $22M startup budget under one manager.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-metric">Break-Even</div>
-                        <h3>Annual operating deficit eliminated</h3>
-                        <p>Whiting Refinery cogeneration, Indiana. 550 MW power and steam assets restored to break-even through outage, reliability, and asset-economics execution.</p>
+                        <div class="card-metric">Fixed<span> Fee</span></div>
+                        <h3>Zero Discovery Friction</h3>
+                        <p>Defined customer inputs map straight to standardized PDF, DOCX BOE, and XLSX audit packages—ready for boards, lenders, independent engineers, and regulators.</p>
+                        <div class="card-source">COMMERCIAL MODEL // DEFINED INPUTS TO PERFECTED OUTPUTS</div>
                     </div>
                 </div>
-
-                <p class="section-footnote">
-                    POWER Magazine award-winning projects include PSEG Albany (750 MW 3x1 combined cycle) and the Harbert cogeneration plants in California. We also engineered and deployed a prototype emissions-compliant, sub-zero ambient starting and operating system for four GE LM6000-PC peaking units at Pinckneyville, IL (180 MW).
-                </p>
             </div>
         </section>
 
-        <section id="why-now">
+        <section id="gates">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">02 // Market Constraint</span>
-                    <h2 class="section-title">The turbines are on order. The people who start them up are scarce.</h2>
-                </div>
-
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-metric">56 GW</div>
-                        <h3>Data centers building their own power</h3>
-                        <p>Industry tracking counts 46 data center projects planning to generate behind the meter instead of waiting for a grid connection.</p>
-                        <div class="card-source">Source: Cleanview analysis, <a href="https://nam.org/behind-the-meter-ai-projects-surge-in-u-s/" target="_blank" rel="noopener">reported by NAM</a></div>
-                    </div>
-                    <div class="card">
-                        <div class="card-metric">2027–2028</div>
-                        <h3>The wait for a large-frame gas turbine</h3>
-                        <p>Owners are turning to aeroderivative and open-cycle units they can get sooner. We have started up LM6000 plants across the U.S. and Thailand.</p>
-                        <div class="card-source">Sources: <a href="https://finance.yahoo.com/news/speed-power-energy-strategy-age-190314433.html" target="_blank" rel="noopener">Yahoo Finance</a>, <a href="https://pgjonline.com/news/2026/september/dash-for-small-gas-turbines-set-to-impact-data-center-costs" target="_blank" rel="noopener">Reuters</a></div>
-                    </div>
-                    <div class="card">
-                        <div class="card-metric">Thin bench</div>
-                        <h3>Experienced startup leaders are scarce</h3>
-                        <p>Much of the workforce that built the last gas fleet has retired or moved on. Commissioning leadership is now a constraint alongside turbines and transformers.</p>
-                        <div class="card-source">Sources: <a href="https://gasoutlook.com/analysis/costs-to-build-gas-plants-triple-says-ceo-of-nextera-energy/" target="_blank" rel="noopener">Gas Outlook</a>, <a href="https://www.foley.com/insights/publications/2026/02/the-great-power-up-navigating-americas-surging-demand-for-electricity/" target="_blank" rel="noopener">Foley &amp; Lardner</a></div>
-                    </div>
-                </div>
-
-                <p class="section-footnote" style="color: #f3f4f6; font-weight: 600;">
-                    If your team has never taken a plant from first fire to commercial operation, borrow one that has.
-                </p>
-            </div>
-        </section>
-
-        <section id="capabilities">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">03 // Field Deployment &amp; Scope</span>
-                    <h2 class="section-title">Your representative from contract award to commercial operation</h2>
+                    <span class="section-label">02 // Prescriptive Gate Deliverable Packages</span>
+                    <h2 class="section-title">The exact package for every capital gate</h2>
                     <p class="section-desc">
-                        We act as the owner's team in the field: directing contractors, defending the schedule, and delivering a plant that runs.
+                        Each gate deliverable targets a specific financing or execution threshold—giving owners, sponsors, and lenders auditable proof before capital is committed.
                     </p>
                 </div>
 
-                <div class="grid-3" style="margin-bottom: 56px;">
-                    <div class="buyer-card">
-                        <h3>Owners &amp; Developers</h3>
-                        <p>Utilities, independent producers, and data center or industrial owners building behind-the-meter generation. You need a representative who can direct EPC contractors and has started these machines before.</p>
+                <div class="data-panel" style="margin-top: 0;">
+                    <div class="data-panel-header">
+                        <span class="data-panel-title">CD-1 through Pre-CD-4 Fixed-Fee Submittal Packages</span>
+                        <span class="data-panel-tag">PDF · DOCX BOE · XLSX AUDIT BOOK</span>
                     </div>
-                    <div class="buyer-card">
-                        <h3>Lenders &amp; Investors</h3>
-                        <p>Independent technical verification of whether a plant will reach commercial operation on the date in the financial model—and the exact recovery steps required if it will not.</p>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Gate</th>
+                                <th>Package Title</th>
+                                <th>Required Client Input</th>
+                                <th>Exact Submittal Package Delivered</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="gate-badge">CD-1</span></td>
+                                <td><strong>Alternative Selection — Concept &amp; Range Package</strong></td>
+                                <td>Equipment/site basis, WBS structure &amp; project scope parameters</td>
+                                <td><strong>Conceptual BOE, Initial Risk Register &amp; Range Band Output:</strong> Defensible Low / Base / High cost and schedule bounds calibrated to empirical actuals.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">CD-2</span></td>
+                                <td><strong>Performance Baseline / FID — Baseline &amp; QRA Certification</strong></td>
+                                <td>Baseline schedule logic, WBS sheets &amp; contingency targets</td>
+                                <td><strong>Monte Carlo QRA, Independent Review &amp; Threshold Scorecard:</strong> P50/P80/P90 curves, Tornado sensitivity drivers, manhour/duration audit &amp; pass/fail release proof.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">CD-3</span></td>
+                                <td><strong>Start of Construction — IMS Logic &amp; Craft Stress Test</strong></td>
+                                <td>Native Primavera .xer, MS Project &amp; staffing/OEM timelines</td>
+                                <td><strong>14-Point + DOE Logic Audit, Craft Stacking Check &amp; OEM Interface Matrix:</strong> Flags open ends, constraints, float traps, peak manpower stacking &amp; turbine/skid slip exposure.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">Pre-CD-4</span></td>
+                                <td><strong>ORR &amp; First Fire — Commissioning &amp; ORR Dossier</strong></td>
+                                <td>System turnover sequence, flush/blow/loop status &amp; COD date</td>
+                                <td><strong>ORR Verification Dossier, Startup Bottleneck Model &amp; 7-Day Recovery Playbook:</strong> System-by-system readiness sign-off, lube/steam/loop durations &amp; COD recovery actions.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">03 // Archer-Harmonia Engine Outputs &amp; Modeling</span>
+                    <h2 class="section-title">How every output is computed</h2>
+                    <p class="section-desc">
+                        Purpose-built quantitative models coupled directly to schedule logic, craft curves, and system turnover physics.
+                    </p>
+                </div>
+
+                <div class="data-panel" style="margin-top: 0;">
+                    <div class="data-panel-header">
+                        <span class="data-panel-title">Computational Models &amp; Gate Outputs</span>
+                        <span class="data-panel-tag">DETERMINISTIC + MONTE CARLO</span>
                     </div>
-                    <div class="buyer-card">
-                        <h3>EPC Contractors</h3>
-                        <p>You have the craft and the contract. We bring the startup leadership, the system turnover sequence, and the execution path from mechanical completion to performance test.</p>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Program Output</th>
+                                <th>Underlying Computational Model</th>
+                                <th>Calibration &amp; Gate Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>P50 / P80 / P90 Cost &amp; Schedule Curves</strong></td>
+                                <td>Latin Hypercube Monte Carlo (10,000–20,000+ runs) coupled across live CPM network logic</td>
+                                <td>Proves contingency adequacy, Tornado risk drivers &amp; COD confidence bounds.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Basis of Estimate &amp; Manhour Curves</strong></td>
+                                <td>WBS normalization matched against empirical craft-hour distributions &amp; modular pricing</td>
+                                <td>Flags understated craft hours, peak manpower stacking &amp; regional cost shifts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IMS Logic &amp; Float Integrity Audit</strong></td>
+                                <td>Deterministic graph traversal checking open ends, hard constraints &amp; float erosion</td>
+                                <td>Isolates hidden critical paths, brittle sequence ties &amp; DCMA/DOE anomalies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Commissioning &amp; ORR Readiness Score</strong></td>
+                                <td>System-boundary turnover modeling across lube flush, steam blow &amp; loop checks</td>
+                                <td>Quantifies cold-to-hot startup duration, first-fire risk &amp; recovery actions.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="pipeline">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">04 // Execution Pipeline &amp; Sovereign IP</span>
+                    <h2 class="section-title">Four-stage production pipeline. Total data sovereignty.</h2>
+                    <p class="section-desc">
+                        Client schedules are quarantined in an air-gapped ingestion sandbox and processed locally on sovereign hardware—keeping physics separated from bid pricing with zero SaaS exposure.
+                    </p>
+                </div>
+
+                <div class="pipeline-grid" style="margin-bottom: 44px;">
+                    <div class="pipe-step">
+                        <span class="pipe-num">01 // INGEST</span>
+                        <h3>Client File Drop</h3>
+                        <p>Quarantines raw P6 .xer, MS Project, and WBS files inside an air-gapped ingestion sandbox.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">02 // CALIBRATE</span>
+                        <h3>Actuals Attachment</h3>
+                        <p>Normalizes WBS accounts against empirical craft manhour and variance distributions.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">03 // SIMULATE</span>
+                        <h3>CPM Monte Carlo</h3>
+                        <p>Runs 20K+ correlated QRA trials, float-erosion checks, and startup bottleneck solvers.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">04 // PACKAGE</span>
+                        <h3>Gate Dossier Out</h3>
+                        <p>Compiles locked math into PDF, DOCX BOE, and XLSX audit books for gate release.</p>
                     </div>
                 </div>
 
                 <ul class="cap-list">
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Owner's Representation &amp; Contractor Management</strong> — Holding EPC contractors, equipment OEMs, and subcontractors to contract specs and schedule with plain-spoken board and lender reporting.
-                        </div>
+                        <div><strong>Sovereign V100 &amp; Container Stack</strong> — Multi-silo architecture separating actuals storage, 20K+ Monte Carlo compute, deterministic CPM graph traversal, and dossier synthesis.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Lead Startup &amp; Commissioning Management</strong> — Turnover planning, system scoping, procedures, staffing, budget, and daily site direction through first fire, synchronization, and handover.
-                        </div>
+                        <div><strong>Physics Separated From Pricing</strong> — Durations, manhours, and variance physics stay decoupled from modular regional/Richardson pricing tables and never expose client bid dollars.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Schedule Recovery</strong> — Rebuilt critical paths, resequenced construction completion by system, and hands-on leadership when a project is already behind schedule.
-                        </div>
+                        <div><strong>Federal &amp; LPO Ready</strong> — Built for SAM.gov / UEI / CAGE-qualified execution across DOE LPO, federal grant, institutional debt, and hyperscale capital programs.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Combustion &amp; Steam Turbine Centerline</strong> — Heavy-frame gas turbines, aeroderivatives, HRSGs, and condensing/extraction steam turbines.
-                        </div>
-                    </li>
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Electrical, Controls &amp; Balance of Plant</strong> — Switchyard backfeed, GSUs, relay testing, DCS/PLC loop checkout (Mark VIe, Ovation, DeltaV, Triconex), fuel gas conditioning, and steam systems.
-                        </div>
-                    </li>
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div>
-                            <strong>Restart, Redeployment &amp; Operational Readiness</strong> — Mothballed assets, stored turbines, fit-for-service inspections, independent cost estimates, operator training, and O&amp;M reliability programs.
-                        </div>
+                        <div><strong>Compounding Empirical Moat</strong> — Every certified gate run sharpens the Actuals Library, setting an industry standard for pre-capital-release verification.</div>
                     </li>
                 </ul>
-
-                <p class="section-footnote">
-                    Beyond power: our principals have also commissioned and operated hydrogen and fuel cell, ammonia, gas processing and NGL fractionation, refining, and specialty chemical facilities.
-                </p>
-            </div>
-        </section>
-
-        <section id="record">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">04 // OEM &amp; Project Matrix</span>
-                    <h2 class="section-title">Find your machine</h2>
-                    <p class="section-desc">
-                        Direct field leadership and commissioning track record of the principals, including projects delivered with prior firms.
-                    </p>
-                </div>
-
-                <div class="oem-table">
-                    <div class="oem-row">
-                        <div class="oem-frame">GE 7HA.02</div>
-                        <div class="oem-projects">Sewaren 7, NJ (540 MW, PSEG)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">GE 7FA</div>
-                        <div class="oem-projects">El Dorado, AR (2,250 MW) · Kendall County, IL (1,256 MW — NRG owner, NEPCO EPC; first fire Q1 2001, 4 units commercial ~Oct 2001) · Lawrenceburg, IN (1,100 MW) · Plaquemine Cogeneration, LA (987 MW — Dow / AEP owner, AEP EPC) · PSEG Albany, NY (750 MW) · Dell, AR (679 MW — AECI owner, contractor self-executed completion) · Bécancour, QC (550 MW) · Fenix Power, Peru (520 MW) · Front Range, CO (490 MW — Colorado Springs Utilities owner, Power Engineers &amp; TIC EPC) · Magnolia, CA (310 MW — Burbank Water and Power owner, Aker-Kvaerner EPC) · Mint Farm, WA (300 MW)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">GE 9FA</div>
-                        <div class="oem-projects">Dabhol Phase II, India (1,444 MW — DPC owner, Bechtel EPC; two 2x1 blocks, 60 startup staff and 300 craft and vendor personnel; commissioned/staged up to ~90% completion prior to 2001 commercial halt and later RGPPL revival)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">GE 7EA</div>
-                        <div class="oem-projects">Caledonia, MS (480 MW — six units, Enron North America owner, NEPCO EPC; 9 months groundbreak to COD)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">GE LM6000</div>
-                        <div class="oem-projects">Sand Hill, TX (595 MW site with 7FA — Austin Energy owner, NEPCO / Enron EPC; back-to-back unit starts) · Pinckneyville, IL (180 MW — BlackRock owner, UEI EPC &amp; procurement with Sega Engineering, BMWC Constructors &amp; Meade Electric; sub-zero starting system) · Arapahoe, CO (2x LM6000 + Dresser-Rand ST — Black Hills Energy owner, Power Engineers &amp; Gemma EPC) · JFK Airport Cogeneration, NY (100 MW) · Thai-Nepco Sahacogen, Thailand</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">Siemens &amp; Westinghouse</div>
-                        <div class="oem-projects">Ackerman, MS (720 MW, W501G — post-Tractebel takeover / Suez transition, construction management) · Lower Mount Bethel, PA (602 MW, 501F — PPL owner, Foster Wheeler EPC) · EcoEléctrica, PR (540 MW, V84.3A — LNG import, power block &amp; desalination; first fire ~Oct 1999, commercial Mar 2000) · Termo Santander, Colombia (220 MW, 501D5A) · Grays Ferry, PA (501D5A) · Chalk Point GT6, MD (W501D5)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">Mitsubishi M501F</div>
-                        <div class="oem-projects">CFE Chihuahua II, Mexico (619 MW — CFE)</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">Steam &amp; Solid Fuel</div>
-                        <div class="oem-projects">Jaguar Power, Guatemala (300 MW CFB) · ALUMAR refinery cogeneration, Brazil (two CFB boilers, two 50 MW turbines) · South Houston Green Power STG 805, TX (250 MW steam turbine) · GWF and Harbert cogeneration, CA</div>
-                    </div>
-                    <div class="oem-row">
-                        <div class="oem-frame">Process &amp; Industrial</div>
-                        <div class="oem-projects">FuelCell Energy Tri-Gen hydrogen, Port of Long Beach · Kellogg ammonia plants in Indonesia, India and Nigeria · Petronas gas processing complex, Malaysia (1,250 MMSCFD) · BP Whiting coker complex ($4B modernization) &amp; 550 MW refinery cogen · Krakatau Steel direct reduction, Indonesia</div>
-                    </div>
-                </div>
-
-                <div class="client-roster">
-                    <h3>Owners, Contractors &amp; OEMs Delivered For</h3>
-                    <p>PSEG · Austin Energy · Colorado Springs Utilities · Burbank Water and Power · NRG · PPL · Dow / AEP · AECI · BlackRock · CFE · Enron North America · TransCanada Energy · Duke / Fluor Daniel · Bechtel · NEPCO · Power Engineers · Gemma · TIC · Foster Wheeler · Aker-Kvaerner · UEI · GE · Siemens / Westinghouse · Mitsubishi · SNC-Lavalin · BP · Oxy · Petronas Gas · Toyo Engineering · Stone &amp; Webster · M.W. Kellogg · FuelCell Energy</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="principals">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">05 // Direct Accountability</span>
-                    <h2 class="section-title">The people who answer the phone are the people on your site</h2>
-                </div>
-
-                <div class="grid-2" style="margin-bottom: 56px;">
-                    <div class="principal-card">
-                        <div class="principal-header">
-                            <h3>Anthony L. Franks</h3>
-                            <div class="principal-role">Principal // Commissioning and Startup</div>
-                        </div>
-                        <p>More than 45 years starting up plants in 12 countries. Startup manager on combined cycle projects up to 2,250 MW, and owner's representative and due diligence lead on projects in Peru, Guatemala, and Brazil.</p>
-                        <p>Began as a plant operator and has directed commissioning for power, hydrogen, ammonia, gas processing, and direct reduction facilities. Primavera P6 schedule developer.</p>
-                    </div>
-                    <div class="principal-card">
-                        <div class="principal-header">
-                            <h3>Timothy Clark</h3>
-                            <div class="principal-role">Principal // Construction, O&amp;M and Reliability</div>
-                        </div>
-                        <p>More than 25 years across EPC construction, commissioning, operations, and maintenance. Built and commissioned more than a dozen plants from 500 to 2,400 MW, then led refinery and chemical operations and turnarounds for BP and Oxy.</p>
-                        <p>B.S. Power Engineering, Maine Maritime Academy. Lean Six Sigma Black Belt. Hands-on with gas and steam turbines, generators, and GE Mark VIe, Emerson Ovation, DeltaV, and Triconex controls.</p>
-                    </div>
-                </div>
-
-                <div class="assessment-box">
-                    <div>
-                        <span class="section-label">Start Here // Field Diagnostic</span>
-                        <h2>7-Day Critical-Path Startup Diagnostic</h2>
-                        <p>Seven days on site. A direct, technical read on system readiness, staffing gaps, and what stands between your plant and commercial operation—with zero consulting fluff.</p>
-                        <div class="assessment-terms">Fixed Scope. Fixed Fee.</div>
-                    </div>
-                    <ul class="assessment-list">
-                        <li>
-                            <span class="cap-marker">&gt;</span>
-                            <span><strong>System Turnover vs. Construction %</strong> — Actual system/subsystem turnover progress compared against commissioning sequence and critical-path systems, including central Balance of Plant and energization blockers.</span>
-                        </li>
-                        <li>
-                            <span class="cap-marker">&gt;</span>
-                            <span><strong>Startup Staffing vs. Operating Scope</strong> — Gap check of commissioning headcount and core disciplines against the workload required to support shakeout, testing, and shift operations.</span>
-                        </li>
-                        <li>
-                            <span class="cap-marker">&gt;</span>
-                            <span><strong>Steam Blows, Flushes &amp; Subcontracts</strong> — Verification that steam blows, chemical cleaning, oil flushes, fuel/water readiness, and OEM/subcontract support are in place and tied to real prerequisite dates.</span>
-                        </li>
-                        <li>
-                            <span class="cap-marker">&gt;</span>
-                            <span><strong>Controls, Permissives &amp; Recovery Path</strong> — Checkout status on loops, trips, and interlocks, paired with a realistic first-fire-to-COD duration, recovery actions, and a plain-English readout for leadership or lenders.</span>
-                        </li>
-                    </ul>
-                </div>
             </div>
         </section>
 
         <div id="contact" class="cta-band">
             <div class="container cta-inner">
                 <div class="cta-copy">
-                    <span class="eyebrow">Initiate Deployment</span>
-                    <h2>Tell us your COD date. We will tell you what stands in the way.</h2>
-                    <p>Your first conversation is directly with a principal. Houston, Texas.</p>
+                    <span class="eyebrow">Direct Package Intake</span>
+                    <h2>Stand in front of the truth with an ironclad gate package.</h2>
+                    <p>Select CD-1, CD-2, CD-3, or Pre-CD-4 scope and submit project inputs for fixed-fee delivery.</p>
                 </div>
                 <div class="cta-action">
-                    <a href="mailto:deployment@electronmotive.com" class="btn-primary">Email the Principals</a>
-                    <a href="mailto:deployment@electronmotive.com" class="cta-email">deployment@electronmotive.com</a>
+                    <a href="mailto:deployment@electronmotive.com" class="btn-primary">deployment@electronmotive.com</a>
+                    <a href="mailto:deployment@electronmotive.com" class="cta-email">electronmotive.com</a>
                 </div>
             </div>
         </div>
@@ -1045,8 +929,8 @@
 
     <footer>
         <div class="container footer-bottom">
-            <div><span class="footer-brand">EMX</span> &nbsp;·&nbsp; &copy; 2026 Electron Motive X LLC &nbsp;·&nbsp; Power Infrastructure</div>
-            <div>Built for utility-scale and industrial generation.</div>
+            <div><span class="footer-brand">EMX</span> &nbsp;·&nbsp; &copy; 2026 Electron Motive &nbsp;·&nbsp; Archer-Harmonia Gate-Artifact System</div>
+            <div>DOE O 413.3C · GAO-20-195G · EIA-748</div>
         </div>
     </footer>
 
