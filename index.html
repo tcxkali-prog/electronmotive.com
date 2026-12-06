@@ -512,4 +512,380 @@
 
         .cta-email {
             font-family: var(--font-mono);
-            font-size:
+            font-size: 0.95rem;
+            color: var(--accent-green);
+            text-decoration: none;
+        }
+
+        .cta-email:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 36px 0 40px;
+            background-color: var(--bg-obsidian);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .footer-brand {
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 960px) {
+            .grid-3, .pipeline-grid {
+                grid-template-columns: 1fr;
+            }
+            .proof-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .cap-list, .proof-strip {
+                grid-template-columns: 1fr;
+            }
+            .brand-divider, .brand-descriptor {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="brand-lockup" aria-label="EMX Home">
+                <svg class="brand-svg" viewBox="0 0 280 86" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMX">
+                    <defs>
+                        <linearGradient id="metal-emerald-fill" x1="140" y1="4" x2="140" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0b3b1e"/>
+                            <stop offset="22%" stop-color="#22a852"/>
+                            <stop offset="36%" stop-color="#8cf5ab"/>
+                            <stop offset="48%" stop-color="#146331"/>
+                            <stop offset="68%" stop-color="#0a2e17"/>
+                            <stop offset="86%" stop-color="#26b859"/>
+                            <stop offset="100%" stop-color="#0d3d1f"/>
+                        </linearGradient>
+                        <linearGradient id="metal-emerald-rim" x1="0" y1="0" x2="280" y2="86" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9cfab8"/>
+                            <stop offset="28%" stop-color="#28b85a"/>
+                            <stop offset="52%" stop-color="#b9ffd0"/>
+                            <stop offset="78%" stop-color="#1d8f44"/>
+                            <stop offset="100%" stop-color="#7ef0a1"/>
+                        </linearGradient>
+                        <linearGradient id="metal-emerald-inner" x1="0" y1="86" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6ee894"/>
+                            <stop offset="50%" stop-color="#187839"/>
+                            <stop offset="100%" stop-color="#072110"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M8 6 H84 V21 H26 V35 H72 V50 H26 V65 H84 V80 H8 Z"
+                          fill="url(#metal-emerald-fill)"
+                          stroke="url(#metal-emerald-rim)"
+                          stroke-width="2.6"
+                          stroke-linejoin="miter"/>
+                    <path d="M13 11 H78 M13 11 V75 M13 40 H66 M13 75 H78"
+                          stroke="url(#metal-emerald-inner)"
+                          stroke-width="1.5"
+                          stroke-linecap="square"
+                          opacity="0.7"/>
+
+                    <path d="M98 6 H119 L144 48 L169 6 H190 V80 H171 V36 L144 76 L117 36 V80 H98 Z"
+                          fill="url(#metal-emerald-fill)"
+                          stroke="url(#metal-emerald-rim)"
+                          stroke-width="2.6"
+                          stroke-linejoin="miter"/>
+                    <path d="M104 12 L144 68 L184 12"
+                          stroke="url(#metal-emerald-inner)"
+                          stroke-width="1.5"
+                          opacity="0.65"/>
+
+                    <path d="M202 6 H224 L238 29 L252 6 H274 L249 43 L275 80 H253 L238 56 L223 80 H201 L227 43 Z"
+                          fill="url(#metal-emerald-fill)"
+                          stroke="url(#metal-emerald-rim)"
+                          stroke-width="2.6"
+                          stroke-linejoin="miter"/>
+                    <path d="M208 11 L269 75 M269 11 L208 75"
+                          stroke="url(#metal-emerald-inner)"
+                          stroke-width="1.4"
+                          opacity="0.55"/>
+                </svg>
+                <div class="brand-divider"></div>
+                <div class="brand-descriptor">Gate-Artifact <span>//</span> Analytics</div>
+            </a>
+            <nav class="header-nav">
+                <a href="#package">The Package</a>
+                <a href="#gates">Gate Artifacts</a>
+                <a href="#analytics">Analytics Engine</a>
+                <a href="#pipeline">Pipeline &amp; IP</a>
+                <a href="#contact">Deploy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Electron Motive // Archer-Harmonia Capital-Gate Artifact System</span>
+                <h1>Advanced project analytics and gate artifacts <span class="hero-accent">with no rival.</span></h1>
+                <p class="hero-lead">
+                    This entire discipline just changed. EMX replaces ad-hoc schedule guesswork and padded percentage contingencies with standardized, fixed-fee capital-gate artifacts governed by DOE O 413.3C, GAO-20-195G, and EIA-748—backed by insight, accuracy, depth, and speed that have no competition. Built for decision-makers who stand directly in front of the truth.
+                </p>
+                <div class="hero-actions">
+                    <a href="#gates" class="btn-primary">See the Gate Artifacts</a>
+                    <a href="#analytics" class="btn-secondary">Inspect the Analytics Engine</a>
+                </div>
+
+                <div class="proof-strip">
+                    <div>
+                        <div class="proof-stat">20,000<span>+</span></div>
+                        <div class="proof-desc">Monte Carlo QRA trials per baseline run</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">CD-1<span>&rarr;</span>CD-4</div>
+                        <div class="proof-desc">Fixed-fee gate artifacts for capital &amp; debt release</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">Zero<span> SaaS</span></div>
+                        <div class="proof-desc">Sovereign local execution &amp; air-gapped intake</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">100<span>%</span></div>
+                        <div class="proof-desc">Defined inputs to audit-grade outputs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="package">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">01 // Standardized Gate Artifacts, Not Ad-Hoc Guesswork</span>
+                    <h2 class="section-title">Exact inputs in. Ironclad gate artifacts out.</h2>
+                    <p class="section-desc">
+                        Builds governed by DOE LPO, federal grants, hyperscale power mandates, and institutional debt face strict capital gates—yet most submit fragmented schedules and unverified contingencies. EMX locks scope to exact canonical rules at a fixed fee.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-metric">Canon<span> Lock</span></div>
+                        <h3>DOE O 413.3C · GAO-20-195G · EIA-748</h3>
+                        <p>Every package aligns directly to federal gate authority, P50/P80/P90 quantitative risk confidence rules, independent cost/schedule rigor, and IMS/ORR readiness standards.</p>
+                        <div class="card-source">GOVERNANCE // DOE G 413.3-7A &amp; 413.3-21A</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-metric">Empirical<span> Depth</span></div>
+                        <h3>Millions of Actuals &amp; Field Physics</h3>
+                        <p>Anonymized craft manhour and startup distributions across 15+ builds, DOE PARS, GAO audits, FERC/EIA COD variance logs, and modular Richardson/regional cost tables.</p>
+                        <div class="card-source">ACTUALS LIBRARY // PHYSICS SEPARATED FROM PRICING</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-metric">Fixed<span> Fee</span></div>
+                        <h3>Zero Discovery Friction</h3>
+                        <p>Defined customer inputs map straight to standardized PDF, DOCX BOE, and XLSX audit packages—ready for boards, lenders, independent engineers, and regulators.</p>
+                        <div class="card-source">COMMERCIAL MODEL // DEFINED INPUTS TO PERFECTED OUTPUTS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gates">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">02 // Prescriptive Gate Deliverable Packages</span>
+                    <h2 class="section-title">The exact package for every capital gate</h2>
+                    <p class="section-desc">
+                        Each gate deliverable targets a specific financing or execution threshold—giving owners, sponsors, and lenders auditable proof before capital is committed.
+                    </p>
+                </div>
+
+                <div class="data-panel" style="margin-top: 0;">
+                    <div class="data-panel-header">
+                        <span class="data-panel-title">CD-1 through Pre-CD-4 Fixed-Fee Submittal Packages</span>
+                        <span class="data-panel-tag">PDF · DOCX BOE · XLSX AUDIT BOOK</span>
+                    </div>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Gate</th>
+                                <th>Package Title</th>
+                                <th>Required Client Input</th>
+                                <th>Exact Submittal Package Delivered</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="gate-badge">CD-1</span></td>
+                                <td><strong>Alternative Selection — Concept &amp; Range Package</strong></td>
+                                <td>Equipment/site basis, WBS structure &amp; project scope parameters</td>
+                                <td><strong>Conceptual BOE, Initial Risk Register &amp; Range Band Output:</strong> Defensible Low / Base / High cost and schedule bounds calibrated to empirical actuals.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">CD-2</span></td>
+                                <td><strong>Performance Baseline / FID — Baseline &amp; QRA Certification</strong></td>
+                                <td>Baseline schedule logic, WBS sheets &amp; contingency targets</td>
+                                <td><strong>Monte Carlo QRA, Independent Review &amp; Threshold Scorecard:</strong> P50/P80/P90 curves, Tornado sensitivity drivers, manhour/duration audit &amp; pass/fail release proof.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">CD-3</span></td>
+                                <td><strong>Start of Construction — IMS Logic &amp; Craft Stress Test</strong></td>
+                                <td>Native Primavera .xer, MS Project &amp; staffing/OEM timelines</td>
+                                <td><strong>14-Point + DOE Logic Audit, Craft Stacking Check &amp; OEM Interface Matrix:</strong> Flags open ends, constraints, float traps, peak manpower stacking &amp; turbine/skid slip exposure.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="gate-badge">Pre-CD-4</span></td>
+                                <td><strong>ORR &amp; First Fire — Commissioning &amp; ORR Dossier</strong></td>
+                                <td>System turnover sequence, flush/blow/loop status &amp; COD date</td>
+                                <td><strong>ORR Verification Dossier, Startup Bottleneck Model &amp; 7-Day Recovery Playbook:</strong> System-by-system readiness sign-off, lube/steam/loop durations &amp; COD recovery actions.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">03 // Archer-Harmonia Engine Outputs &amp; Modeling</span>
+                    <h2 class="section-title">How every output is computed</h2>
+                    <p class="section-desc">
+                        Purpose-built quantitative models coupled directly to schedule logic, craft curves, and system turnover physics.
+                    </p>
+                </div>
+
+                <div class="data-panel" style="margin-top: 0;">
+                    <div class="data-panel-header">
+                        <span class="data-panel-title">Computational Models &amp; Gate Outputs</span>
+                        <span class="data-panel-tag">DETERMINISTIC + MONTE CARLO</span>
+                    </div>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Program Output</th>
+                                <th>Underlying Computational Model</th>
+                                <th>Calibration &amp; Gate Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>P50 / P80 / P90 Cost &amp; Schedule Curves</strong></td>
+                                <td>Latin Hypercube Monte Carlo (10,000–20,000+ runs) coupled across live CPM network logic</td>
+                                <td>Proves contingency adequacy, Tornado risk drivers &amp; COD confidence bounds.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Basis of Estimate &amp; Manhour Curves</strong></td>
+                                <td>WBS normalization matched against empirical craft-hour distributions &amp; modular pricing</td>
+                                <td>Flags understated craft hours, peak manpower stacking &amp; regional cost shifts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IMS Logic &amp; Float Integrity Audit</strong></td>
+                                <td>Deterministic graph traversal checking open ends, hard constraints &amp; float erosion</td>
+                                <td>Isolates hidden critical paths, brittle sequence ties &amp; DCMA/DOE anomalies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Commissioning &amp; ORR Readiness Score</strong></td>
+                                <td>System-boundary turnover modeling across lube flush, steam blow &amp; loop checks</td>
+                                <td>Quantifies cold-to-hot startup duration, first-fire risk &amp; recovery actions.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="pipeline">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">04 // Execution Pipeline &amp; Sovereign IP</span>
+                    <h2 class="section-title">Four-stage production pipeline. Total data sovereignty.</h2>
+                    <p class="section-desc">
+                        Client schedules are quarantined in an air-gapped ingestion sandbox and processed locally on sovereign hardware—keeping physics separated from bid pricing with zero SaaS exposure.
+                    </p>
+                </div>
+
+                <div class="pipeline-grid" style="margin-bottom: 44px;">
+                    <div class="pipe-step">
+                        <span class="pipe-num">01 // INGEST</span>
+                        <h3>Client File Drop</h3>
+                        <p>Quarantines raw P6 .xer, MS Project, and WBS files inside an air-gapped ingestion sandbox.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">02 // CALIBRATE</span>
+                        <h3>Actuals Attachment</h3>
+                        <p>Normalizes WBS accounts against empirical craft manhour and variance distributions.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">03 // SIMULATE</span>
+                        <h3>CPM Monte Carlo</h3>
+                        <p>Runs 20K+ correlated QRA trials, float-erosion checks, and startup bottleneck solvers.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="pipe-num">04 // PACKAGE</span>
+                        <h3>Gate Dossier Out</h3>
+                        <p>Compiles locked math into PDF, DOCX BOE, and XLSX audit books for gate release.</p>
+                    </div>
+                </div>
+
+                <ul class="cap-list">
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div><strong>Sovereign V100 &amp; Container Stack</strong> — Multi-silo architecture separating actuals storage, 20K+ Monte Carlo compute, deterministic CPM graph traversal, and dossier synthesis.</div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div><strong>Physics Separated From Pricing</strong> — Durations, manhours, and variance physics stay decoupled from modular regional/Richardson pricing tables and never expose client bid dollars.</div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div><strong>Federal &amp; LPO Ready</strong> — Built for SAM.gov / UEI / CAGE-qualified execution across DOE LPO, federal grant, institutional debt, and hyperscale capital programs.</div>
+                    </li>
+                    <li>
+                        <span class="cap-marker">&gt;</span>
+                        <div><strong>Compounding Empirical Moat</strong> — Every certified gate run sharpens the Actuals Library, setting an industry standard for pre-capital-release verification.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div id="contact" class="cta-band">
+            <div class="container cta-inner">
+                <div class="cta-copy">
+                    <span class="eyebrow">Direct Package Intake</span>
+                    <h2>Stand in front of the truth with an ironclad gate package.</h2>
+                    <p>Select CD-1, CD-2, CD-3, or Pre-CD-4 scope and submit project inputs for fixed-fee delivery.</p>
+                </div>
+                <div class="cta-action">
+                    <a href="mailto:deployment@electronmotive.com" class="btn-primary">deployment@electronmotive.com</a>
+                    <a href="mailto:deployment@electronmotive.com" class="cta-email">electronmotive.com</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom">
+            <div><span class="footer-brand">EMX</span> &nbsp;·&nbsp; &copy; 2026 Electron Motive &nbsp;·&nbsp; Archer-Harmonia Gate-Artifact System</div>
+            <div>DOE O 413.3C · GAO-20-195G · EIA-748</div>
+        </div>
+    </footer>
+
+</body>
+</html>
