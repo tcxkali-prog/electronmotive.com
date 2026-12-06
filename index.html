@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive — Archer-Harmonia Capital-Gate Artifact Suite</title>
+    <title>EMX | Electron Motive — Unparalleled Visibility</title>
     <style>
         :root {
             --bg-obsidian: #050505;
@@ -37,6 +37,7 @@
 
         body {
             background-color: var(--bg-obsidian);
+            color: var(--text-primary);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -133,30 +134,34 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.45rem, 5.2vw, 4.1rem);
+            font-size: clamp(2.65rem, 5.5vw, 4.35rem);
             font-weight: 700;
-            line-height: 1.06;
+            line-height: 1.05;
             letter-spacing: -0.025em;
             max-width: 960px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 58%, #b4bcc8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero h1 .hero-accent {
-            background: linear-gradient(180deg, #7ef5a2 0%, #34d366 55%, #16803c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 24px rgba(52, 211, 102, 0.25));
+        .hero-lead-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 840px;
+            margin-bottom: 38px;
         }
 
         .hero-lead {
             font-size: 1.15rem;
             color: var(--text-metallic);
-            max-width: 820px;
-            margin-bottom: 36px;
             line-height: 1.65;
+        }
+
+        .hero-lead strong {
+            color: var(--text-primary);
+            font-weight: 600;
         }
 
         .hero-actions {
@@ -170,6 +175,7 @@
         .btn-primary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             padding: 14px 28px;
             background-color: var(--accent-green);
             color: #050505;
@@ -190,6 +196,7 @@
         .btn-secondary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             padding: 13px 26px;
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
@@ -262,7 +269,7 @@
 
         .section-desc {
             color: var(--text-metallic);
-            max-width: 800px;
+            max-width: 840px;
             font-size: 1.02rem;
             line-height: 1.65;
         }
@@ -273,10 +280,16 @@
             gap: 24px;
         }
 
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
         .card {
             background-color: var(--surface-dark);
             border: 1px solid var(--border-subtle);
-            padding: 32px 28px;
+            padding: 30px 26px;
             border-radius: 4px;
             transition: border-color 0.2s ease, transform 0.2s ease;
             display: flex;
@@ -288,163 +301,112 @@
             transform: translateY(-2px);
         }
 
-        .card-metric {
-            font-family: var(--font-mono);
-            font-size: 2.05rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.1;
-            margin-bottom: 10px;
-        }
-
-        .card-metric span {
-            color: var(--accent-green);
-            font-size: 1.25rem;
-        }
-
-        .card h3 {
-            font-size: 1.12rem;
-            font-weight: 600;
-            color: #f9fafb;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: var(--text-metallic);
-            font-size: 0.94rem;
-            line-height: 1.6;
-        }
-
-        .card-source {
-            margin-top: auto;
-            padding-top: 16px;
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .data-panel {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 4px;
-            overflow-x: auto;
-            margin-top: 32px;
-        }
-
-        .data-panel-header {
-            padding: 18px 24px;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background-color: var(--surface-elevated);
-        }
-
-        .data-panel-title {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .data-panel-tag {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--accent-green);
-            background-color: var(--accent-green-dim);
-            padding: 4px 10px;
-            border-radius: 2px;
-            letter-spacing: 0.06em;
-        }
-
-        table.emx-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        table.emx-table th {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-metallic);
-            padding: 14px 20px;
-            border-bottom: 1px solid var(--border-subtle);
-            white-space: nowrap;
-        }
-
-        table.emx-table td {
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            vertical-align: top;
-        }
-
-        table.emx-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        table.emx-table tr:hover td {
-            background-color: rgba(255, 255, 255, 0.015);
-        }
-
-        .mono-green {
-            font-family: var(--font-mono);
-            color: var(--accent-green);
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
         .gate-badge {
             display: inline-block;
+            align-self: flex-start;
             font-family: var(--font-mono);
             font-size: 0.78rem;
             font-weight: 700;
             color: #050505;
             background-color: var(--accent-green);
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 2px;
             letter-spacing: 0.05em;
+            margin-bottom: 14px;
         }
 
-        .pipeline-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f9fafb;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: var(--text-metallic);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card p:last-of-type {
+            margin-bottom: 18px;
+        }
+
+        .card-detail-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-green);
+            margin-bottom: 5px;
+        }
+
+        .card-source {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .wedge-stack {
+            display: flex;
+            flex-direction: column;
             gap: 20px;
         }
 
-        .pipe-step {
+        .wedge-row {
             background-color: var(--surface-dark);
             border: 1px solid var(--border-subtle);
-            border-top: 2px solid var(--accent-green);
-            padding: 24px 22px;
+            border-left: 3px solid var(--accent-green);
             border-radius: 4px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 240px repeat(3, 1fr);
+            gap: 24px;
+            align-items: start;
         }
 
-        .pipe-num {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--accent-green);
-            letter-spacing: 0.14em;
-            margin-bottom: 8px;
-            display: block;
+        .wedge-row:hover {
+            border-color: rgba(52, 211, 102, 0.5);
+            border-left-color: var(--accent-green-bright);
         }
 
-        .pipe-step h3 {
-            font-size: 1.05rem;
+        .wedge-meta h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
             color: #ffffff;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+
+        .wedge-tag {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .wedge-col-title {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-green);
             margin-bottom: 8px;
         }
 
-        .pipe-step p {
-            font-size: 0.9rem;
+        .wedge-col p {
             color: var(--text-metallic);
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .wedge-col p strong {
+            color: var(--text-primary);
         }
 
         .cap-list {
@@ -485,8 +447,8 @@
         }
 
         .cta-copy h2 {
-            font-size: clamp(1.85rem, 3.6vw, 2.8rem);
-            line-height: 1.1;
+            font-size: clamp(1.95rem, 3.8vw, 3rem);
+            line-height: 1.08;
             letter-spacing: -0.02em;
             color: #ffffff;
             max-width: 680px;
@@ -504,10 +466,6 @@
             flex-direction: column;
             gap: 10px;
             min-width: 280px;
-        }
-
-        .cta-action .btn-primary {
-            justify-content: center;
         }
 
         .cta-email {
@@ -543,8 +501,37 @@
             letter-spacing: 0.08em;
         }
 
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body, section, footer, .cta-band {
+                background-color: #050505 !important;
+                color: #f3f4f6 !important;
+            }
+            header {
+                position: static !important;
+                background-color: #050505 !important;
+            }
+            .card, .wedge-row {
+                background-color: #0b0d0f !important;
+                break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .wedge-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
         @media (max-width: 960px) {
-            .grid-3, .pipeline-grid {
+            .grid-3 {
                 grid-template-columns: 1fr;
             }
             .proof-strip {
@@ -556,7 +543,7 @@
         }
 
         @media (max-width: 680px) {
-            .cap-list, .proof-strip {
+            .cap-list, .proof-strip, .grid-4 {
                 grid-template-columns: 1fr;
             }
             .brand-divider, .brand-descriptor {
@@ -630,10 +617,10 @@
                 <div class="brand-descriptor">Gate-Artifact <span>//</span> Analytics</div>
             </a>
             <nav class="header-nav">
-                <a href="#package">The Package</a>
-                <a href="#gates">Gate Artifacts</a>
-                <a href="#analytics">Analytics Engine</a>
-                <a href="#pipeline">Pipeline &amp; IP</a>
+                <a href="#visibility">Why Reality Matters</a>
+                <a href="#wedges">CD-X + CD-Y Wedges</a>
+                <a href="#gates">Gate Suite</a>
+                <a href="#standards">Governance</a>
                 <a href="#contact">Deploy</a>
             </nav>
         </div>
@@ -642,65 +629,155 @@
     <main>
         <section class="hero">
             <div class="container">
-                <span class="eyebrow">Electron Motive // Archer-Harmonia Capital-Gate Artifact System</span>
-                <h1>Advanced project analytics and gate artifacts <span class="hero-accent">with no rival.</span></h1>
-                <p class="hero-lead">
-                    This entire discipline just changed. EMX replaces ad-hoc schedule guesswork and padded percentage contingencies with standardized, fixed-fee capital-gate artifacts governed by DOE O 413.3C, GAO-20-195G, and EIA-748—backed by insight, accuracy, depth, and speed that have no competition. Built for decision-makers who stand directly in front of the truth.
-                </p>
+                <span class="eyebrow">Electron Motive // Archer-Harmonia Capital-Gate System</span>
+                <h1>Unparalleled Visibility.</h1>
+                <div class="hero-lead-stack">
+                    <p class="hero-lead">
+                        <strong>EMX reduces institutional lending risk by exposing what by convention is invisible.</strong> That is not a pitch—other models are not capable. The exposure is not small. We own the data to prove it.
+                    </p>
+                    <p class="hero-lead">
+                        EMX moves capital-gate verification to a higher dimension—measuring compounding cost-and-schedule tail risk and conditional overruns under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards with no rival on the market, defining the exact management requirements major lenders and sponsors need to underwrite and govern capital before funding locks.
+                    </p>
+                </div>
                 <div class="hero-actions">
-                    <a href="#gates" class="btn-primary">See the Gate Artifacts</a>
-                    <a href="#analytics" class="btn-secondary">Inspect the Analytics Engine</a>
+                    <a href="#wedges" class="btn-primary">See CD-X + CD-Y Wedges</a>
+                    <a href="#visibility" class="btn-secondary">Why Reality Matters</a>
                 </div>
 
                 <div class="proof-strip">
                     <div>
-                        <div class="proof-stat">20,000<span>+</span></div>
-                        <div class="proof-desc">Monte Carlo QRA trials per baseline run</div>
+                        <div class="proof-stat">12<span>M</span></div>
+                        <div class="proof-desc">Calibration trials (6M baseline vs. 6M tuned)</div>
                     </div>
                     <div>
-                        <div class="proof-stat">CD-1<span>&rarr;</span>CD-4</div>
-                        <div class="proof-desc">Fixed-fee gate artifacts for capital &amp; debt release</div>
+                        <div class="proof-stat">+34.5<span>%</span></div>
+                        <div class="proof-desc">Cost P80 shift ($114.09M to $153.43M on $100M base)</div>
                     </div>
                     <div>
-                        <div class="proof-stat">Zero<span> SaaS</span></div>
-                        <div class="proof-desc">Sovereign local execution &amp; air-gapped intake</div>
+                        <div class="proof-stat">+33.4<span>%</span></div>
+                        <div class="proof-desc">Schedule P80 shift (615.7d to 821.2d on 540d base)</div>
                     </div>
                     <div>
-                        <div class="proof-stat">100<span>%</span></div>
-                        <div class="proof-desc">Defined inputs to audit-grade outputs</div>
+                        <div class="proof-stat">19.6<span>%</span></div>
+                        <div class="proof-desc">Joint cost + schedule P80 breach (32.3% under stress)</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="package">
+        <section id="visibility">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">01 // Standardized Gate Artifacts, Not Ad-Hoc Guesswork</span>
-                    <h2 class="section-title">Exact inputs in. Ironclad gate artifacts out.</h2>
+                    <span class="section-label">01 // Coupled Multi-Plane Visibility</span>
+                    <h2 class="section-title">Why reality matters.</h2>
                     <p class="section-desc">
-                        Builds governed by DOE LPO, federal grants, hyperscale power mandates, and institutional debt face strict capital gates—yet most submit fragmented schedules and unverified contingencies. EMX locks scope to exact canonical rules at a fixed fee.
+                        Conventional risk tools run discrete, uncoupled passes built on baseline assumptions. Built on real schedule and cost actuals across hundreds of executed build projects, DOE, and ISO operations, EMX unlocks coupled multi-plane evaluation across millions of simultaneous variables—exposing compound exposure and defining the management controls required before capital is committed.
                     </p>
                 </div>
 
                 <div class="grid-3">
                     <div class="card">
-                        <div class="card-metric">Canon<span> Lock</span></div>
-                        <h3>DOE O 413.3C · GAO-20-195G · EIA-748</h3>
-                        <p>Every package aligns directly to federal gate authority, P50/P80/P90 quantitative risk confidence rules, independent cost/schedule rigor, and IMS/ORR readiness standards.</p>
-                        <div class="card-source">GOVERNANCE // DOE G 413.3-7A &amp; 413.3-21A</div>
+                        <span class="gate-badge">COMPOUND BREACH</span>
+                        <h3>Simultaneous Cost + Schedule Failure</h3>
+                        <div class="card-detail-label">What It Makes Visible</div>
+                        <p>When cost and schedule thresholds fail together under real execution, equipment, and startup pressure.</p>
+                        <div class="card-detail-label">Why It Matters</div>
+                        <p>Invisible in isolated forecasts—this is compound risk you actually have.</p>
+                        <div class="card-source">COUPLED MULTI-PLANE EXPOSURE</div>
                     </div>
+
                     <div class="card">
-                        <div class="card-metric">Empirical<span> Depth</span></div>
-                        <h3>Millions of Actuals &amp; Field Physics</h3>
-                        <p>Anonymized craft manhour and startup distributions across 15+ builds, DOE PARS, GAO audits, FERC/EIA COD variance logs, and modular Richardson/regional cost tables.</p>
-                        <div class="card-source">ACTUALS LIBRARY // PHYSICS SEPARATED FROM PRICING</div>
+                        <span class="gate-badge">POST-BREACH REALITY</span>
+                        <h3>Conditional Overrun Severity</h3>
+                        <div class="card-detail-label">What It Makes Visible</div>
+                        <p>How severely cost and schedule escalate once a primary threshold breaks.</p>
+                        <div class="card-detail-label">Why It Matters</div>
+                        <p>Not in single-track runs—this is the real downside sitting on your capital and lending terms.</p>
+                        <div class="card-source">DOWNSIDE &amp; COVENANT EXPOSURE</div>
                     </div>
+
                     <div class="card">
-                        <div class="card-metric">Fixed<span> Fee</span></div>
-                        <h3>Zero Discovery Friction</h3>
-                        <p>Defined customer inputs map straight to standardized PDF, DOCX BOE, and XLSX audit packages—ready for boards, lenders, independent engineers, and regulators.</p>
-                        <div class="card-source">COMMERCIAL MODEL // DEFINED INPUTS TO PERFECTED OUTPUTS</div>
+                        <span class="gate-badge">STRUCTURAL FRAGILITY</span>
+                        <h3>Coupled Schedule &amp; Cost Reality</h3>
+                        <div class="card-detail-label">What It Makes Visible</div>
+                        <p>How float erosion, non-linear logic ties, long-lead equipment, and cost structures interact across real project baselines.</p>
+                        <div class="card-detail-label">Why It Matters</div>
+                        <p>When baseline assumptions are taken at face value, this is complete invisible risk. EMX uses baselines and actuals from hundreds of executed builds—zero assumptions.</p>
+                        <div class="card-source">EMPIRICAL BASELINE &amp; GOVERNANCE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wedges">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">02 // Standalone Two-Gate Wedges</span>
+                    <h2 class="section-title">Fixed-fee CD-X + CD-Y wedge packages</h2>
+                    <p class="section-desc">
+                        Targeted two-gate fixed-fee verification without buying a full multi-gate program or open-ended retainer—each package pairs defined inputs and fixed deliverables with clear gate decision thresholds and lender governance requirements.
+                    </p>
+                </div>
+
+                <div class="wedge-stack">
+                    <div class="wedge-row">
+                        <div class="wedge-meta">
+                            <span class="gate-badge">CD-1 + CD-2</span>
+                            <h3>Scope Basis &amp; Baseline Integrity</h3>
+                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Required Inputs</div>
+                            <p>Preliminary WBS and scope basis, cost estimate or BOE/quote list, initial schedule, and target funding and COD window.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
+                            <p>WBS and baseline alignment review, calibrated cost and schedule P50/P80/P90 curves, and joint cost-schedule P80 exceedance and conditional overrun brief.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Gate Decision Threshold</div>
+                            <p><strong>Cleared:</strong> Joint P80 exceedance &le; 0.15 (or reserve covers conditional overrun above P80) with clean baseline hygiene.<br><strong>Hold for Action:</strong> Exceeds 0.15 without reserve bridge or missing cost-schedule linkage.</p>
+                        </div>
+                    </div>
+
+                    <div class="wedge-row">
+                        <div class="wedge-meta">
+                            <span class="gate-badge">CD-2 + CD-3</span>
+                            <h3>Baseline Lock &amp; Supply Readiness</h3>
+                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Required Inputs</div>
+                            <p>Locked baseline schedule with logic, float, and calendars; commitment and vendor lead-time ledger; engineering and equipment status.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
+                            <p>Float-cliff and non-FS logic-overlap audit, long-lead equipment/skid and craft-drag stress evaluation, and CD-3 gate readiness scorecard.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Gate Decision Threshold</div>
+                            <p><strong>Cleared:</strong> Negative/zero float depth stays bounded within recovery capacity and sequence logic holds.<br><strong>Hold for Action:</strong> Long-lead/skid slippage or negative float outruns recovery buffer.</p>
+                        </div>
+                    </div>
+
+                    <div class="wedge-row">
+                        <div class="wedge-meta">
+                            <span class="gate-badge">CD-3 + Pre-CD-4</span>
+                            <h3>Execution, Startup &amp; Turnover Stress</h3>
+                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Required Inputs</div>
+                            <p>Working schedule with remaining logic, float, and commissioning/startup path; open constraints; target COD milestones.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
+                            <p>Stressed joint cost-schedule tail under long-lead and startup pressure, near-critical path-shift risk map, and Pre-CD-4 turnover readiness brief.</p>
+                        </div>
+                        <div class="wedge-col">
+                            <div class="wedge-col-title">Gate Decision Threshold</div>
+                            <p><strong>Cleared:</strong> Joint tail jump under long-lead and startup stress &le; +0.08 (+8.0 pts) and COD float holds.<br><strong>Hold for Action:</strong> Joint tail jump &gt; +0.08 or startup/tie-in float is exhausted.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -709,157 +786,83 @@
         <section id="gates">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">02 // Prescriptive Gate Deliverable Packages</span>
-                    <h2 class="section-title">The exact package for every capital gate</h2>
+                    <span class="section-label">03 // Full Capital-Gate Coverage</span>
+                    <h2 class="section-title">Single-gate packages from CD-1 through Pre-CD-4</h2>
                     <p class="section-desc">
-                        Each gate deliverable targets a specific financing or execution threshold—giving owners, sponsors, and lenders auditable proof before capital is committed.
+                        Fixed-fee submittal packages for projects, sponsors, and lenders advancing through formal capital, financing, or operational readiness milestones.
                     </p>
                 </div>
 
-                <div class="data-panel" style="margin-top: 0;">
-                    <div class="data-panel-header">
-                        <span class="data-panel-title">CD-1 through Pre-CD-4 Fixed-Fee Submittal Packages</span>
-                        <span class="data-panel-tag">PDF · DOCX BOE · XLSX AUDIT BOOK</span>
+                <div class="grid-4">
+                    <div class="card">
+                        <span class="gate-badge">CD-1</span>
+                        <h3>Alternative Selection &amp; Range Basis</h3>
+                        <div class="card-detail-label">Required Input</div>
+                        <p>Site/equipment basis, WBS outline &amp; scope parameters.</p>
+                        <div class="card-detail-label">Deliverable Output</div>
+                        <p>Conceptual BOE, risk register &amp; calibrated cost/schedule range bounds.</p>
+                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
                     </div>
-                    <table class="emx-table">
-                        <thead>
-                            <tr>
-                                <th>Gate</th>
-                                <th>Package Title</th>
-                                <th>Required Client Input</th>
-                                <th>Exact Submittal Package Delivered</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="gate-badge">CD-1</span></td>
-                                <td><strong>Alternative Selection — Concept &amp; Range Package</strong></td>
-                                <td>Equipment/site basis, WBS structure &amp; project scope parameters</td>
-                                <td><strong>Conceptual BOE, Initial Risk Register &amp; Range Band Output:</strong> Defensible Low / Base / High cost and schedule bounds calibrated to empirical actuals.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="gate-badge">CD-2</span></td>
-                                <td><strong>Performance Baseline / FID — Baseline &amp; QRA Certification</strong></td>
-                                <td>Baseline schedule logic, WBS sheets &amp; contingency targets</td>
-                                <td><strong>Monte Carlo QRA, Independent Review &amp; Threshold Scorecard:</strong> P50/P80/P90 curves, Tornado sensitivity drivers, manhour/duration audit &amp; pass/fail release proof.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="gate-badge">CD-3</span></td>
-                                <td><strong>Start of Construction — IMS Logic &amp; Craft Stress Test</strong></td>
-                                <td>Native Primavera .xer, MS Project &amp; staffing/OEM timelines</td>
-                                <td><strong>14-Point + DOE Logic Audit, Craft Stacking Check &amp; OEM Interface Matrix:</strong> Flags open ends, constraints, float traps, peak manpower stacking &amp; turbine/skid slip exposure.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="gate-badge">Pre-CD-4</span></td>
-                                <td><strong>ORR &amp; First Fire — Commissioning &amp; ORR Dossier</strong></td>
-                                <td>System turnover sequence, flush/blow/loop status &amp; COD date</td>
-                                <td><strong>ORR Verification Dossier, Startup Bottleneck Model &amp; 7-Day Recovery Playbook:</strong> System-by-system readiness sign-off, lube/steam/loop durations &amp; COD recovery actions.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+
+                    <div class="card">
+                        <span class="gate-badge">CD-2</span>
+                        <h3>Performance Baseline &amp; QRA</h3>
+                        <div class="card-detail-label">Required Input</div>
+                        <p>Baseline schedule logic, WBS cost sheets &amp; contingency targets.</p>
+                        <div class="card-detail-label">Deliverable Output</div>
+                        <p>P50/P80/P90 cost &amp; schedule curves, driver sensitivity &amp; baseline audit memo.</p>
+                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
+                    </div>
+
+                    <div class="card">
+                        <span class="gate-badge">CD-3</span>
+                        <h3>Start of Execution &amp; Logic Audit</h3>
+                        <div class="card-detail-label">Required Input</div>
+                        <p>Working schedule (.xer / .mpp / .xml), vendor lead times &amp; staffing plan.</p>
+                        <div class="card-detail-label">Deliverable Output</div>
+                        <p>Schedule logic &amp; float audit, long-lead/skid exposure &amp; execution gate brief.</p>
+                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
+                    </div>
+
+                    <div class="card">
+                        <span class="gate-badge">Pre-CD-4</span>
+                        <h3>Commissioning &amp; Turnover Readiness</h3>
+                        <div class="card-detail-label">Required Input</div>
+                        <p>System turnover sequence, commissioning status &amp; target COD window.</p>
+                        <div class="card-detail-label">Deliverable Output</div>
+                        <p>Commissioning &amp; turnover readiness dossier, bottleneck map &amp; recovery actions.</p>
+                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="analytics">
+        <section id="standards">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">03 // Archer-Harmonia Engine Outputs &amp; Modeling</span>
-                    <h2 class="section-title">How every output is computed</h2>
+                    <span class="section-label">04 // Institutional Lending &amp; Governance Discipline</span>
+                    <h2 class="section-title">Built for lender underwriting, oversight, and direct accountability</h2>
                     <p class="section-desc">
-                        Purpose-built quantitative models coupled directly to schedule logic, craft curves, and system turnover physics.
+                        Built on real schedule and cost actuals across hundreds of executed build projects, DOE, and ISO operations—defining the management requirements and independent technical proof required by institutional lenders, capital committees, and high-stakes industrial and power sponsors.
                     </p>
-                </div>
-
-                <div class="data-panel" style="margin-top: 0;">
-                    <div class="data-panel-header">
-                        <span class="data-panel-title">Computational Models &amp; Gate Outputs</span>
-                        <span class="data-panel-tag">DETERMINISTIC + MONTE CARLO</span>
-                    </div>
-                    <table class="emx-table">
-                        <thead>
-                            <tr>
-                                <th>Program Output</th>
-                                <th>Underlying Computational Model</th>
-                                <th>Calibration &amp; Gate Output</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>P50 / P80 / P90 Cost &amp; Schedule Curves</strong></td>
-                                <td>Latin Hypercube Monte Carlo (10,000–20,000+ runs) coupled across live CPM network logic</td>
-                                <td>Proves contingency adequacy, Tornado risk drivers &amp; COD confidence bounds.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Basis of Estimate &amp; Manhour Curves</strong></td>
-                                <td>WBS normalization matched against empirical craft-hour distributions &amp; modular pricing</td>
-                                <td>Flags understated craft hours, peak manpower stacking &amp; regional cost shifts.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>IMS Logic &amp; Float Integrity Audit</strong></td>
-                                <td>Deterministic graph traversal checking open ends, hard constraints &amp; float erosion</td>
-                                <td>Isolates hidden critical paths, brittle sequence ties &amp; DCMA/DOE anomalies.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Commissioning &amp; ORR Readiness Score</strong></td>
-                                <td>System-boundary turnover modeling across lube flush, steam blow &amp; loop checks</td>
-                                <td>Quantifies cold-to-hot startup duration, first-fire risk &amp; recovery actions.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <section id="pipeline">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">04 // Execution Pipeline &amp; Sovereign IP</span>
-                    <h2 class="section-title">Four-stage production pipeline. Total data sovereignty.</h2>
-                    <p class="section-desc">
-                        Client schedules are quarantined in an air-gapped ingestion sandbox and processed locally on sovereign hardware—keeping physics separated from bid pricing with zero SaaS exposure.
-                    </p>
-                </div>
-
-                <div class="pipeline-grid" style="margin-bottom: 44px;">
-                    <div class="pipe-step">
-                        <span class="pipe-num">01 // INGEST</span>
-                        <h3>Client File Drop</h3>
-                        <p>Quarantines raw P6 .xer, MS Project, and WBS files inside an air-gapped ingestion sandbox.</p>
-                    </div>
-                    <div class="pipe-step">
-                        <span class="pipe-num">02 // CALIBRATE</span>
-                        <h3>Actuals Attachment</h3>
-                        <p>Normalizes WBS accounts against empirical craft manhour and variance distributions.</p>
-                    </div>
-                    <div class="pipe-step">
-                        <span class="pipe-num">03 // SIMULATE</span>
-                        <h3>CPM Monte Carlo</h3>
-                        <p>Runs 20K+ correlated QRA trials, float-erosion checks, and startup bottleneck solvers.</p>
-                    </div>
-                    <div class="pipe-step">
-                        <span class="pipe-num">04 // PACKAGE</span>
-                        <h3>Gate Dossier Out</h3>
-                        <p>Compiles locked math into PDF, DOCX BOE, and XLSX audit books for gate release.</p>
-                    </div>
                 </div>
 
                 <ul class="cap-list">
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div><strong>Sovereign V100 &amp; Container Stack</strong> — Multi-silo architecture separating actuals storage, 20K+ Monte Carlo compute, deterministic CPM graph traversal, and dossier synthesis.</div>
+                        <div><strong>Lender-Grade Management Requirements</strong> — Establishes explicit baseline, logic, contingency, and reporting controls required to qualify and govern project financing.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div><strong>Physics Separated From Pricing</strong> — Durations, manhours, and variance physics stay decoupled from modular regional/Richardson pricing tables and never expose client bid dollars.</div>
+                        <div><strong>Canonical Governance Alignment</strong> — Structured around DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point schedule and baseline standards.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div><strong>Federal &amp; LPO Ready</strong> — Built for SAM.gov / UEI / CAGE-qualified execution across DOE LPO, federal grant, institutional debt, and hyperscale capital programs.</div>
+                        <div><strong>Fixed-Fee Commercial Clarity</strong> — Defined inputs map to defined gate artifacts with no open-ended retainer billing.</div>
                     </li>
                     <li>
                         <span class="cap-marker">&gt;</span>
-                        <div><strong>Compounding Empirical Moat</strong> — Every certified gate run sharpens the Actuals Library, setting an industry standard for pre-capital-release verification.</div>
+                        <div><strong>Sovereign &amp; Air-Gapped Discipline</strong> — Client and lender data stays isolated with strict operational security and zero public cloud leakage.</div>
                     </li>
                 </ul>
             </div>
@@ -869,12 +872,12 @@
             <div class="container cta-inner">
                 <div class="cta-copy">
                     <span class="eyebrow">Direct Package Intake</span>
-                    <h2>Stand in front of the truth with an ironclad gate package.</h2>
-                    <p>Select CD-1, CD-2, CD-3, or Pre-CD-4 scope and submit project inputs for fixed-fee delivery.</p>
+                    <h2>Stand in front of the truth.</h2>
+                    <p>Select a standalone CD-X + CD-Y wedge or single-gate package and submit project inputs for fixed-fee delivery.</p>
                 </div>
                 <div class="cta-action">
                     <a href="mailto:deployment@electronmotive.com" class="btn-primary">deployment@electronmotive.com</a>
-                    <a href="mailto:deployment@electronmotive.com" class="cta-email">electronmotive.com</a>
+                    <a href="https://electronmotive.com" class="cta-email">electronmotive.com</a>
                 </div>
             </div>
         </div>
@@ -882,8 +885,8 @@
 
     <footer>
         <div class="container footer-bottom">
-            <div><span class="footer-brand">EMX</span> &nbsp;·&nbsp; &copy; 2026 Electron Motive &nbsp;·&nbsp; Archer-Harmonia Gate-Artifact System</div>
-            <div>DOE O 413.3C · GAO-20-195G · EIA-748</div>
+            <div><span class="footer-brand">EMX</span> &nbsp;&middot;&nbsp; &copy; 2026 Electron Motive &nbsp;&middot;&nbsp; Houston, Texas</div>
+            <div>DOE O 413.3C &middot; GAO-20-195G &middot; EIA-748 &middot; DCMA 14-Point</div>
         </div>
     </footer>
 
