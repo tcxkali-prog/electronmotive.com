@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive — Unparalleled Visibility</title>
+    <title>EMX | Electron Motive — Lender Diligence &amp; Capital-Gate Deck</title>
     <style>
         :root {
             --bg-obsidian: #050505;
@@ -13,6 +13,8 @@
             --accent-green: #34d366;
             --accent-green-bright: #7ef5a2;
             --accent-green-dim: rgba(52, 211, 102, 0.12);
+            --alert-amber: #fbbf24;
+            --alert-amber-dim: rgba(251, 191, 36, 0.14);
             --text-primary: #f3f4f6;
             --text-metallic: #9ca3af;
             --text-muted: #6b7280;
@@ -102,13 +104,13 @@
         .header-nav {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 22px;
         }
 
         .header-nav a {
             color: var(--text-metallic);
             text-decoration: none;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             transition: color 0.15s ease;
@@ -223,10 +225,10 @@
 
         .proof-stat {
             font-family: var(--font-mono);
-            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-size: clamp(1.55rem, 2.6vw, 2.05rem);
             font-weight: 700;
             color: #ffffff;
-            line-height: 1.1;
+            line-height: 1.15;
             margin-bottom: 6px;
         }
 
@@ -274,16 +276,16 @@
             line-height: 1.65;
         }
 
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
         }
 
         .card {
@@ -313,6 +315,11 @@
             border-radius: 2px;
             letter-spacing: 0.05em;
             margin-bottom: 14px;
+        }
+
+        .badge-hold {
+            background-color: var(--alert-amber);
+            color: #050505;
         }
 
         .card h3 {
@@ -351,86 +358,147 @@
             color: var(--text-muted);
         }
 
-        .wedge-stack {
+        .ama-stack {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        .wedge-row {
+        .ama-row {
             background-color: var(--surface-dark);
             border: 1px solid var(--border-subtle);
             border-left: 3px solid var(--accent-green);
             border-radius: 4px;
-            padding: 28px;
-            display: grid;
-            grid-template-columns: 240px repeat(3, 1fr);
-            gap: 24px;
-            align-items: start;
+            padding: 26px 28px;
+            transition: border-color 0.2s ease;
         }
 
-        .wedge-row:hover {
+        .ama-row:hover {
             border-color: rgba(52, 211, 102, 0.5);
             border-left-color: var(--accent-green-bright);
         }
 
-        .wedge-meta h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-top: 10px;
-            margin-bottom: 6px;
+        .ama-q {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent-green-bright);
+            margin-bottom: 10px;
+            font-weight: 700;
         }
 
-        .wedge-tag {
+        .ama-a {
+            color: var(--text-metallic);
+            font-size: 0.96rem;
+            line-height: 1.65;
+        }
+
+        .ama-a strong {
+            color: var(--text-primary);
+        }
+
+        .data-panel {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .data-panel-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--surface-elevated);
+        }
+
+        .data-panel-title {
             font-family: var(--font-mono);
-            font-size: 0.74rem;
-            color: var(--text-muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .data-panel-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-green);
+            background-color: var(--accent-green-dim);
+            padding: 4px 10px;
+            border-radius: 2px;
             letter-spacing: 0.06em;
         }
 
-        .wedge-col-title {
+        table.emx-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.89rem;
+        }
+
+        table.emx-table th {
             font-family: var(--font-mono);
-            font-size: 0.74rem;
+            font-size: 0.71rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--accent-green);
-            margin-bottom: 8px;
-        }
-
-        .wedge-col p {
-            color: var(--text-metallic);
-            font-size: 0.93rem;
-            line-height: 1.6;
-        }
-
-        .wedge-col p strong {
-            color: var(--text-primary);
-        }
-
-        .cap-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px 32px;
-        }
-
-        .cap-list li {
-            padding: 16px 0;
+            padding: 14px 14px;
             border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            color: var(--text-primary);
-            font-size: 0.96rem;
+            background-color: var(--surface-elevated);
         }
 
-        .cap-marker {
-            color: var(--accent-green);
-            font-family: var(--font-mono);
-            font-weight: 700;
+        table.emx-table td {
+            padding: 15px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-metallic);
+            vertical-align: top;
             line-height: 1.5;
+        }
+
+        table.emx-table td strong {
+            color: var(--text-primary);
+        }
+
+        table.emx-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mono-green {
+            font-family: var(--font-mono);
+            color: var(--accent-green);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .flag-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-green-bright);
+            background-color: var(--accent-green-dim);
+            border: 1px solid rgba(52, 211, 102, 0.35);
+            padding: 2px 7px;
+            border-radius: 2px;
+            margin-right: 4px;
+        }
+
+        .flag-tag-amber {
+            color: var(--alert-amber);
+            background-color: var(--alert-amber-dim);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .hit-highlight {
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(52, 211, 102, 0.55);
+            padding-bottom: 1px;
         }
 
         .cta-band {
@@ -514,24 +582,14 @@
                 position: static !important;
                 background-color: #050505 !important;
             }
-            .card, .wedge-row {
+            .card, .ama-row, .data-panel {
                 background-color: #0b0d0f !important;
                 break-inside: avoid;
             }
         }
 
-        @media (max-width: 1024px) {
-            .grid-4 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .wedge-row {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-        }
-
         @media (max-width: 960px) {
-            .grid-3 {
+            .grid-3, .grid-2 {
                 grid-template-columns: 1fr;
             }
             .proof-strip {
@@ -543,7 +601,7 @@
         }
 
         @media (max-width: 680px) {
-            .cap-list, .proof-strip, .grid-4 {
+            .proof-strip {
                 grid-template-columns: 1fr;
             }
             .brand-divider, .brand-descriptor {
@@ -556,7 +614,7 @@
 
     <header>
         <div class="container header-inner">
-            <a href="#" class="brand-lockup" aria-label="EMX Home">
+            <a href="#top" class="brand-lockup" aria-label="EMX Home">
                 <svg class="brand-svg" viewBox="0 0 280 86" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMX">
                     <defs>
                         <linearGradient id="metal-emerald-fill" x1="140" y1="4" x2="140" y2="82" gradientUnits="userSpaceOnUse">
@@ -614,257 +672,263 @@
                           opacity="0.55"/>
                 </svg>
                 <div class="brand-divider"></div>
-                <div class="brand-descriptor">Gate-Artifact <span>//</span> Analytics</div>
+                <div class="brand-descriptor">Gate-Artifact <span>//</span> Diligence</div>
             </a>
             <nav class="header-nav">
-                <a href="#visibility">Why Reality Matters</a>
-                <a href="#wedges">CD-X + CD-Y Wedges</a>
-                <a href="#gates">Gate Suite</a>
-                <a href="#standards">Governance</a>
-                <a href="#contact">Deploy</a>
+                <a href="#ama">01 // Diligence AMA</a>
+                <a href="#pedigree">02 // Pedigree</a>
+                <a href="#backtest">03 // Back-Test</a>
+                <a href="#cases">04 // Cases</a>
+                <a href="#deliverable">05 // Deliverable</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="top">
         <section class="hero">
             <div class="container">
-                <span class="eyebrow">Electron Motive // Archer-Harmonia Capital-Gate System</span>
+                <span class="eyebrow">Electron Motive // Capital-Gate Diligence</span>
                 <h1>Unparalleled Visibility.</h1>
                 <div class="hero-lead-stack">
                     <p class="hero-lead">
-                        <strong>EMX reduces institutional lending risk by exposing what conventional controls leave invisible.</strong> Single-track schedule and cost models miss how compound tail risks collide. The exposure is not small—and we have the empirical calibration data to prove it.
+                        <strong>Standard single-track schedule and cost reviews evaluate budget and timeline separately.</strong> They are not mathematically wrong on their own terms—they simply stop before accounting for what happens in reality when schedule compression, logic stacking, and long-lead vendor slippage collide with cost and handover pressure in the later stages of a build. You can do something about it before capital locks.
                     </p>
                     <p class="hero-lead">
-                        EMX moves capital-gate verification to a higher dimension—measuring compounding cost-and-schedule tail risk and conditional overruns aligned with DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards, delivering standardized fixed-fee proof and defining the management requirements major lenders and sponsors need to underwrite and govern capital before funding locks.
+                        EMX does not replace your Independent Engineer or EPC controls. We run a focused, fixed-fee capital-gate underwriting filter (<code>CD-1</code> through <code>Pre-CD-4</code>, or standalone two-gate wedges) aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—delivering a clear <strong>Cleared</strong> or <strong>Hold for Action</strong> determination and concrete reserve or draw controls in 5–15 business days.
                     </p>
                 </div>
                 <div class="hero-actions">
-                    <a href="#wedges" class="btn-primary">See CD-X + CD-Y Wedges</a>
-                    <a href="#visibility" class="btn-secondary">Why Reality Matters</a>
+                    <a href="#ama" class="btn-primary">Start With the Hard Questions</a>
+                    <a href="#backtest" class="btn-secondary">See Retroactive Proof</a>
                 </div>
 
                 <div class="proof-strip">
                     <div>
-                        <div class="proof-stat">12<span>M</span></div>
-                        <div class="proof-desc">Calibration trials (6M baseline vs. 6M tuned)</div>
+                        <div class="proof-stat">5–15<span>d</span></div>
+                        <div class="proof-desc">Fixed-fee gate audit on your actual schedule, WBS, and vendor ledger</div>
                     </div>
                     <div>
-                        <div class="proof-stat">+34.5<span>%</span></div>
-                        <div class="proof-desc">Cost P80 shift ($114.09M to $153.43M on $100M base)</div>
+                        <div class="proof-stat">COUPLED</div>
+                        <div class="proof-desc">Exposes compounding schedule-to-cost friction that standalone curves miss</div>
                     </div>
                     <div>
-                        <div class="proof-stat">+33.4<span>%</span></div>
-                        <div class="proof-desc">Schedule P80 shift (615.7d to 821.2d on 540d base)</div>
+                        <div class="proof-stat">CD-1<span>–4</span></div>
+                        <div class="proof-desc">Full lifecycle gate sequence or standalone two-gate diligence wedges</div>
                     </div>
                     <div>
-                        <div class="proof-stat">19.6<span>%</span></div>
-                        <div class="proof-desc">Joint cost + schedule P80 breach (32.3% under stress)</div>
+                        <div class="proof-stat">ISOLATED</div>
+                        <div class="proof-desc">Stripped of proprietary identifiers and processed on air-gapped hardware</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="visibility">
+        <section id="ama">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">01 // Coupled Multi-Plane Visibility</span>
+                    <span class="section-label">01 // Front-Loaded Diligence AMA</span>
+                    <h2 class="section-title">We predict failures before they impact—starting with these questions.</h2>
+                    <p class="section-desc">
+                        We embrace skeptical diligence. Rather than dance around it, we put it on the table and show how these common questions are accounted for before we get into anything further.
+                    </p>
+                </div>
+
+                <div class="ama-stack">
+                    <div class="ama-row">
+                        <div class="ama-q">Q1 ("Scope Creep Trap"): Why doesn't EMX do full resource leveling, earned value accounting, or BIM/4D clash modeling?</div>
+                        <div class="ama-a">Because we are not competing with your EPC's daily scheduling team or accounting system. Your EPC already has tools to build optimistic schedules—and lenders still get hit with late COD, reserve draws, and covenant stress. EMX is a focused <strong>capital-gate underwriting filter</strong> that tests coupled cost-and-schedule fragility and produces lender-ready gate conditions (<strong>Cleared</strong> vs. <strong>Hold for Action</strong>) in 5–15 business days.</div>
+                    </div>
+
+                    <div class="ama-row">
+                        <div class="ama-q">Q2 ("Single-Variable Blowup"): If I challenge one input distribution or stress parameter, don't all your numbers change?</div>
+                        <div class="ama-a">Individual figures move when inputs change—that is expected in any quantitative review. What does not disappear by tweaking a single parameter is <strong>structural coupling</strong>: stacked dependencies, illusory float buffers, and compounding exposure when commissioning, turnover, and long-lead equipment collide. We inspect sensitivity directly rather than hiding behind static baseline assumptions.</div>
+                    </div>
+
+                    <div class="ama-row">
+                        <div class="ama-q">Q3 ("Independent Engineer Overlap"): Our Independent Engineer (IE) already delivers cost and schedule bounds at financial close. Why add EMX?</div>
+                        <div class="ama-a">EMX does not replace your Independent Engineer. Standard single-track reviews evaluate cost and schedule separately—missing how schedule slippage triggers compounding cost escalation and threatens debt coverage when late COD and capital overrun hit simultaneously. We surface those coupled thresholds early so credit committees can put reserve and draw controls in place before capital locks.</div>
+                    </div>
+
+                    <div class="ama-row">
+                        <div class="ama-q">Q4 ("Historical Transferability"): Every power plant, grid tie-in, or hyperscale facility is different—how do historical records apply?</div>
+                        <div class="ama-a">Equipment tags and megawatts vary; failure mechanics repeat. Across decades of real power and industrial execution records, the same structural patterns—logic compression, illusory float, vendor lead-time slip, and late-stage startup bottlenecks—drive compounding overruns. Committing contingency that is not actually there is preventable when those structural traps are surfaced early.</div>
+                    </div>
+
+                    <div class="ama-row">
+                        <div class="ama-q">Q5 ("Off-the-Shelf Software"): Is any of this built into standard scheduling or project risk tools?</div>
+                        <div class="ama-a">No. Standard tools evaluate schedule uncertainty and cost uncertainty largely as separate tracks. They do not come out of the box with a capital-gate underwriting workflow calibrated to power and infrastructure builds, coupled schedule-to-cost failure mechanics, or fixed-fee <strong>Cleared / Hold for Action</strong> gate deliverables.</div>
+                    </div>
+
+                    <div class="ama-row">
+                        <div class="ama-q">Q6 ("Empirical Archive &amp; Calibration"): Is this a commercial database anyone can query—and how are records handled?</div>
+                        <div class="ama-a">No. There is no off-the-shelf database behind EMX. Our calibration corpus is a proprietary field archive years in the making—built from direct EPC, construction, commissioning, turnover, and plant O&amp;M leadership across major power builds and behind-the-meter industrial and refinery assets, combined with sanitized project controls records and federal/ISO benchmarks. Raw schedules and vendor files do not speak for themselves; it takes decades of execution judgment to normalize broken WBS structures, isolate real logic traps from scheduling noise, and calibrate how field bottlenecks actually compound. Every client file and reference record is stripped of proprietary identifiers and processed on isolated, air-gapped hardware.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pedigree">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">02 // Execution Pedigree &amp; Empirical Calibration</span>
                     <h2 class="section-title">Why reality matters.</h2>
                     <p class="section-desc">
-                        Conventional risk tools run discrete, uncoupled passes built on baseline assumptions. Built on empirical schedule records, cost actuals, and field execution data across hundreds of power and infrastructure project files, DOE benchmarks, and ISO operations, EMX unlocks coupled multi-plane evaluation across millions of simultaneous variables—exposing compound exposure and defining the management controls required before capital is committed.
+                        Built by hands-on power and infrastructure execution leaders and calibrated against real execution records—not unverified contingency guesses.
                     </p>
                 </div>
 
                 <div class="grid-3">
                     <div class="card">
-                        <span class="gate-badge">COMPOUND BREACH</span>
-                        <h3>Simultaneous Cost + Schedule Failure</h3>
-                        <div class="card-detail-label">What It Makes Visible</div>
-                        <p>When cost and schedule thresholds fail together under real execution, equipment, and startup pressure.</p>
-                        <div class="card-detail-label">Why It Matters</div>
-                        <p>Invisible in isolated forecasts—this is compound risk you actually have.</p>
-                        <div class="card-source">COUPLED MULTI-PLANE EXPOSURE</div>
+                        <span class="gate-badge">FIELD EXECUTION</span>
+                        <h3>Power Builds &amp; Behind-the-Meter Assets</h3>
+                        <p>Direct EPC, construction, startup, commissioning, turnover, and plant O&amp;M leadership across major power generation builds and behind-the-meter industrial and refinery power and steam assets—where tie-ins, fuel and steam balance, and COD timing drive real money.</p>
+                        <div class="card-source">PROVEN FIELD EXECUTION PEDIGREE</div>
                     </div>
 
                     <div class="card">
-                        <span class="gate-badge">POST-BREACH REALITY</span>
-                        <h3>Conditional Overrun Severity</h3>
-                        <div class="card-detail-label">What It Makes Visible</div>
-                        <p>How severely cost and schedule escalate once a primary threshold breaks.</p>
-                        <div class="card-detail-label">Why It Matters</div>
-                        <p>Not in single-track runs—this is the real downside sitting on your capital and lending terms.</p>
-                        <div class="card-source">DOWNSIDE &amp; COVENANT EXPOSURE</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">STRUCTURAL FRAGILITY</span>
-                        <h3>Coupled Schedule &amp; Cost Reality</h3>
-                        <div class="card-detail-label">What It Makes Visible</div>
-                        <p>How float erosion, non-linear logic ties, long-lead equipment, and cost structures interact across real project baselines.</p>
-                        <div class="card-detail-label">Why It Matters</div>
-                        <p>When baseline estimates are taken at face value, structural fragility stays hidden. EMX calibrates against empirical schedule and cost records—not unverified contingency guesses.</p>
+                        <span class="gate-badge">EMPIRICAL ARCHIVE</span>
+                        <h3>Proprietary Execution &amp; Controls Corpus</h3>
+                        <p>Calibrated against a multi-decade proprietary archive of real power and industrial execution actuals, normalized schedules, and native procurement and technical records—more than an order of magnitude beyond any single career.</p>
                         <div class="card-source">EMPIRICAL BASELINE &amp; GOVERNANCE</div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <section id="wedges">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">02 // Standalone Two-Gate Wedges</span>
-                    <h2 class="section-title">Fixed-fee CD-X + CD-Y wedge packages</h2>
-                    <p class="section-desc">
-                        Targeted two-gate fixed-fee verification without buying a full multi-gate program or open-ended retainer—each package pairs defined inputs and fixed deliverables with clear gate decision thresholds and lender governance requirements.
-                    </p>
-                </div>
-
-                <div class="wedge-stack">
-                    <div class="wedge-row">
-                        <div class="wedge-meta">
-                            <span class="gate-badge">CD-1 + CD-2</span>
-                            <h3>Scope Basis &amp; Baseline Integrity</h3>
-                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Required Inputs</div>
-                            <p>Preliminary WBS and scope basis, cost estimate or BOE/quote list, initial schedule, and target funding and COD window.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
-                            <p>WBS and baseline alignment review, calibrated cost and schedule P50/P80/P90 curves, and joint cost-schedule P80 exceedance and conditional overrun brief.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Gate Decision Threshold</div>
-                            <p><strong>Cleared:</strong> Joint P80 exceedance &le; 0.15 (or reserve covers conditional overrun above P80) with clean baseline hygiene.<br><strong>Hold for Action:</strong> Exceeds 0.15 without reserve bridge or missing cost-schedule linkage.</p>
-                        </div>
-                    </div>
-
-                    <div class="wedge-row">
-                        <div class="wedge-meta">
-                            <span class="gate-badge">CD-2 + CD-3</span>
-                            <h3>Baseline Lock &amp; Supply Readiness</h3>
-                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Required Inputs</div>
-                            <p>Locked baseline schedule with logic, float, and calendars; commitment and vendor lead-time ledger; engineering and equipment status.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
-                            <p>Float-cliff and non-FS logic-overlap audit, long-lead equipment/skid and craft-drag stress evaluation, and CD-3 gate readiness scorecard.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Gate Decision Threshold</div>
-                            <p><strong>Cleared:</strong> Negative/zero float depth stays bounded within recovery capacity and sequence logic holds.<br><strong>Hold for Action:</strong> Long-lead/skid slippage or negative float outruns recovery buffer.</p>
-                        </div>
-                    </div>
-
-                    <div class="wedge-row">
-                        <div class="wedge-meta">
-                            <span class="gate-badge">CD-3 + Pre-CD-4</span>
-                            <h3>Execution, Startup &amp; Turnover Stress</h3>
-                            <div class="wedge-tag">Standalone Fixed-Fee Wedge</div>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Required Inputs</div>
-                            <p>Working schedule with remaining logic, float, and commissioning/startup path; open constraints; target COD milestones.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Fixed-Fee Deliverables</div>
-                            <p>Stressed joint cost-schedule tail under long-lead and startup pressure, near-critical path-shift risk map, and Pre-CD-4 turnover readiness brief.</p>
-                        </div>
-                        <div class="wedge-col">
-                            <div class="wedge-col-title">Gate Decision Threshold</div>
-                            <p><strong>Cleared:</strong> Joint tail jump under long-lead and startup stress &le; +0.08 (+8.0 pts) and COD float holds.<br><strong>Hold for Action:</strong> Joint tail jump &gt; +0.08 or startup/tie-in float is exhausted.</p>
-                        </div>
+                    <div class="card">
+                        <span class="gate-badge">GOVERNANCE ALIGNMENT</span>
+                        <h3>DOE, GAO, EIA &amp; DCMA Standards</h3>
+                        <p>Structured to support rigorous review against <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> schedule and baseline discipline with isolated, air-gapped handling.</p>
+                        <div class="card-source">INSTITUTIONAL DILIGENCE READY</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="gates">
+        <section id="backtest">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">03 // Full Capital-Gate Coverage</span>
-                    <h2 class="section-title">Single-gate packages from CD-1 through Pre-CD-4</h2>
+                    <span class="section-label">03 // Retroactive Gate-by-Gate Walk-Forward Proof</span>
+                    <h2 class="section-title">Blind gate-by-gate evaluation vs. actual project outcomes.</h2>
                     <p class="section-desc">
-                        Fixed-fee submittal packages for projects, sponsors, and lenders advancing through formal capital, financing, or operational readiness milestones.
+                        To eliminate hindsight bias, each gate is evaluated using <strong>only the baseline, schedule, and cost/vendor state available at that gate</strong>, updating actuals sequentially as gates advance—paired with the exact intervention that changes the outcome.
                     </p>
                 </div>
 
-                <div class="grid-4">
+                <div class="data-panel">
+                    <div class="data-panel-header">
+                        <span class="data-panel-title">Walk-Forward Gate Comparison · Uncoupled View vs. EMX Gate Call vs. Actual</span>
+                        <span class="data-panel-tag">NO HINDSIGHT BIAS · ACTIONABLE GATE LEVERS</span>
+                    </div>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Gate Stage</th>
+                                <th>Gate Inputs</th>
+                                <th>Uncoupled Model (Missed)</th>
+                                <th>EMX Gate Call (Flagged)</th>
+                                <th>Actual Outcome (Hit What EMX Flagged)</th>
+                                <th>Gate Action That Changes It</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono-green">CD-1 / CD-2</td>
+                                <td>Initial WBS, conceptual BOE, preliminary logic, target COD window</td>
+                                <td>Treats contingency as adequate; misses unlinked scope/cost exposure</td>
+                                <td><span class="flag-tag">FLAGS</span> <strong>unlinked WBS-to-cost logic</strong> &amp; early coupled exposure</td>
+                                <td><span class="hit-highlight">Unlinked scope &amp; vendor lead-time hardening</span> drove early cost/schedule drift</td>
+                                <td>Lock WBS-to-cost linkage, size explicit reserve bridge, and mandate logic completeness before baseline sign-off.</td>
+                            </tr>
+                            <tr>
+                                <td class="mono-green">CD-2 / CD-3</td>
+                                <td>Locked baseline, vendor lead-time ledger, float &amp; sequence structure</td>
+                                <td>Assumes linear float burn; misses stacked logic dependencies</td>
+                                <td><span class="flag-tag flag-tag-amber">FLAGS</span> <strong>hidden float-cliff</strong> &amp; <strong>logic stacking</strong>; issues <strong>Hold for Action</strong></td>
+                                <td><span class="hit-highlight">Long-lead equipment/skid slip collapsed float</span> faster than linear forecast</td>
+                                <td>Hold NTP/draw release; enforce vendor expediting hold-points and ring-fence float buffers before execution advances.</td>
+                            </tr>
+                            <tr>
+                                <td class="mono-green">CD-3 / Pre-CD-4</td>
+                                <td>Working schedule, remaining float, commissioning &amp; tie-in sequence</td>
+                                <td>Treats startup window as recoverable buffer; ignores tail coupling</td>
+                                <td><span class="flag-tag flag-tag-amber">FLAGS</span> <strong>compounding late-stage surge</strong> &amp; <strong>startup/COD float exhaustion</strong></td>
+                                <td><span class="hit-highlight">Startup &amp; turnover compression</span> triggered simultaneous cost &amp; COD overrun</td>
+                                <td>Re-sequence turnover ahead of critical tie-ins, isolate startup float, and gate final draws on system readiness.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="cases">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">04 // Perspective-Driven Case Studies</span>
+                    <h2 class="section-title">What early gate visibility means to the party holding the risk.</h2>
+                    <p class="section-desc">
+                        Two representative execution profiles showing how coupled gate proof changes credit sizing, covenants, and commercial commitments before capital locks.
+                    </p>
+                </div>
+
+                <div class="grid-2">
                     <div class="card">
-                        <span class="gate-badge">CD-1</span>
-                        <h3>Alternative Selection &amp; Range Basis</h3>
-                        <div class="card-detail-label">Required Input</div>
-                        <p>Site/equipment basis, WBS outline &amp; scope parameters.</p>
-                        <div class="card-detail-label">Deliverable Output</div>
-                        <p>Conceptual BOE, risk register &amp; calibrated cost/schedule range bounds.</p>
-                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
+                        <span class="gate-badge badge-hold">CASE 01 // PROJECT FINANCE LENDER</span>
+                        <h3>Fast-Track / Cold-Ambient Peaking &amp; Startup Build</h3>
+                        <div class="card-detail-label">The Blind Spot</div>
+                        <p>Standard single-track schedule and cost checks showed acceptable bounds prior to peak winter/startup execution, masking compressed commissioning windows and stacked dependency risk.</p>
+                        <div class="card-detail-label">What EMX Surfaces</div>
+                        <p>Exposes simultaneous cost-and-schedule breach risk and late-stage compounding severity before final debt draws lock.</p>
+                        <div class="card-detail-label">Value to the Lender</div>
+                        <p>Enables targeted covenant and reserve sizing, OEM readiness verification, and disciplined drawdown gating—protecting debt coverage and principal recovery.</p>
+                        <div class="card-source">CREDIT COMMITTEE &amp; RESERVE PROTECTION</div>
                     </div>
 
                     <div class="card">
-                        <span class="gate-badge">CD-2</span>
-                        <h3>Performance Baseline &amp; QRA</h3>
-                        <div class="card-detail-label">Required Input</div>
-                        <p>Baseline schedule logic, WBS cost sheets &amp; contingency targets.</p>
-                        <div class="card-detail-label">Deliverable Output</div>
-                        <p>P50/P80/P90 cost &amp; schedule curves, driver sensitivity &amp; baseline audit memo.</p>
-                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">CD-3</span>
-                        <h3>Start of Execution &amp; Logic Audit</h3>
-                        <div class="card-detail-label">Required Input</div>
-                        <p>Working schedule (.xer / .mpp / .xml), vendor lead times &amp; staffing plan.</p>
-                        <div class="card-detail-label">Deliverable Output</div>
-                        <p>Schedule logic &amp; float audit, long-lead/skid exposure &amp; execution gate brief.</p>
-                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">Pre-CD-4</span>
-                        <h3>Commissioning &amp; Turnover Readiness</h3>
-                        <div class="card-detail-label">Required Input</div>
-                        <p>System turnover sequence, commissioning status &amp; target COD window.</p>
-                        <div class="card-detail-label">Deliverable Output</div>
-                        <p>Commissioning &amp; turnover readiness dossier, bottleneck map &amp; recovery actions.</p>
-                        <div class="card-source">FIXED-FEE GATE PACKAGE</div>
+                        <span class="gate-badge badge-hold">CASE 02 // HYPERSCALE / POWER SPONSOR</span>
+                        <h3>Behind-the-Meter Generation &amp; Grid/Skid Integration</h3>
+                        <div class="card-detail-label">The Blind Spot</div>
+                        <p>Aggressive parallel commissioning and equipment delivery assumptions created a hidden float cliff across critical tie-in and power-delivery milestones.</p>
+                        <div class="card-detail-label">What EMX Surfaces</div>
+                        <p>Exposes where schedule slippage triggers compounding cost escalation and identifies exact pre-COD bottlenecks requiring action.</p>
+                        <div class="card-detail-label">Value to the Sponsor</div>
+                        <p>Protects commercial COD commitments, power and compute delivery schedules, and capital allocation before contracts and financing terms harden.</p>
+                        <div class="card-source">COD &amp; CAPITAL ALLOCATION PROTECTION</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="standards">
+        <section id="deliverable">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label">04 // Institutional Lending &amp; Governance Discipline</span>
-                    <h2 class="section-title">Built for lender underwriting, oversight, and direct accountability</h2>
+                    <span class="section-label">05 // Sample Gate Artifact Package</span>
+                    <h2 class="section-title">Fixed-fee credit &amp; capital-gate deliverables in 5–15 business days.</h2>
                     <p class="section-desc">
-                        Built on empirical schedule records, cost actuals, and field execution data across hundreds of power and infrastructure project files, DOE benchmarks, and ISO operations—defining the management requirements and independent technical proof required by institutional lenders, capital committees, and high-stakes industrial and power sponsors.
+                        Collected remotely or on-site, executed in 5–15 business days by scale tier (40%–50% upfront model allocation, balance upon delivery).
                     </p>
                 </div>
 
-                <ul class="cap-list">
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div><strong>Lender-Grade Management Requirements</strong> — Establishes explicit baseline, logic, contingency, and reporting controls required to qualify and govern project financing.</div>
-                    </li>
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div><strong>Canonical Governance Alignment</strong> — Structured around DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point schedule and baseline standards.</div>
-                    </li>
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div><strong>Fixed-Fee Commercial Clarity</strong> — Defined inputs map to defined gate artifacts with no open-ended retainer billing.</div>
-                    </li>
-                    <li>
-                        <span class="cap-marker">&gt;</span>
-                        <div><strong>Sovereign &amp; Air-Gapped Discipline</strong> — Client and lender data stays isolated with strict operational security and zero public cloud leakage.</div>
-                    </li>
-                </ul>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="gate-badge">ARTIFACT 01</span>
+                        <h3>Gate Determination &amp; Exposure Brief</h3>
+                        <p>Executive determination (<strong>Cleared</strong> or <strong>Hold for Action</strong>), coupled cost-schedule breach thresholds, and late-stage compounding exposure.</p>
+                        <div class="card-source">CREDIT-COMMITTEE READY</div>
+                    </div>
+
+                    <div class="card">
+                        <span class="gate-badge">ARTIFACT 02</span>
+                        <h3>Schedule &amp; Float Diagnostics</h3>
+                        <p>Logic-tie and dependency stacking audit, illusory float exposure, critical/near-critical path shift sensitivity, and long-lead/turnover stress results.</p>
+                        <div class="card-source">DCMA 14-POINT ALIGNED</div>
+                    </div>
+
+                    <div class="card">
+                        <span class="gate-badge">ARTIFACT 03</span>
+                        <h3>Lender &amp; Sponsor Action Controls</h3>
+                        <p>Concrete conditions precedent, contingency/reserve bridge recommendations, and schedule/procurement remediation steps required to clear the gate.</p>
+                        <div class="card-source">GOVERNANCE &amp; COVENANT CONTROLS</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -873,7 +937,7 @@
                 <div class="cta-copy">
                     <span class="eyebrow">Direct Package Intake</span>
                     <h2>Stand in front of the truth.</h2>
-                    <p>Select a standalone CD-X + CD-Y wedge or single-gate package and submit project inputs for fixed-fee delivery.</p>
+                    <p>Request a redacted sample gate dossier or submit project inputs for fixed-fee delivery.</p>
                 </div>
                 <div class="cta-action">
                     <a href="mailto:deployment@electronmotive.com" class="btn-primary">deployment@electronmotive.com</a>
