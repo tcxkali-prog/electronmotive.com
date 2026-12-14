@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupled Tensor Compounding Environment (Archer-CTCE) | Electron Motive (EMX)</title>
+    <meta name="description" content="Capital-gate underwriting and empirical schedule verification via Archer-CTCE (Coupled Tensor Compounding Environment). Calibrated against executed power and industrial builds under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-Point standards.">
+    <link rel="canonical" href="https://electronmotive.com/coupled-tensor-compounding-environment/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "EMX / Archer-CTCE: Coupled Tensor Compounding Environment — Capital-Gate Underwriting & Empirical Schedule Verification",
+      "alternativeHeadline": "Coupled Tensor Compounding Environment",
+      "author": {
+        "@type": "Person",
+        "name": "Timothy Clark"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Electron Motive (EMX)",
+        "url": "https://electronmotive.com"
+      },
+      "datePublished": "2026-12-13",
+      "url": "https://electronmotive.com/coupled-tensor-compounding-environment/"
+    }
+    </script>
+    <style>
+        :root {
+            --bg-obsidian: #050505;
+            --surface-dark: #0b0d0f;
+            --surface-elevated: #111417;
+            --border-subtle: #1e2429;
+            --accent-green: #34d366;
+            --text-primary: #f3f4f6;
+            --text-metallic: #9ca3af;
+            --text-muted: #6b7280;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-subtle);
+            background-color: rgba(5, 5, 5, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            gap: 16px;
+        }
+
+        .brand-link {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--accent-green);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-outline {
+            padding: 9px 16px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .btn-solid {
+            padding: 10px 18px;
+            background-color: var(--accent-green);
+            color: #050505;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+
+        .doc-hero {
+            padding: 64px 0 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        .meta-box {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-green);
+            padding: 18px 22px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-metallic);
+            line-height: 1.7;
+        }
+
+        .meta-box strong {
+            color: var(--text-primary);
+        }
+
+        section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            color: var(--text-metallic);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        ul, ol {
+            margin: 18px 0 24px 22px;
+            color: var(--text-metallic);
+        }
+
+        li {
+            margin-bottom: 16px;
+            line-height: 1.65;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 24px 0;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            background-color: var(--surface-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--surface-elevated);
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-metallic);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .note-box {
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            padding: 16px 20px;
+            font-size: 0.92rem;
+            color: var(--text-metallic);
+            margin-top: 16px;
+        }
+
+        footer {
+            padding: 36px 0 48px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-family: var(--font-mono);
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            header, .header-actions {
+                display: none !important;
+            }
+            h1, h2, th, td, p, li, .meta-box, .note-box {
+                color: #000000 !important;
+                background: #ffffff !important;
+                border-color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="/" class="brand-link">EMX // Electron Motive</a>
+            <div class="header-actions">
+                <a href="/" class="btn-outline">&larr; Capital-Gate Deck</a>
+                <a href="/assets/EMX_Archer_CTCE_White_Paper.pdf" class="btn-solid">Download Monochrome PDF</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="doc-hero">
+            <span class="eyebrow">Standalone Technical White Paper // Archer-CTCE</span>
+            <h1>EMX / ARCHER-CTCE: CAPITAL-GATE UNDERWRITING &amp; EMPIRICAL SCHEDULE VERIFICATION</h1>
+            <div class="meta-box">
+                <div><strong>Prepared by:</strong> Timothy Clark, Electron Motive (EMX)</div>
+                <div><strong>Architecture:</strong> Archer-CTCE (Coupled Tensor Compounding Environment)</div>
+                <div><strong>Package:</strong> Standalone Platform White Paper &amp; Companion Technical Exhibits (Attachments A–F)</div>
+                <div><strong>Standards:</strong> DOE O 413.3C, GAO-20-195G, EIA-748, DCMA 14-Point</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>1. The System &amp; How It Was Built</h2>
+            <p>Megaprojects rarely fail because nobody ran a Monte Carlo simulation. They fail because the underlying schedule was structurally compromised before work began, and conventional reviews missed it.</p>
+            <p>EMX has an extensive project data library, years in the making. This library of real executed projects allowed us to analyze a massive dataset of field actuals, baselines, and real-world failure modes that conventional models omit—things that actually happen on site—and we translated all of it directly into deterministic code. Every rule in the engine is calibrated against real project baselines and their actual downstream outcomes—the unvarnished story told by the projects themselves, across hundreds of completed builds and updates. Model trials, validation runs, and calibration checks confirmed long ago that the engine had already crossed its statistical convergence threshold; we continue validating and curating additional waves of historical schedules not to prove the model works, but to preserve the empirical record and build an authoritative industry reference archive.</p>
+            <p>Starting just under two years ago, that canon was built into Archer-CTCE (the Coupled Tensor Compounding Environment): a deterministic, bare-metal execution engine forged through countless nights, weekends, audits, stress tests, deliberate attempts to break it, persistence and recovery engineering, and strict provenance controls. Legacy planning tools evaluate schedule dates, Work Breakdown Structure (WBS) cost accounts, and physical supply or outage constraints as flat, isolated two-dimensional tables. Archer-CTCE traverses the actual directed precedence graph at the task level and maps those interdependent domains into a coupled multi-dimensional state tensor—so a slip or bottleneck on an individual activity compounds realistically across the others, capturing non-linear trade stacking, standing-army carry, and liquidated damages without exposing proprietary internal weighting mechanics.</p>
+            <p>The result is a complete, functional, tested, and operational system package—not spreadsheets stitched together by hand and typed into a summary. We are not a scheduling team, we are not planners, and we do not compete for ongoing project controls work. We perform a surgical capital-gate underwriting service that compresses weeks of manual diligence into sub-second benchmark cycles, with minimal effort required from your team: clients provide native schedule exports (.xer, .mpp, or .xml), WBS cost ledgers, and vendor/OEM slot logs (or a locally sanitized EMX Origin-H package), and receive a binary CLEARED or HOLD FOR ACTION gate determination, unfunded reserve-gap sizing, and a line-by-line audit and defect ledger—built not merely to evaluate the process, but to be the process.</p>
+        </section>
+
+        <section>
+            <h2>2. Where Legacy Scheduling Stops — And Where Archer-CTCE Transcends It</h2>
+            <p>Experienced schedulers, EPC project directors, and lender technical advisors already know what Primavera P6 and Microsoft Project can do: run deterministic forward and backward CPM passes, flag basic logic counts, and compare two schedule revisions when internal database keys match. Those tools were built to manage task calendars—not to underwrite capital-gate tail risk.</p>
+            <p>Veteran field leaders also recognize the real-world failure modes that destroy megaprojects—positive float evaporating overnight at a seasonal utility outage gate, subsystem turnovers colliding on a shared flush skid in the final 90 days, or an unconverted transformer LOI detonating downstream craft stacking—but until now, those dynamics existed only as unquantified tribal knowledge. Conventional quantitative risk analysis (QRA) tools run 10,000 iterations on top of distorted CPM networks using generic three-point uncertainty templates, producing polished S-curves and tornado plots unanchored from physical execution.</p>
+            <p>Archer-CTCE moves beyond what P6 or standalone QRA can compute, turning field tribal knowledge into deterministic, quantified, and fully auditable underwriting proof:</p>
+            <ul>
+                <li><strong>Activity-Level Float Cliffs &amp; Multi-Path Merge Detonation:</strong> Conventional risk reviews stop at high-level WBS roll-ups, while P6 calculates a single static critical path and reports positive float on near-critical branches until the buffer is already gone. A baseline schedule can show zero negative-float tasks—or +24.0 days of average float—while hidden logic knots, lag chains, and vendor lead times wait for intersecting risk threads to exhaust thin float buffers (+4.0d to +9.0d) and jump onto the critical path simultaneously. Archer-CTCE does not stop at WBS averages; it pinpoints the exact task-level activity identifiers, predecessor chains, and commissioning handoffs where float detonates and maps every cliff back to its origin regardless of Critical Decision gate.</li>
+                <li><strong>Compound Response Curves &amp; Reverse-Sequence Traceability:</strong> Shock events rarely act in isolation, and single-pass CPM math cannot model how simultaneous delays multiply across coupled schedule and cost variables once a threshold is crossed. Archer-CTCE fractures shock events into their underlying components, places triggers at every detected structural intersection, maps those chains in reverse sequence back to their origin, and models the resulting compound response curves and step-function burn jumps once slip compounds across coupled variables.</li>
+                <li><strong>Joint Cost-Schedule Tail Pricing &amp; Reserve-Gap Attribution:</strong> P6 tracks dates without pricing what a post-cliff slip costs in standing-army indirects, overtime trade stacking, or daily liquidated damages, while conventional QRA models cost and schedule on separate tracks. Archer-CTCE couples task-level schedule slip directly to WBS cost accounts and vendor delivery commitments across hundreds of thousands of trials—measuring the exact probability of breaching cost P80 and schedule P80 on the same project path and sizing the unfunded contingency reserve gap down to specific activities and equipment packages.</li>
+                <li><strong>Deterministic Auditability (No Black-Box Decisions):</strong> Federal gate reviewers under DOE O 413.3C and GAO-20-195G—as well as project-finance lenders—reject opaque black-box scores. While internal tensor weights and compounding functions remain proprietary, every flagged float cliff, joint P80 breach, and reserve gap outputs a transparent, line-by-line audit trail tied directly to exact activity identifiers, WBS control accounts, and canonical institutional citations so findings can be verified independently.</li>
+                <li><strong>Zero Invented Assumptions &amp; Omission Screening:</strong> Legacy tools calculate whatever is typed into the file—silently accepting unverified risk entries or ignoring omitted site and equipment hazards. Archer-CTCE prevents fabricated certainty by quarantining unverified risk citations (against the Taxonomy) into a dedicated intake defect log, flagging omitted regional or equipment exposures explicitly, and leaving missing cost or vendor ledgers empty as Float Cliffs rather than inventing entries—ensuring no terms are assumed and nothing is arbitrary.</li>
+                <li><strong>Sub-Second Cross-Revision Lineage Without P6:</strong> Scheduling exports frequently re-number internal database record keys across updates while the underlying human-assigned activity identifiers remain constant, breaking naive file comparisons and masking silent schedule edits. Archer-CTCE reconciles full networks in sub-second cycles without opening P6 through verifiable hash persistence validation—anchoring activity lineage across revisions and flagging every shift in dates, durations, or logic, leaving no known way to alter a schedule file without detection.</li>
+            </ul>
+            <p>To show how these capabilities operate in practice rather than theory—and how they turn field instincts that seasoned operators have relied on for years into quantified capital-gate metrics (joint P80 breach probabilities, unfunded reserve gaps, and activity-level float-cliff triggers)—the table below summarizes four distinct benchmark evaluations drawn directly from EMX's validation suite. Spanning a high-voltage substation gate, a fast-track behind-the-meter startup audit, a 240 MW power island baseline lock, and a 12-million-trial empirical corpus calibration, each row contrasts what legacy Primavera P6 or single-path QRA reports against what Archer-CTCE quantifies at the capital gate:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Benchmark Case &amp; Field Failure Mechanism</th>
+                            <th>What Legacy P6 / Single-Path QRA Shows</th>
+                            <th>What Archer-CTCE Quantifies at the Gate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Case 1: 345 kV Substation &amp; Interconnect Gate (CD-3A) — The Positive-Float Illusion</td>
+                            <td>+24.0 days of average total float and green SPI/CPI indices at Gate CD-3A</td>
+                            <td>Models the hard seasonal transmission outage step-function (PKG-INT-06 / 345 kV backfeed), exposing +70d P80 slip once a thin buffer misses the utility window</td>
+                        </tr>
+                        <tr>
+                            <td>Case 2: 180 MW BTM Fast-Track Facility (T-90d Startup) — Area-to-System Turnover Collision</td>
+                            <td>480.0-day target schedule with +6.0 days of reported float and 74% area progress</td>
+                            <td>Isolates subsystem negative float (SYS-01 Fuel Gas -11.0d, SYS-02 Relay -6.0d, SYS-04 CEMS RATA -16.0d), +68.5d P80 COD slip (Day 548.5), and $1.18M/week burn</td>
+                        </tr>
+                        <tr>
+                            <td>Case 3: 240 MW BTM Power Island &amp; 230 kV GIS (CD-2 Lock) — Vendor LOI &amp; Chrome-Moly MTR Trap</td>
+                            <td>+6.0d to +9.0d paper float buffer on WBS 2000/4000; $316.35M uncoupled P80 cost</td>
+                            <td>Couples GSU transformer LOI (+58d P80 slip) and unplaced P91/P22 MTRs (+86d slip) to $145,000/day LDs, exposing 22.40% to 35.80% joint breach and $39.40M–$62.10M reserve gap</td>
+                        </tr>
+                        <tr>
+                            <td>Case 4: 331-Schedule Empirical Corpus (12.0M Trials) — Uncalibrated Optimism Penalty</td>
+                            <td>Smooth three-point PERT bell curves ($114.091M P80 cost / 615.73d P80 schedule)</td>
+                            <td>Anchoring 6.0M trials to 331 real schedules (98,401 tasks, 216,397 ties) uncovers +$39.335M (+34.48%) P80 cost tail and +205.43d (+33.36%) P80 schedule tail</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note-box">
+                Cases 1–3 represent pre-gate capital underwriting benchmarks calibrated against historical execution distributions; empirical predictive fidelity against realized field outcomes is demonstrated directly in Case 4 and in the blind historical baseline-to-update back-test (Attachment A), where Archer-CTCE flagged 50.59% non-sequential logic and 27.75% lag concentration on a zero-negative-float baseline before 2,898 of 4,093 activities (70.8%) collapsed into negative float down to -550.6 workdays.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Then We Moved the Bar</h2>
+            <p>EMX structured the entire underwriting architecture around the strictest federal capital-asset standards (DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-Point) so there was a clear, unforgiving target from inception—leaving no room for guesswork:</p>
+            <ul>
+                <li><strong>EMX Origin-H (Boundary Discovery &amp; Hashing Utility):</strong> Clients usually already possess the records needed for rigorous underwriting, but critical files sit scattered across drives and directories in fragmented form. EMX Origin-H passively discovers, hashes, and curates all relevant data within a client-defined boundary—whether a single file, a directory, or an enterprise—at high speed without deleting, moving, or altering source files, preparing clean curated inputs for downstream risk analysis without any manual effort from the client team.</li>
+                <li><strong>Canonical Baseline &amp; Source Registry:</strong> Treats the baseline schedule's native activity records, predecessor/successor logic network, float, constraints, lags/leads, and dates as the blind pre-drift reference, reconciling updates across stable activity identifiers and validating every risk driver against canonical institutional source citations (MIT-2000, MIT-2003, GAO-20-195G, DOE-413.3C, EIA-748, DCMA-14PT, USACE-CSRA, FERC-2023, EMX-ARCHIVE).</li>
+                <li><strong>End-to-End Integrated Execution:</strong> Combines base configuration, risk taxonomy, scope applicability/omission screening, empirical curves, forward simulation runs, reverse-sequence origin mapping, historical back-runs, intersection triggers, float-cliff tracking, and compound breach response curves inside the Coupled Tensor Compounding Environment on high-memory bare-metal compute with CUDA/Tensor acceleration for heavy simulation workloads—keeping all records under local vault control instead of external SaaS tools.</li>
+                <li><strong>Discrete Capital-Gate Artifacts:</strong> Delivers binary Critical Decision (CD-1 through Pre-CD-4) go/no-go posture (CLEARED or HOLD FOR ACTION), defines exact remediation gaps if any exist, and outputs monochrome executive dossiers, machine-verifiable audit ledgers, and blind historical back-test verification sheets.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. The Proof: Companion Diligence Exhibits (Available Upon Technical Review)</h2>
+            <p>This paper stands on its own for executive and capital-gate review. For technical diligence teams, lender advisors, and project controls leads who wish to inspect the underlying audit logs, raw back-tests, and sample gate outputs line by line, EMX maintains six standalone companion exhibits (Attachments A–F) available upon request:</p>
+            <ol>
+                <li><strong>Attachment A — Blind Schedule Back-Test (EMX_Case_Study_01_Blind_Backtest_215_216.md):</strong> Blind baseline topology audit (id=215) vs. actual update (id=216) across 4,093 reconciled activity identifiers and 11,036 logic ties—exposing 50.59% non-sequential logic and 27.75% lags at baseline before 2,898 activities (70.8%) collapsed into negative float (-4,404.8 hrs / -550.6 days) in 0.2283s (real 0.27s).</li>
+                <li><strong>Attachment B — Revision Field-Diff &amp; Hash Persistence Audit (EMX_Case_Study_02_Revision_Field_Diff_Audit.md):</strong> Complete field-by-field revision delta audit across all 4,093 matched activities (0 shared internal record keys), tracking every change across float, early/late dates, execution status, remaining duration, and actual dates.</li>
+                <li><strong>Attachment C — Heavy-Industrial Smelter Baseline Inspection (EMX_Case_Study_03_Smelter_Baseline_219.md):</strong> Pre-simulation baseline inspection (Aditya-_Smelter-31.10.25.xer, id=219), isolating 38 active negative-float activities, 1 zero-float activity, 1,652 unconstrained activities, and 2,023 finish-to-start, 601 start-to-start, and 2 finish-to-finish relationships.</li>
+                <li><strong>Attachment D — Coupled Monte Carlo &amp; Intake Defect Gate Verification (EMX_Case_Study_04_Coupled_Monte_Carlo_Defect_Gate.md):</strong> 250,000-trial v2 coupled Monte Carlo verification run proving automated unverified-citation quarantine (RSK-BAD-99), SOUTHEAST_US unmodeled exposure flagging, and monochrome dossier output.</li>
+                <li><strong>Attachment E — Empirical Reference Archive &amp; EMX Origin-H Intake Expansion (EMX_Case_Study_05_Corpus_Intake_Expansion.md):</strong> Multi-source corpus and read-only EMX Origin-H expansion across 331 indexed XERs, 223 unindexed .xer/.mpp schedules (WO 32936 glycol cooling, 6000 Outage Schedule, 2026 TPO), and 70,000+ procurement/technical records.</li>
+                <li><strong>Attachment F — Example Product Outputs &amp; Verifiable Gate Deliverables (EMX_Example_Product_Outputs.md):</strong> Sample Capital-Gate Determination Dossier (CLEARED / HOLD FOR ACTION), machine-verifiable audit and intake-defect ledger, WBS/equipment float-cliff attribution table, 12M-trial calibration benchmark, and quantified tribal-knowledge matrix.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>5. Where We Stand — And What Comes Next</h2>
+            <p>This is where the platform stands today: operational, verified against real project history, and ready for deployment on live capital gates. What is laid out in this paper is only the foundation. Extending from this core engine is a broader operational capability spanning multi-gate walk-forward testing across Critical Decision milestones and direct coupling of schedule networks with work-breakdown cost ledgers and vendor delivery schedules. Whether reviewed standalone at the executive level or audited line by line through the companion technical exhibits, every figure traces to verified inputs and empirical actuals—zero assumptions invented.</p>
+        </section>
+
+        <footer>
+            <div>EMX &middot; &copy; 2026 Electron Motive &middot; Houston, Texas</div>
+            <div><a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a> &middot; <a href="/">electronmotive.com</a></div>
+        </footer>
+    </main>
+
+</body>
+</html>
