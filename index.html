@@ -104,13 +104,13 @@
         .header-nav {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 20px;
         }
 
         .header-nav a {
             color: var(--text-metallic);
             text-decoration: none;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             transition: color 0.15s ease;
@@ -118,6 +118,12 @@
 
         .header-nav a:hover {
             color: var(--accent-green);
+        }
+
+        .header-nav a.nav-whitepaper {
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+            font-weight: 700;
         }
 
         .hero {
@@ -501,6 +507,46 @@
             padding-bottom: 1px;
         }
 
+        .whitepaper-callout {
+            margin-top: 32px;
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-green);
+            border-radius: 4px;
+            padding: 26px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .whitepaper-callout-copy {
+            max-width: 700px;
+        }
+
+        .whitepaper-callout-label {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 6px;
+        }
+
+        .whitepaper-callout h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .whitepaper-callout p {
+            font-size: 0.93rem;
+            color: var(--text-metallic);
+            line-height: 1.55;
+        }
+
         .cta-band {
             padding: 80px 0 64px;
             border-bottom: 1px solid var(--border-subtle);
@@ -569,8 +615,19 @@
             letter-spacing: 0.08em;
         }
 
+        .footer-link {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
         @media print {
-            * {
+            *, *::before, *::after {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -582,7 +639,7 @@
                 position: static !important;
                 background-color: #050505 !important;
             }
-            .card, .ama-row, .data-panel {
+            .card, .ama-row, .data-panel, .whitepaper-callout {
                 background-color: #0b0d0f !important;
                 break-inside: avoid;
             }
@@ -680,6 +737,7 @@
                 <a href="#backtest">03 // Back-Test</a>
                 <a href="#cases">04 // Cases</a>
                 <a href="#deliverable">05 // Deliverable</a>
+                <a href="/coupled-tensor-compounding-environment/" class="nav-whitepaper">White Paper</a>
             </nav>
         </div>
     </header>
@@ -699,7 +757,7 @@
                 </div>
                 <div class="hero-actions">
                     <a href="#ama" class="btn-primary">Start With the Hard Questions</a>
-                    <a href="#backtest" class="btn-secondary">See Retroactive Proof</a>
+                    <a href="/coupled-tensor-compounding-environment/" class="btn-secondary">Read Archer-CTCE White Paper</a>
                 </div>
 
                 <div class="proof-strip">
@@ -929,6 +987,15 @@
                         <div class="card-source">GOVERNANCE &amp; COVENANT CONTROLS</div>
                     </div>
                 </div>
+
+                <div class="whitepaper-callout">
+                    <div class="whitepaper-callout-copy">
+                        <div class="whitepaper-callout-label">Technical Architecture White Paper</div>
+                        <h3>Archer-CTCE: Coupled Tensor Compounding Environment</h3>
+                        <p>Inspect the full architecture brief—covering task-level precedence graph traversal, multi-path float-cliff detonation, reverse-sequence compound response curves, and four benchmark evaluations against legacy P6 and single-path QRA.</p>
+                    </div>
+                    <a href="/coupled-tensor-compounding-environment/" class="btn-secondary">Read White Paper</a>
+                </div>
             </div>
         </section>
 
@@ -950,6 +1017,7 @@
     <footer>
         <div class="container footer-bottom">
             <div><span class="footer-brand">EMX</span> &nbsp;&middot;&nbsp; &copy; 2026 Electron Motive &nbsp;&middot;&nbsp; Houston, Texas</div>
+            <div><a href="/coupled-tensor-compounding-environment/" class="footer-link">White Paper: Coupled Tensor Compounding Environment</a></div>
             <div>DOE O 413.3C &middot; GAO-20-195G &middot; EIA-748 &middot; DCMA 14-Point</div>
         </div>
     </footer>
