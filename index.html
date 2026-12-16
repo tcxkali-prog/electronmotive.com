@@ -6,29 +6,64 @@
   <title>Electron Motive X LLC</title>
   <style>
     :root {
-      --bg: #07090b;
-      --panel: #0d1115;
+      --bg: #050505;
+      --panel: #0c0f0e;
       --ink: #f3f5f7;
       --muted: #9aa4b0;
-      --line: #1e2630;
-      --accent: #38bdf8;
+      --line: #1d2622;
+      --accent: #34d366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
-      padding: 4rem 1.5rem;
     }
-    main {
-      max-width: 760px;
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 2.5rem;
+      padding: 0 1.5rem;
     }
-    .tag {
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand span { color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       letter-spacing: 0.12em;
@@ -37,39 +72,267 @@
       margin-bottom: 1rem;
     }
     h1 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
       margin-bottom: 1.5rem;
     }
-    p {
+    .lead {
+      font-size: 1.12rem;
       color: var(--ink);
-      font-size: 1.05rem;
-      margin-bottom: 1.5rem;
+      max-width: 68ch;
+      margin-bottom: 2rem;
     }
-    .contact {
-      border-top: 1px solid var(--line);
-      padding-top: 1.25rem;
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #050505;
+      font-weight: 700;
+      padding: 0.8rem 1.35rem;
+      border: 1px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.8rem 1.35rem;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      margin-bottom: 2rem;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-top: 0.35rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+    }
+    .card-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card ul {
+      padding-left: 1.15rem;
+      margin-top: 0.5rem;
+    }
+    .card li { margin-bottom: 0.35rem; }
+    .standards {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.75rem;
+    }
+    .intake-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+    .intake-meta {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85rem;
       color: var(--muted);
+      margin-top: 1rem;
     }
-    .contact a {
-      color: var(--ink);
-      text-decoration: none;
+    .intake-meta a { color: var(--accent); }
+    footer {
+      padding: 2.25rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="tag">Electron Motive X LLC</div>
-    <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
-    <p>
-      Running Archer-CTCE v3 across local infrastructure, Electron Motive X LLC evaluates capital-gate readiness from CD-1 through Pre-CD-4 under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks. Backed by 25+ years of hands-on EPC execution and plant O&amp;M, this work builds an Authoritative Archive for federal agencies and institutional lenders.
-    </p>
-    <div class="contact">
-      <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Electron Motive <span>X</span> LLC</a>
+      <nav>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#gates">Capital Gates</a>
+        <a href="#engagement">Engagement</a>
+        <a href="#intake">Deployment Intake</a>
+      </nav>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">EPC Execution &middot; Capital-Gate Underwriting &middot; ICE / ICR</div>
+        <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
+        <p class="lead">
+          Running Archer-CTCE v3 across local infrastructure, Electron Motive X LLC evaluates capital-gate readiness from CD-1 through Pre-CD-4 under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks. Backed by 25+ years of hands-on EPC execution and plant O&amp;M, this work builds an Authoritative Archive for federal agencies and institutional lenders.
+        </p>
+        <div class="actions">
+          <a href="#intake" class="btn-primary">Initiate Deployment Intake</a>
+          <a href="#capabilities" class="btn-secondary">Review Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Core Execution</div>
+          <h2>Schedule, Cost &amp; Field Readiness</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-num">01 // SYSTEM TRANSITION</div>
+            <h3>System Dependent Transition</h3>
+            <p>
+              Structured turnover, critical-path logic verification, and outage-window alignment across complex mechanical, electrical, and commissioning handoffs.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-num">02 // FIELD VERIFICATION</div>
+            <h3>Shakeout &amp; Burn-In</h3>
+            <p>
+              Disciplined pre-operational verification, commitment auditability, and actuals reconciliation designed to expose schedule float cliffs and unpriced scope early.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-num">03 // ANALYTICS &amp; ICE</div>
+            <h3>Progress Vector Analytics</h3>
+            <p>
+              Coupled schedule-to-cost modeling and independent cost review packages built for pre-commitment underwriting and federal capital-gate scrutiny.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gates">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Governance &amp; Standards</div>
+          <h2>CD-1 Through Pre-CD-4 Alignment</h2>
+        </div>
+        <p class="lead" style="margin-bottom: 1.25rem; font-size: 1rem; color: var(--muted);">
+          Every review package is structured around reproducible audit trails, explicit ground rules and assumptions, WBS-level reconciliation, and actionable pre-commitment cures.
+        </p>
+        <div class="standards">
+          <span class="pill">DOE O 413.3C</span>
+          <span class="pill">GAO-20-195G</span>
+          <span class="pill">EIA-748</span>
+          <span class="pill">DCMA 14-Point</span>
+          <span class="pill">CD-1 to Pre-CD-4</span>
+          <span class="pill">Federal &amp; Institutional ICE / ICR</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="engagement">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Operating Model</div>
+          <h2>Fixed-Fee Scope &amp; Principal Delivery</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-num">MODEL // FIXED-FEE</div>
+            <h3>Defined Scope, Clear Gate Output</h3>
+            <ul>
+              <li>Targeted diagnostics and independent cost/schedule reviews delivered on fixed-fee terms.</li>
+              <li>Line-by-line contractor POE vs. ICE bridges, contingency analysis, and vendor/actuals audit flags.</li>
+              <li>Direct principal execution led by Timothy Clark, Managing Partner / Principal.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-num">ARCHIVE // EMPIRICAL BASIS</div>
+            <h3>Authoritative Archive</h3>
+            <ul>
+              <li>Grounded in 25+ years of empirical EPC execution and plant O&amp;M experience.</li>
+              <li>Processed locally on isolated infrastructure with strict data discipline and audit traceability.</li>
+              <li>Built to support federal reviewers, prime contractors, and capital providers before funding locks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intake">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Direct Dispatch</div>
+          <h2>Deployment Intake</h2>
+        </div>
+        <div class="intake-box">
+          <div>
+            <h3>Request a Capital-Gate or ICE Review</h3>
+            <p style="color: var(--muted); margin-top: 0.5rem;">
+              Share project scope, schedule/cost baseline status, target gate milestone, and required turnaround window to initiate intake.
+            </p>
+          </div>
+          <div>
+            <p style="color: var(--ink); font-weight: 600;">Electron Motive X LLC</p>
+            <div class="intake-meta">
+              <div>Direct Dispatch: <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a></div>
+              <div>Domain: electronmotive.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Electron Motive X LLC. All rights reserved.</div>
+      <div><a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a></div>
+    </div>
+  </footer>
 </body>
 </html>
