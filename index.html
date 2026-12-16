@@ -1,197 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive X LLC — Authoritative Archive &amp; Capital-Gate Underwriting</title>
-    <style>
-        :root {
-            --bg-obsidian: #050505;
-            --surface-dark: #0b0d0f;
-            --surface-elevated: #111417;
-            --border-subtle: #1e2429;
-            --accent-green: #34d366;
-            --accent-green-bright: #7ef5a2;
-            --accent-green-dim: rgba(52, 211, 102, 0.12);
-            --alert-amber: #fbbf24;
-            --alert-amber-dim: rgba(251, 191, 36, 0.14);
-            --text-primary: #f3f4f6;
-            --text-metallic: #9ca3af;
-            --text-muted: #6b7280;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-        }
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; background-color: var(--bg-obsidian); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.6; }
-        body { background-color: var(--bg-obsidian); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
-        .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-        header { border-bottom: 1px solid var(--border-subtle); background-color: rgba(5, 5, 5, 0.94); position: sticky; top: 0; z-index: 100; }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
-        .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; font-family: var(--font-mono); color: var(--text-primary); font-weight: 700; letter-spacing: 0.12em; }
-        .brand-lockup span { color: var(--accent-green); }
-        .header-nav { display: flex; align-items: center; gap: 18px; }
-        .header-nav a { color: var(--text-metallic); text-decoration: none; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
-        .header-nav a:hover { color: var(--accent-green); }
-        .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border-subtle); }
-        .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 18px; display: inline-block; }
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; max-width: 960px; margin-bottom: 24px; color: #ffffff; }
-        .hero-lead { font-size: 1.12rem; color: var(--text-metallic); line-height: 1.65; max-width: 860px; margin-bottom: 18px; }
-        .hero-lead strong { color: var(--text-primary); }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 48px; }
-        .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; background-color: var(--accent-green); color: #050505; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; }
-        .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-radius: 3px; cursor: pointer; }
-        .proof-strip { border-top: 1px solid var(--border-subtle); padding-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-        .proof-stat { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; color: #ffffff; line-height: 1.15; margin-bottom: 6px; }
-        .proof-stat span { color: var(--accent-green); }
-        .proof-desc { font-size: 0.88rem; color: var(--text-metallic); }
-        section { padding: 72px 0; border-bottom: 1px solid var(--border-subtle); }
-        .section-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 10px; display: block; }
-        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: #f3f4f6; margin-bottom: 12px; }
-        .section-desc { color: var(--text-metallic); max-width: 860px; margin-bottom: 32px; }
-        .data-panel { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); border-radius: 4px; overflow-x: auto; }
-        .data-panel-header { padding: 16px 22px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background-color: var(--surface-elevated); font-family: var(--font-mono); font-size: 0.78rem; }
-        table.emx-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.89rem; }
-        table.emx-table th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--accent-green); padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); background-color: var(--surface-elevated); }
-        table.emx-table td { padding: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-metallic); vertical-align: top; }
-        table.emx-table td strong { color: var(--text-primary); }
-        .mono-green { font-family: var(--font-mono); color: var(--accent-green); font-weight: 700; white-space: nowrap; }
-        .mono-amber { font-family: var(--font-mono); color: var(--alert-amber); font-weight: 700; white-space: nowrap; }
-        .flag-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent-green-bright); background-color: var(--accent-green-dim); border: 1px solid rgba(52, 211, 102, 0.35); padding: 2px 7px; border-radius: 2px; }
-        .flag-tag-amber { color: var(--alert-amber); background-color: var(--alert-amber-dim); border-color: rgba(251, 191, 36, 0.4); }
-        .callout-amber { margin-top: 24px; background-color: var(--surface-dark); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid var(--alert-amber); border-radius: 4px; padding: 20px 24px; color: var(--text-metallic); }
-        .callout-amber strong { color: var(--text-primary); }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .card { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); padding: 24px; border-radius: 4px; }
-        .card h3 { color: #ffffff; font-size: 1.1rem; margin-bottom: 10px; }
-        .card p { color: var(--text-metallic); font-size: 0.94rem; }
-        footer { padding: 32px 0; color: var(--text-muted); font-size: 0.85rem; }
-        @media (max-width: 900px) { .proof-strip, .grid-3 { grid-template-columns: 1fr; } .header-nav { display: none; } }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electron Motive X LLC</title>
+  <style>
+    :root {
+      --bg: #07090b;
+      --panel: #0d1115;
+      --ink: #f3f5f7;
+      --muted: #9aa4b0;
+      --line: #1e2630;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 4rem 1.5rem;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 2.5rem;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    p {
+      color: var(--ink);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .contact a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="container header-inner">
-            <a href="#top" class="brand-lockup">EMX <span>//</span> ARCHIVE &amp; COMPUTE</a>
-            <nav class="header-nav">
-                <a href="#deck">01 // Deck</a>
-                <a href="#archive">02 // Dataset Gate</a>
-                <a href="#ice">03 // Federal ICE</a>
-                <a href="#contact">04 // Intake</a>
-            </nav>
-        </div>
-    </header>
-
-    <main id="top">
-        <section class="hero">
-            <div class="container">
-                <span class="eyebrow">Electron Motive X LLC // Data, Heavy Compute &amp; Capital-Gate Underwriting</span>
-                <h1>Memorializing the Authoritative Archive.</h1>
-                <p class="hero-lead">
-                    <strong>Electron Motive X LLC is a data and heavy-compute firm specializing in EPC and federal capital-gate underwriting.</strong> Backed by <strong>25+ years of empirical employment</strong> across EPC execution, startup/commissioning, and plant operations and maintenance, we archive and process large-scale schedule, cost, and procurement datasets to memorialize an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders.
-                </p>
-                <p class="hero-lead">
-                    Running <strong>Archer-CTCE v3</strong> across isolated hardware, <strong>1,041+ locally indexed files</strong>, and <strong>748 audited `.xer` schedules</strong>, we evaluate gate readiness from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—and integrate upcoming <strong>DOE and DoD Independent Cost Estimate (ICE)</strong> packages before capital locks.
-                </p>
-                <div class="hero-actions">
-                    <a href="#deck" class="btn-primary">7-Slide Gate Walkthrough</a>
-                    <a href="#archive" class="btn-secondary">Qualified Dataset List</a>
-                </div>
-                <div class="proof-strip">
-                    <div><div class="proof-stat">78 <span>/ 748</span></div><div class="proof-desc">Cleared `.xer` schedules (106,756 tasks) out of 748 scanned; 670 quarantined</div></div>
-                    <div><div class="proof-stat">1,041<span>+</span></div><div class="proof-desc">Total indexed files plus 331+ core baselines &amp; 70K+ procurement/technical records</div></div>
-                    <div><div class="proof-stat">25<span>+ YRS</span></div><div class="proof-desc">Empirical employment in EPC construction, commissioning, and plant O&amp;M</div></div>
-                    <div><div class="proof-stat">250<span>K / ICE</span></div><div class="proof-desc">Coupled Monte Carlo trials, 0.23s revision reconciliation &amp; DOE/DoD ICE integration</div></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="deck">
-            <div class="container">
-                <span class="section-label">01 // Interactive 7-Slide Gate Deck</span>
-                <h2 class="section-title">Archer-CTCE v3 — Executive Briefing</h2>
-                <p class="section-desc">Step through the seven-slide capital-gate and federal ICE briefing.</p>
-                <div class="data-panel">
-                    <div class="data-panel-header">
-                        <span id="slide-counter" style="color:var(--accent-green);">SLIDE 01 / 07</span>
-                        <div style="display:flex;gap:8px;">
-                            <button type="button" id="prev-btn" class="btn-secondary" style="padding:6px 12px;">Prev</button>
-                            <button type="button" id="next-btn" class="btn-primary" style="padding:7px 14px;">Next</button>
-                        </div>
-                    </div>
-                    <div id="slide-stage" style="padding:28px;"></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="archive">
-            <div class="container">
-                <span class="section-label">02 // Dataset Hygiene &amp; Qualification Gate</span>
-                <h2 class="section-title">Not all datasets are good enough to run against live projects.</h2>
-                <p class="section-desc">Only <strong>this</strong> vetted list is cleared to calibrate active project runs; quarantined fixtures, edge-less schedules, and small/unverified files are excluded.</p>
-                <div class="data-panel">
-                    <div class="data-panel-header">
-                        <span>CORPUS INVENTORY VS. QUALIFIED PROJECT LIST</span>
-                        <span style="color:var(--accent-green);">78 CLEARED (106,756 TASKS) · 670 QUARANTINED</span>
-                    </div>
-                    <table class="emx-table">
-                        <thead>
-                            <tr><th>Dataset Tier</th><th>Volume</th><th>Status</th><th>Qualification Basis</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>Cleared `.xer` Schedules</strong></td><td class="mono-green">78 / 106,756 Tasks</td><td><span class="flag-tag">THIS LIST // CLEARED</span></td><td>Passed structural gate (<code>&ge;50</code> tasks, <code>&ge;40</code> logic edges, non-fixture/non-template).</td></tr>
-                            <tr><td><strong>Core Baselines &amp; Procurement</strong></td><td class="mono-green">331+ / 70,000+</td><td><span class="flag-tag">THIS LIST // CLEARED</span></td><td>Validated historical baselines and technical/procurement records backed by 25+ years empirical employment.</td></tr>
-                            <tr><td><strong>Live Indexed Repository</strong></td><td class="mono-green">1,041+ Total Files</td><td><span class="flag-tag">INDEXED</span></td><td>Total indexed files across active storage roots; only vetted subsets enter calibration.</td></tr>
-                            <tr><td><strong>Quarantined `.xer` Harvests</strong></td><td class="mono-amber">670 Schedules</td><td><span class="flag-tag flag-tag-amber">NOT GOOD ENOUGH TO RUN</span></td><td>28 fixture/template schedules (9,336 tasks), 1 zero-edge schedule (679 tasks), and 641 under-50-task files blocked.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="callout-amber">
-                    <strong>Strict Qualification Rule:</strong> Raw crawl and fixture schedules are not good enough to run against projects. Only <strong>this</strong> cleared list calibrates Archer-CTCE v3 runs.
-                </div>
-            </div>
-        </section>
-
-        <section id="ice">
-            <div class="container">
-                <span class="section-label">03 // Incoming Phase &amp; Leadership</span>
-                <h2 class="section-title">DOE / DoD Independent Cost Estimate (ICE) Integration</h2>
-                <div class="grid-3">
-                    <div class="card"><h3>Federal ICE Coupling</h3><p>Integrating DOE and DoD Independent Cost Estimate (ICE) workflows directly with schedule topology, float cliffs, and empirical priors.</p></div>
-                    <div class="card"><h3>250K Coupled QRA</h3><p>250,000-trial coupled Monte Carlo simulations and 0.2283s multi-thousand-task revision audits delivering binary Cleared or Hold for Action calls.</p></div>
-                    <div class="card"><h3>Timothy Clark</h3><p><strong>Managing Partner / Principal</strong>, Electron Motive X LLC — 25+ years empirical employment across EPC construction, startup/commissioning, and plant O&amp;M.</p></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container">
-            <strong>Electron Motive X LLC</strong> &nbsp;&middot;&nbsp; Managing Partner / Principal: Timothy Clark &nbsp;&middot;&nbsp; <a href="mailto:deployment@electronmotive.com" style="color:var(--accent-green);">deployment@electronmotive.com</a>
-        </div>
-    </footer>
-
-    <script>
-    (function () {
-        const slides = [
-            ["SLIDE 01 // IDENTITY", "Data & Heavy Compute Capital-Gate Underwriting", "Electron Motive X LLC memorializes the Authoritative Archive for federal and institutional capital-gate underwriting, led by Managing Partner / Principal Timothy Clark."],
-            ["SLIDE 02 // EMPIRICAL DEPTH", "25+ Years Empirical Employment & 1,041+ Indexed Files", "Grounded in 25+ years of EPC construction, startup/commissioning, and plant O&M employment across 1,041+ indexed files, 331+ baselines, and 70,000+ procurement/technical records."],
-            ["SLIDE 03 // DATASET GATE", "78 Cleared .XER Schedules (106,756 Tasks) — Not All Fit to Run", "Out of 748 scanned .xer files, 670 are quarantined (28 fixtures, 1 zero-edge file, 641 under-50-task files); only this vetted 78-schedule set runs against live projects."],
-            ["SLIDE 04 // TOPOLOGY & QRA", "Archer-CTCE v3 Heavy Compute", "Deterministic precedence graph auditing, float-cliff detection, 0.2283s revision reconciliation, and 250,000-trial coupled Monte Carlo simulations."],
-            ["SLIDE 05 // WALK-FORWARD PROOF", "Blind Gate-by-Gate Underwriting", "Evaluates CD-1 through Pre-CD-4 using point-in-time inputs under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards."],
-            ["SLIDE 06 // NEXT PHASE", "DOE & DoD Independent Cost Estimate (ICE) Integration", "Binding federal ICE packages directly to schedule logic, vendor lead-time distributions, and empirical priors."],
-            ["SLIDE 07 // GATE DECISION", "Cleared or Hold for Action in 5–15 Business Days", "Delivers actionable reserve, draw, and cure thresholds before capital commits."]
-        ];
-        let i = 0;
-        const stage = document.getElementById("slide-stage");
-        const counter = document.getElementById("slide-counter");
-        function draw() {
-            counter.textContent = `SLIDE 0${i + 1} / 07`;
-            stage.innerHTML = `<span class="eyebrow">${slides[i][0]}</span><h3 style="color:#fff;font-size:1.25rem;margin-bottom:8px;">${slides[i][1]}</h3><p style="color:var(--text-metallic);">${slides[i][2]}</p>`;
-        }
-        document.getElementById("prev-btn").onclick = () => { i = (i + slides.length - 1) % slides.length; draw(); };
-        document.getElementById("next-btn").onclick = () => { i = (i + 1) % slides.length; draw(); };
-        draw();
-    })();
-    </script>
+  <main>
+    <div class="tag">Electron Motive X LLC</div>
+    <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
+    <p>
+      Running Archer-CTCE v3 across local infrastructure, Electron Motive X LLC evaluates capital-gate readiness from CD-1 through Pre-CD-4 under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks. Backed by 25+ years of hands-on EPC execution and plant O&amp;M, this work builds an Authoritative Archive for federal agencies and institutional lenders.
+    </p>
+    <div class="contact">
+      <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a>
+    </div>
+  </main>
 </body>
 </html>
