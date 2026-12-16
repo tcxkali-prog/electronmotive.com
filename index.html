@@ -1,338 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electron Motive X LLC</title>
-  <style>
-    :root {
-      --bg: #050505;
-      --panel: #0c0f0e;
-      --ink: #f3f5f7;
-      --muted: #9aa4b0;
-      --line: #1d2622;
-      --accent: #34d366;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    header {
-      border-bottom: 1px solid var(--line);
-      background: rgba(5, 5, 5, 0.92);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .brand span { color: var(--accent); }
-    nav {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.92rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-    }
-    nav a:hover { color: var(--accent); }
-    .hero {
-      padding: 5rem 0 4rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .kicker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      max-width: 18ch;
-      margin-bottom: 1.5rem;
-    }
-    .lead {
-      font-size: 1.12rem;
-      color: var(--ink);
-      max-width: 68ch;
-      margin-bottom: 2rem;
-    }
-    .actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #050505;
-      font-weight: 700;
-      padding: 0.8rem 1.35rem;
-      border: 1px solid var(--accent);
-      font-size: 0.92rem;
-    }
-    .btn-secondary {
-      background: transparent;
-      color: var(--ink);
-      padding: 0.8rem 1.35rem;
-      border: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-    .btn-secondary:hover { border-color: var(--accent); }
-    section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .section-head {
-      margin-bottom: 2rem;
-    }
-    h2 {
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      letter-spacing: -0.02em;
-      margin-top: 0.35rem;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 1.5rem;
-    }
-    .card-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.65rem;
-    }
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .card ul {
-      padding-left: 1.15rem;
-      margin-top: 0.5rem;
-    }
-    .card li { margin-bottom: 0.35rem; }
-    .standards {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 0.45rem 0.75rem;
-    }
-    .intake-box {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      align-items: start;
-    }
-    .intake-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 1rem;
-    }
-    .intake-meta a { color: var(--accent); }
-    footer {
-      padding: 2.25rem 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting &amp; Federal ICE</title>
+    <style>
+        :root {
+            --bg-obsidian: #050505;
+            --surface-dark: #0b0d0f;
+            --surface-elevated: #111417;
+            --border-subtle: #1e2429;
+            --accent-green: #34d366;
+            --accent-green-bright: #7ef5a2;
+            --accent-green-dim: rgba(52, 211, 102, 0.12);
+            --alert-amber: #fbbf24;
+            --alert-amber-dim: rgba(251, 191, 36, 0.14);
+            --text-primary: #f3f4f6;
+            --text-metallic: #9ca3af;
+            --text-muted: #6b7280;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; background-color: var(--bg-obsidian); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.6; }
+        body { background-color: var(--bg-obsidian); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+        .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        header { border-bottom: 1px solid var(--border-subtle); background-color: rgba(5, 5, 5, 0.94); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
+        .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; font-family: var(--font-mono); color: var(--text-primary); font-weight: 700; letter-spacing: 0.12em; }
+        .brand-lockup span { color: var(--accent-green); }
+        .header-nav { display: flex; align-items: center; gap: 20px; }
+        .header-nav a { color: var(--text-metallic); text-decoration: none; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .header-nav a:hover { color: var(--accent-green); }
+        .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border-subtle); }
+        .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 18px; display: inline-block; }
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; max-width: 940px; margin-bottom: 24px; color: #ffffff; }
+        .hero-lead { font-size: 1.12rem; color: var(--text-metallic); line-height: 1.68; max-width: 840px; margin-bottom: 18px; }
+        .hero-lead strong { color: var(--text-primary); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 48px; }
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; background-color: var(--accent-green); color: #050505; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-radius: 3px; cursor: pointer; }
+        .proof-strip { border-top: 1px solid var(--border-subtle); padding-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .proof-stat { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 700; color: #ffffff; line-height: 1.15; margin-bottom: 6px; }
+        .proof-stat span { color: var(--accent-green); }
+        .proof-desc { font-size: 0.88rem; color: var(--text-metallic); }
+        section { padding: 72px 0; border-bottom: 1px solid var(--border-subtle); }
+        .section-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: #f3f4f6; margin-bottom: 14px; }
+        .section-desc { color: var(--text-metallic); max-width: 840px; margin-bottom: 32px; font-size: 1.02rem; }
+        .data-panel { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); border-radius: 4px; overflow-x: auto; }
+        .data-panel-header { padding: 16px 22px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background-color: var(--surface-elevated); font-family: var(--font-mono); font-size: 0.78rem; }
+        table.emx-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+        table.emx-table th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--accent-green); padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); background-color: var(--surface-elevated); }
+        table.emx-table td { padding: 16px; border-bottom: 1px solid var(--border-subtle); color: var(--text-metallic); vertical-align: top; }
+        table.emx-table td strong { color: var(--text-primary); }
+        .flag-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent-green-bright); background-color: var(--accent-green-dim); border: 1px solid rgba(52, 211, 102, 0.35); padding: 2px 7px; border-radius: 2px; }
+        .callout-amber { margin-top: 24px; background-color: var(--surface-dark); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid var(--alert-amber); border-radius: 4px; padding: 20px 24px; color: var(--text-metallic); }
+        .callout-amber strong { color: var(--text-primary); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .card { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); padding: 26px; border-radius: 4px; }
+        .card h3 { color: #ffffff; font-size: 1.12rem; margin-bottom: 10px; }
+        .card p { color: var(--text-metallic); font-size: 0.95rem; }
+        .step-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-green); letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        footer { padding: 36px 0; color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 900px) { .proof-strip, .grid-3, .grid-2 { grid-template-columns: 1fr; } .header-nav { display: none; } }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">Electron Motive <span>X</span> LLC</a>
-      <nav>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#gates">Capital Gates</a>
-        <a href="#engagement">Engagement</a>
-        <a href="#intake">Deployment Intake</a>
-      </nav>
-    </div>
-  </header>
+    <header>
+        <div class="container header-inner">
+            <a href="#top" class="brand-lockup">EMX <span>//</span> ELECTRON MOTIVE X</a>
+            <nav class="header-nav">
+                <a href="#problem">01 // Exposure</a>
+                <a href="#discipline">02 // Data Discipline</a>
+                <a href="#ice">03 // Federal ICE</a>
+                <a href="#intake">04 // Engagement</a>
+            </nav>
+        </div>
+    </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div class="kicker">EPC Execution &middot; Capital-Gate Underwriting &middot; ICE / ICR</div>
-        <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
-        <p class="lead">
-          Running Archer-CTCE v3 across local infrastructure, Electron Motive X LLC evaluates capital-gate readiness from CD-1 through Pre-CD-4 under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks. Backed by 25+ years of hands-on EPC execution and plant O&amp;M, this work builds an Authoritative Archive for federal agencies and institutional lenders.
-        </p>
-        <div class="actions">
-          <a href="#intake" class="btn-primary">Initiate Deployment Intake</a>
-          <a href="#capabilities" class="btn-secondary">Review Capabilities</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="capabilities">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Core Execution</div>
-          <h2>Schedule, Cost &amp; Field Readiness</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-num">01 // SYSTEM TRANSITION</div>
-            <h3>System Dependent Transition</h3>
-            <p>
-              Structured turnover, critical-path logic verification, and outage-window alignment across complex mechanical, electrical, and commissioning handoffs.
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-num">02 // FIELD VERIFICATION</div>
-            <h3>Shakeout &amp; Burn-In</h3>
-            <p>
-              Disciplined pre-operational verification, commitment auditability, and actuals reconciliation designed to expose schedule float cliffs and unpriced scope early.
-            </p>
-          </div>
-          <div class="card">
-            <div class="card-num">03 // ANALYTICS &amp; ICE</div>
-            <h3>Progress Vector Analytics</h3>
-            <p>
-              Coupled schedule-to-cost modeling and independent cost review packages built for pre-commitment underwriting and federal capital-gate scrutiny.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="gates">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Governance &amp; Standards</div>
-          <h2>CD-1 Through Pre-CD-4 Alignment</h2>
-        </div>
-        <p class="lead" style="margin-bottom: 1.25rem; font-size: 1rem; color: var(--muted);">
-          Every review package is structured around reproducible audit trails, explicit ground rules and assumptions, WBS-level reconciliation, and actionable pre-commitment cures.
-        </p>
-        <div class="standards">
-          <span class="pill">DOE O 413.3C</span>
-          <span class="pill">GAO-20-195G</span>
-          <span class="pill">EIA-748</span>
-          <span class="pill">DCMA 14-Point</span>
-          <span class="pill">CD-1 to Pre-CD-4</span>
-          <span class="pill">Federal &amp; Institutional ICE / ICR</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="engagement">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Operating Model</div>
-          <h2>Fixed-Fee Scope &amp; Principal Delivery</h2>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-num">MODEL // FIXED-FEE</div>
-            <h3>Defined Scope, Clear Gate Output</h3>
-            <ul>
-              <li>Targeted diagnostics and independent cost/schedule reviews delivered on fixed-fee terms.</li>
-              <li>Line-by-line contractor POE vs. ICE bridges, contingency analysis, and vendor/actuals audit flags.</li>
-              <li>Direct principal execution led by Timothy Clark, Managing Partner / Principal.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="card-num">ARCHIVE // EMPIRICAL BASIS</div>
-            <h3>Authoritative Archive</h3>
-            <ul>
-              <li>Grounded in 25+ years of empirical EPC execution and plant O&amp;M experience.</li>
-              <li>Processed locally on isolated infrastructure with strict data discipline and audit traceability.</li>
-              <li>Built to support federal reviewers, prime contractors, and capital providers before funding locks.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="intake">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Direct Dispatch</div>
-          <h2>Deployment Intake</h2>
-        </div>
-        <div class="intake-box">
-          <div>
-            <h3>Request a Capital-Gate or ICE Review</h3>
-            <p style="color: var(--muted); margin-top: 0.5rem;">
-              Share project scope, schedule/cost baseline status, target gate milestone, and required turnaround window to initiate intake.
-            </p>
-          </div>
-          <div>
-            <p style="color: var(--ink); font-weight: 600;">Electron Motive X LLC</p>
-            <div class="intake-meta">
-              <div>Direct Dispatch: <a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a></div>
-              <div>Domain: electronmotive.com</div>
+    <main id="top">
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Electron Motive X LLC // Capital-Gate Underwriting &amp; Federal ICE</span>
+                <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
+                <p class="hero-lead">
+                    Running <strong>Archer-CTCE v3</strong> across local infrastructure, <strong>Electron Motive X LLC</strong> evaluates capital-gate readiness from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks.
+                </p>
+                <p class="hero-lead">
+                    Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, this work builds an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
+                </p>
+                <div class="hero-actions">
+                    <a href="#ice" class="btn-primary">Probabilistic Federal ICE</a>
+                    <a href="#intake" class="btn-secondary">7-Day Diagnostic Intake</a>
+                </div>
+                <div class="proof-strip">
+                    <div>
+                        <div class="proof-stat">25<span>+ YRS</span></div>
+                        <div class="proof-desc">Execution pedigree across EPC execution and plant O&amp;M</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">331<span>+</span></div>
+                        <div class="proof-desc">Historical project baselines backed by vetted real-world schedules and cost ledgers</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">250<span>K</span></div>
+                        <div class="proof-desc">Coupled cost-schedule trials per regime—never static, isolated guesswork</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">5–15 <span>DAYS</span></div>
+                        <div class="proof-desc">Gate audit turnaround aligned with DOE O 413.3C, GAO-20-195G, EIA-748 &amp; DCMA</div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+        </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Electron Motive X LLC. All rights reserved.</div>
-      <div><a href="mailto:deployment@electronmotive.com">deployment@electronmotive.com</a></div>
-    </div>
-  </footer>
+        <section id="problem">
+            <div class="container">
+                <span class="section-label">01 // Why Conventional Reviews Miss Tail Risk</span>
+                <h2 class="section-title">A green dashboard is not a bankable baseline.</h2>
+                <p class="section-desc">
+                    Standard project controls treat cost variance and schedule logic as separate spreadsheets. On capital-intensive builds, schedule compression immediately drives indirect burn, stand-by labor, and outage window misses.
+                </p>
+                <div class="data-panel">
+                    <div class="data-panel-header">
+                        <span>CONVENTIONAL ESTIMATE REVIEW VS. EMX COUPLED GATE AUDIT</span>
+                        <span style="color:var(--accent-green);">BINARY CALL: CLEARED OR HOLD FOR ACTION</span>
+                    </div>
+                    <table class="emx-table">
+                        <thead>
+                            <tr>
+                                <th>Review Dimension</th>
+                                <th>Conventional Approach</th>
+                                <th>EMX Capital-Gate Standard</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cost &amp; Schedule Link</strong></td>
+                                <td>Cost ranges and schedule risk are modeled independently.</td>
+                                <td><strong>Coupled Execution:</strong> Schedule slippage automatically compounds daily carry, indirects, and outage penalties onto affected WBS accounts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Historical Calibration</strong></td>
+                                <td>Generic textbook percentages or unvetted public templates.</td>
+                                <td><strong>Strict Data Hygiene:</strong> Calibrated exclusively against vetted real-project schedules and historical actuals—templates and incomplete files are quarantined.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contingency Adequacy</strong></td>
+                                <td>Flat contingency percentage applied across the estimate.</td>
+                                <td><strong>Joint Confidence (P50 / P80 / P90):</strong> Measures whether stated contingency actually covers joint cost-schedule tail exposure.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Audit Output</strong></td>
+                                <td>Long narrative caveats with no clear stop-gate threshold.</td>
+                                <td><strong>Actionable Directives:</strong> Binary gate call plus targeted logic, procurement, and outage fixes before funds lock.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="discipline">
+            <div class="container">
+                <span class="section-label">02 // Data Discipline</span>
+                <h2 class="section-title">Having data is easy. Knowing what is clean enough to trust is the difference.</h2>
+                <p class="section-desc">
+                    Raw schedule repositories are full of training templates, broken logic files, and incomplete exports. Running unvetted data against a live capital decision corrupts the baseline.
+                </p>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="step-num">Cleared Calibration Set</span>
+                        <h3>Vetted Real-World Baselines Only</h3>
+                        <p>Only multi-hundred-activity schedules with verified precedence logic, realistic duration dispersion, and real execution pedigree enter EMX calibration—paired with 331+ historical project baselines and structured WBS cost and vendor ledgers.</p>
+                    </div>
+                    <div class="card">
+                        <span class="step-num">Strict Quarantine Gate</span>
+                        <h3>Templates &amp; Broken Files Blocked</h3>
+                        <p>Nearly nine out of ten raw external schedule files fail basic structural integrity checks—missing predecessor logic, synthetic holiday calendars, or fragmentary task lists—and are quarantined before any calibration run begins.</p>
+                    </div>
+                </div>
+                <div class="callout-amber">
+                    <strong>Proprietary Protection:</strong> EMX publishes verified gate thresholds, joint confidence distributions, and traceable Basis of Estimate (BOE) attribution—while keeping underlying model weights and scoring mechanics strictly internal.
+                </div>
+            </div>
+        </section>
+
+        <section id="ice">
+            <div class="container">
+                <span class="section-label">03 // Federal &amp; Institutional Acquisition</span>
+                <h2 class="section-title">DOE &amp; DoD Independent Cost Estimates (ICE) With Joint Probabilities</h2>
+                <p class="section-desc">
+                    Aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, and <strong>DoD CAPE</strong> acquisition standards from <code>CD-1</code> through <code>Pre-CD-4</code>, EMX builds Independent Cost Estimates where every WBS dollar is tied directly to schedule logic and empirical risk.
+                </p>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="step-num">01 // Point Estimate &amp; BOE</span>
+                        <h3>Bottom-Up WBS &amp; Vendor Anchor</h3>
+                        <p>Maps every WBS element to documented vendor quotes, unit-rate benchmarks, and historical actuals—establishing a transparent, auditable baseline with explicit exclusions.</p>
+                    </div>
+                    <div class="card">
+                        <span class="step-num">02 // Coupled Simulation</span>
+                        <h3>250,000-Trial Joint Confidence</h3>
+                        <p>Links WBS cost accounts to precedence logic, vendor lead-time bounds, and outage windows to generate full P10–P90 distributions for cost, schedule, and Joint Confidence Level (JCL).</p>
+                    </div>
+                    <div class="card">
+                        <span class="step-num">03 // Reserve &amp; Cure Proof</span>
+                        <h3>Traceable Contingency Attribution</h3>
+                        <p>Traces reserve shortfalls back to exact bottleneck packages and quantifies how much contingency is saved by locking OEM slots, logic ties, or outage windows prior to approval.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="intake">
+            <div class="container">
+                <span class="section-label">04 // Engagement &amp; Qualification</span>
+                <h2 class="section-title">Start With a 7-Day Critical Path &amp; Gate Diagnostic</h2>
+                <p class="section-desc">
+                    Based on the Texas Gulf Coast, Electron Motive X LLC supports federal program offices, institutional lenders, owners, and EPC leadership ahead of major capital commitments. Detailed Statement of Qualifications (SOQ) and executive execution credentials are provided upon NDA or direct institutional request.
+                </p>
+                <div class="data-panel">
+                    <div class="data-panel-header">
+                        <span>DIRECT INTAKE // ELECTRON MOTIVE X LLC</span>
+                        <span class="flag-tag">SAM.GOV REGISTERED · UEI: JHUELCM27M98</span>
+                    </div>
+                    <table class="emx-table">
+                        <tbody>
+                            <tr>
+                                <td><strong>7-Day Critical Path Startup Diagnostic</strong></td>
+                                <td>Rapid schedule logic, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Capital-Gate &amp; Federal ICE Package</strong></td>
+                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables and reserve attribution in 5–15 business days.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Statement of Qualifications (SOQ) &amp; Intake</strong></td>
+                                <td><a href="mailto:deployment@electronmotive.com" style="color:var(--accent-green);font-family:var(--font-mono);">deployment@electronmotive.com</a> &nbsp;&middot;&nbsp; <a href="https://electronmotive.com" style="color:var(--text-primary);font-family:var(--font-mono);">electronmotive.com</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <strong>Electron Motive X LLC</strong> &nbsp;&middot;&nbsp; Texas Gulf Coast &nbsp;&middot;&nbsp; SAM.gov UEI: JHUELCM27M98 &nbsp;&middot;&nbsp; <a href="mailto:deployment@electronmotive.com" style="color:var(--accent-green);">deployment@electronmotive.com</a>
+        </div>
+    </footer>
 </body>
 </html>
