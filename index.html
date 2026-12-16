@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive — Lender Diligence &amp; Capital-Gate Deck</title>
+    <title>EMX | Electron Motive X LLC — Authoritative Archive &amp; Capital-Gate Underwriting</title>
     <style>
         :root {
             --bg-obsidian: #050505;
@@ -21,723 +21,62 @@
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
         }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--bg-obsidian);
-            color: var(--text-primary);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            background-color: var(--bg-obsidian);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        header {
-            border-bottom: 1px solid var(--border-subtle);
-            background-color: rgba(5, 5, 5, 0.94);
-            backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 84px;
-            gap: 24px;
-        }
-
-        .brand-lockup {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            text-decoration: none;
-        }
-
-        .brand-svg {
-            height: 44px;
-            width: auto;
-            display: block;
-            filter: drop-shadow(0 0 14px rgba(52, 211, 102, 0.24));
-        }
-
-        .brand-divider {
-            width: 1px;
-            height: 28px;
-            background-color: var(--border-subtle);
-        }
-
-        .brand-descriptor {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--text-metallic);
-        }
-
-        .brand-descriptor span {
-            color: var(--accent-green);
-        }
-
-        .header-nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .header-nav a {
-            color: var(--text-metallic);
-            text-decoration: none;
-            font-size: 0.76rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: color 0.15s ease;
-        }
-
-        .header-nav a:hover {
-            color: var(--accent-green);
-        }
-
-        .header-nav a.nav-whitepaper {
-            color: var(--accent-green);
-            font-family: var(--font-mono);
-            font-weight: 700;
-        }
-
-        .hero {
-            padding: 96px 0 72px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .eyebrow {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent-green);
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.65rem, 5.5vw, 4.35rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.025em;
-            max-width: 960px;
-            margin-bottom: 28px;
-            background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 58%, #b4bcc8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-lead-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            max-width: 840px;
-            margin-bottom: 38px;
-        }
-
-        .hero-lead {
-            font-size: 1.15rem;
-            color: var(--text-metallic);
-            line-height: 1.65;
-        }
-
-        .hero-lead strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-            margin-bottom: 56px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px 28px;
-            background-color: var(--accent-green);
-            color: #050505;
-            font-weight: 700;
-            font-size: 0.88rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 3px;
-            transition: transform 0.15s ease, opacity 0.15s ease;
-        }
-
-        .btn-primary:hover {
-            opacity: 0.92;
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 26px;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            font-family: var(--font-mono);
-            font-size: 0.84rem;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            border-radius: 3px;
-            transition: border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
-        }
-
-        .proof-strip {
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 36px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-
-        .proof-stat {
-            font-family: var(--font-mono);
-            font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.15;
-            margin-bottom: 6px;
-        }
-
-        .proof-stat span {
-            color: var(--accent-green);
-        }
-
-        .proof-desc {
-            font-size: 0.88rem;
-            color: var(--text-metallic);
-            line-height: 1.45;
-        }
-
-        section {
-            padding: 80px 0;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .section-header {
-            margin-bottom: 48px;
-        }
-
-        .section-label {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent-green);
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .section-title {
-            font-size: clamp(1.65rem, 3vw, 2.25rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #f3f4f6;
-            margin-bottom: 14px;
-        }
-
-        .section-desc {
-            color: var(--text-metallic);
-            max-width: 840px;
-            font-size: 1.02rem;
-            line-height: 1.65;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .card {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            padding: 30px 26px;
-            border-radius: 4px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            border-color: rgba(52, 211, 102, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .gate-badge {
-            display: inline-block;
-            align-self: flex-start;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #050505;
-            background-color: var(--accent-green);
-            padding: 4px 10px;
-            border-radius: 2px;
-            letter-spacing: 0.05em;
-            margin-bottom: 14px;
-        }
-
-        .badge-hold {
-            background-color: var(--alert-amber);
-            color: #050505;
-        }
-
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #f9fafb;
-            margin-bottom: 16px;
-        }
-
-        .card p {
-            color: var(--text-metallic);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .card p:last-of-type {
-            margin-bottom: 18px;
-        }
-
-        .card-detail-label {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-green);
-            margin-bottom: 5px;
-        }
-
-        .card-source {
-            margin-top: auto;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-subtle);
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .ama-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .ama-row {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-green);
-            border-radius: 4px;
-            padding: 26px 28px;
-            transition: border-color 0.2s ease;
-        }
-
-        .ama-row:hover {
-            border-color: rgba(52, 211, 102, 0.5);
-            border-left-color: var(--accent-green-bright);
-        }
-
-        .ama-q {
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            color: var(--accent-green-bright);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .ama-a {
-            color: var(--text-metallic);
-            font-size: 0.96rem;
-            line-height: 1.65;
-        }
-
-        .ama-a strong {
-            color: var(--text-primary);
-        }
-
-        .data-panel {
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 4px;
-            overflow-x: auto;
-        }
-
-        .data-panel-header {
-            padding: 18px 24px;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background-color: var(--surface-elevated);
-        }
-
-        .data-panel-title {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .data-panel-tag {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--accent-green);
-            background-color: var(--accent-green-dim);
-            padding: 4px 10px;
-            border-radius: 2px;
-            letter-spacing: 0.06em;
-        }
-
-        table.emx-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.89rem;
-        }
-
-        table.emx-table th {
-            font-family: var(--font-mono);
-            font-size: 0.71rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-green);
-            padding: 14px 14px;
-            border-bottom: 1px solid var(--border-subtle);
-            background-color: var(--surface-elevated);
-        }
-
-        table.emx-table td {
-            padding: 15px 14px;
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--text-metallic);
-            vertical-align: top;
-            line-height: 1.5;
-        }
-
-        table.emx-table td strong {
-            color: var(--text-primary);
-        }
-
-        table.emx-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .mono-green {
-            font-family: var(--font-mono);
-            color: var(--accent-green);
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .flag-tag {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent-green-bright);
-            background-color: var(--accent-green-dim);
-            border: 1px solid rgba(52, 211, 102, 0.35);
-            padding: 2px 7px;
-            border-radius: 2px;
-            margin-right: 4px;
-        }
-
-        .flag-tag-amber {
-            color: var(--alert-amber);
-            background-color: var(--alert-amber-dim);
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .hit-highlight {
-            color: var(--text-primary);
-            border-bottom: 1px solid rgba(52, 211, 102, 0.55);
-            padding-bottom: 1px;
-        }
-
-        .whitepaper-callout {
-            margin-top: 32px;
-            background-color: var(--surface-dark);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-green);
-            border-radius: 4px;
-            padding: 26px 28px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .whitepaper-callout-copy {
-            max-width: 700px;
-        }
-
-        .whitepaper-callout-label {
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent-green);
-            margin-bottom: 6px;
-        }
-
-        .whitepaper-callout h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .whitepaper-callout p {
-            font-size: 0.93rem;
-            color: var(--text-metallic);
-            line-height: 1.55;
-        }
-
-        .cta-band {
-            padding: 80px 0 64px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .cta-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 32px;
-        }
-
-        .cta-copy h2 {
-            font-size: clamp(1.95rem, 3.8vw, 3rem);
-            line-height: 1.08;
-            letter-spacing: -0.02em;
-            color: #ffffff;
-            max-width: 680px;
-            margin-bottom: 14px;
-        }
-
-        .cta-copy p {
-            color: var(--text-metallic);
-            font-size: 1.05rem;
-            max-width: 640px;
-        }
-
-        .cta-action {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-width: 280px;
-        }
-
-        .cta-email {
-            font-family: var(--font-mono);
-            font-size: 0.95rem;
-            color: var(--accent-green);
-            text-decoration: none;
-        }
-
-        .cta-email:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            margin-top: auto;
-            padding: 36px 0 40px;
-            background-color: var(--bg-obsidian);
-        }
-
-        .footer-bottom {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .footer-brand {
-            font-family: var(--font-mono);
-            color: var(--text-primary);
-            letter-spacing: 0.08em;
-        }
-
-        .footer-link {
-            color: var(--accent-green);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-        }
-
-        .footer-link:hover {
-            text-decoration: underline;
-        }
-
-        @media print {
-            *, *::before, *::after {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            html, body, section, footer, .cta-band {
-                background-color: #050505 !important;
-                color: #f3f4f6 !important;
-            }
-            header {
-                position: static !important;
-                background-color: #050505 !important;
-            }
-            .card, .ama-row, .data-panel, .whitepaper-callout {
-                background-color: #0b0d0f !important;
-                break-inside: avoid;
-            }
-        }
-
-        @media (max-width: 960px) {
-            .grid-3, .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            .proof-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .header-nav {
-                display: none;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .proof-strip {
-                grid-template-columns: 1fr;
-            }
-            .brand-divider, .brand-descriptor {
-                display: none;
-            }
-        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; background-color: var(--bg-obsidian); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.6; }
+        body { background-color: var(--bg-obsidian); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+        .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        header { border-bottom: 1px solid var(--border-subtle); background-color: rgba(5, 5, 5, 0.94); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
+        .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; font-family: var(--font-mono); color: var(--text-primary); font-weight: 700; letter-spacing: 0.12em; }
+        .brand-lockup span { color: var(--accent-green); }
+        .header-nav { display: flex; align-items: center; gap: 18px; }
+        .header-nav a { color: var(--text-metallic); text-decoration: none; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .header-nav a:hover { color: var(--accent-green); }
+        .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border-subtle); }
+        .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 18px; display: inline-block; }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; max-width: 960px; margin-bottom: 24px; color: #ffffff; }
+        .hero-lead { font-size: 1.12rem; color: var(--text-metallic); line-height: 1.65; max-width: 860px; margin-bottom: 18px; }
+        .hero-lead strong { color: var(--text-primary); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 48px; }
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; background-color: var(--accent-green); color: #050505; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-radius: 3px; cursor: pointer; }
+        .proof-strip { border-top: 1px solid var(--border-subtle); padding-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .proof-stat { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; color: #ffffff; line-height: 1.15; margin-bottom: 6px; }
+        .proof-stat span { color: var(--accent-green); }
+        .proof-desc { font-size: 0.88rem; color: var(--text-metallic); }
+        section { padding: 72px 0; border-bottom: 1px solid var(--border-subtle); }
+        .section-label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-green); margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: #f3f4f6; margin-bottom: 12px; }
+        .section-desc { color: var(--text-metallic); max-width: 860px; margin-bottom: 32px; }
+        .data-panel { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); border-radius: 4px; overflow-x: auto; }
+        .data-panel-header { padding: 16px 22px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background-color: var(--surface-elevated); font-family: var(--font-mono); font-size: 0.78rem; }
+        table.emx-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.89rem; }
+        table.emx-table th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--accent-green); padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); background-color: var(--surface-elevated); }
+        table.emx-table td { padding: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-metallic); vertical-align: top; }
+        table.emx-table td strong { color: var(--text-primary); }
+        .mono-green { font-family: var(--font-mono); color: var(--accent-green); font-weight: 700; white-space: nowrap; }
+        .mono-amber { font-family: var(--font-mono); color: var(--alert-amber); font-weight: 700; white-space: nowrap; }
+        .flag-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent-green-bright); background-color: var(--accent-green-dim); border: 1px solid rgba(52, 211, 102, 0.35); padding: 2px 7px; border-radius: 2px; }
+        .flag-tag-amber { color: var(--alert-amber); background-color: var(--alert-amber-dim); border-color: rgba(251, 191, 36, 0.4); }
+        .callout-amber { margin-top: 24px; background-color: var(--surface-dark); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid var(--alert-amber); border-radius: 4px; padding: 20px 24px; color: var(--text-metallic); }
+        .callout-amber strong { color: var(--text-primary); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .card { background-color: var(--surface-dark); border: 1px solid var(--border-subtle); padding: 24px; border-radius: 4px; }
+        .card h3 { color: #ffffff; font-size: 1.1rem; margin-bottom: 10px; }
+        .card p { color: var(--text-metallic); font-size: 0.94rem; }
+        footer { padding: 32px 0; color: var(--text-muted); font-size: 0.85rem; }
+        @media (max-width: 900px) { .proof-strip, .grid-3 { grid-template-columns: 1fr; } .header-nav { display: none; } }
     </style>
 </head>
 <body>
-
     <header>
         <div class="container header-inner">
-            <a href="#top" class="brand-lockup" aria-label="EMX Home">
-                <svg class="brand-svg" viewBox="0 0 280 86" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMX">
-                    <defs>
-                        <linearGradient id="metal-emerald-fill" x1="140" y1="4" x2="140" y2="82" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#0b3b1e"/>
-                            <stop offset="22%" stop-color="#22a852"/>
-                            <stop offset="36%" stop-color="#8cf5ab"/>
-                            <stop offset="48%" stop-color="#146331"/>
-                            <stop offset="68%" stop-color="#0a2e17"/>
-                            <stop offset="86%" stop-color="#26b859"/>
-                            <stop offset="100%" stop-color="#0d3d1f"/>
-                        </linearGradient>
-                        <linearGradient id="metal-emerald-rim" x1="0" y1="0" x2="280" y2="86" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#9cfab8"/>
-                            <stop offset="28%" stop-color="#28b85a"/>
-                            <stop offset="52%" stop-color="#b9ffd0"/>
-                            <stop offset="78%" stop-color="#1d8f44"/>
-                            <stop offset="100%" stop-color="#7ef0a1"/>
-                        </linearGradient>
-                        <linearGradient id="metal-emerald-inner" x1="0" y1="86" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#6ee894"/>
-                            <stop offset="50%" stop-color="#187839"/>
-                            <stop offset="100%" stop-color="#072110"/>
-                        </linearGradient>
-                    </defs>
-
-                    <path d="M8 6 H84 V21 H26 V35 H72 V50 H26 V65 H84 V80 H8 Z"
-                          fill="url(#metal-emerald-fill)"
-                          stroke="url(#metal-emerald-rim)"
-                          stroke-width="2.6"
-                          stroke-linejoin="miter"/>
-                    <path d="M13 11 H78 M13 11 V75 M13 40 H66 M13 75 H78"
-                          stroke="url(#metal-emerald-inner)"
-                          stroke-width="1.5"
-                          stroke-linecap="square"
-                          opacity="0.7"/>
-
-                    <path d="M98 6 H119 L144 48 L169 6 H190 V80 H171 V36 L144 76 L117 36 V80 H98 Z"
-                          fill="url(#metal-emerald-fill)"
-                          stroke="url(#metal-emerald-rim)"
-                          stroke-width="2.6"
-                          stroke-linejoin="miter"/>
-                    <path d="M104 12 L144 68 L184 12"
-                          stroke="url(#metal-emerald-inner)"
-                          stroke-width="1.5"
-                          opacity="0.65"/>
-
-                    <path d="M202 6 H224 L238 29 L252 6 H274 L249 43 L275 80 H253 L238 56 L223 80 H201 L227 43 Z"
-                          fill="url(#metal-emerald-fill)"
-                          stroke="url(#metal-emerald-rim)"
-                          stroke-width="2.6"
-                          stroke-linejoin="miter"/>
-                    <path d="M208 11 L269 75 M269 11 L208 75"
-                          stroke="url(#metal-emerald-inner)"
-                          stroke-width="1.4"
-                          opacity="0.55"/>
-                </svg>
-                <div class="brand-divider"></div>
-                <div class="brand-descriptor">Gate-Artifact <span>//</span> Diligence</div>
-            </a>
+            <a href="#top" class="brand-lockup">EMX <span>//</span> ARCHIVE &amp; COMPUTE</a>
             <nav class="header-nav">
-                <a href="#ama">01 // Diligence AMA</a>
-                <a href="#pedigree">02 // Pedigree</a>
-                <a href="#backtest">03 // Back-Test</a>
-                <a href="#cases">04 // Cases</a>
-                <a href="#deliverable">05 // Deliverable</a>
-                <a href="/coupled-tensor-compounding-environment/" class="nav-whitepaper">White Paper</a>
+                <a href="#deck">01 // Deck</a>
+                <a href="#archive">02 // Dataset Gate</a>
+                <a href="#ice">03 // Federal ICE</a>
+                <a href="#contact">04 // Intake</a>
             </nav>
         </div>
     </header>
@@ -745,282 +84,114 @@
     <main id="top">
         <section class="hero">
             <div class="container">
-                <span class="eyebrow">Electron Motive // Capital-Gate Diligence</span>
-                <h1>Unparalleled Visibility.</h1>
-                <div class="hero-lead-stack">
-                    <p class="hero-lead">
-                        <strong>Standard single-track schedule and cost reviews evaluate budget and timeline separately.</strong> They are not mathematically wrong on their own terms—they simply stop before accounting for what happens in reality when schedule compression, logic stacking, and long-lead vendor slippage collide with cost and handover pressure in the later stages of a build. You can do something about it before capital locks.
-                    </p>
-                    <p class="hero-lead">
-                        EMX does not replace your Independent Engineer or EPC controls. We run a focused, fixed-fee capital-gate underwriting filter (<code>CD-1</code> through <code>Pre-CD-4</code>, or standalone two-gate wedges) aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—delivering a clear <strong>Cleared</strong> or <strong>Hold for Action</strong> determination and concrete reserve or draw controls in 5–15 business days.
-                    </p>
-                </div>
+                <span class="eyebrow">Electron Motive X LLC // Data, Heavy Compute &amp; Capital-Gate Underwriting</span>
+                <h1>Memorializing the Authoritative Archive.</h1>
+                <p class="hero-lead">
+                    <strong>Electron Motive X LLC is a data and heavy-compute firm specializing in EPC and federal capital-gate underwriting.</strong> Backed by <strong>25+ years of empirical employment</strong> across EPC execution, startup/commissioning, and plant operations and maintenance, we archive and process large-scale schedule, cost, and procurement datasets to memorialize an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders.
+                </p>
+                <p class="hero-lead">
+                    Running <strong>Archer-CTCE v3</strong> across isolated hardware, <strong>1,041+ locally indexed files</strong>, and <strong>748 audited `.xer` schedules</strong>, we evaluate gate readiness from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—and integrate upcoming <strong>DOE and DoD Independent Cost Estimate (ICE)</strong> packages before capital locks.
+                </p>
                 <div class="hero-actions">
-                    <a href="#ama" class="btn-primary">Start With the Hard Questions</a>
-                    <a href="/coupled-tensor-compounding-environment/" class="btn-secondary">Read Archer-CTCE White Paper</a>
+                    <a href="#deck" class="btn-primary">7-Slide Gate Walkthrough</a>
+                    <a href="#archive" class="btn-secondary">Qualified Dataset List</a>
                 </div>
-
                 <div class="proof-strip">
-                    <div>
-                        <div class="proof-stat">5–15<span>d</span></div>
-                        <div class="proof-desc">Fixed-fee gate audit on your actual schedule, WBS, and vendor ledger</div>
-                    </div>
-                    <div>
-                        <div class="proof-stat">COUPLED</div>
-                        <div class="proof-desc">Exposes compounding schedule-to-cost friction that standalone curves miss</div>
-                    </div>
-                    <div>
-                        <div class="proof-stat">CD-1<span>–4</span></div>
-                        <div class="proof-desc">Full lifecycle gate sequence or standalone two-gate diligence wedges</div>
-                    </div>
-                    <div>
-                        <div class="proof-stat">ISOLATED</div>
-                        <div class="proof-desc">Stripped of proprietary identifiers and processed on air-gapped hardware</div>
-                    </div>
+                    <div><div class="proof-stat">78 <span>/ 748</span></div><div class="proof-desc">Cleared `.xer` schedules (106,756 tasks) out of 748 scanned; 670 quarantined</div></div>
+                    <div><div class="proof-stat">1,041<span>+</span></div><div class="proof-desc">Total indexed files plus 331+ core baselines &amp; 70K+ procurement/technical records</div></div>
+                    <div><div class="proof-stat">25<span>+ YRS</span></div><div class="proof-desc">Empirical employment in EPC construction, commissioning, and plant O&amp;M</div></div>
+                    <div><div class="proof-stat">250<span>K / ICE</span></div><div class="proof-desc">Coupled Monte Carlo trials, 0.23s revision reconciliation &amp; DOE/DoD ICE integration</div></div>
                 </div>
             </div>
         </section>
 
-        <section id="ama">
+        <section id="deck">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-label">01 // Front-Loaded Diligence AMA</span>
-                    <h2 class="section-title">We predict failures before they impact—starting with these questions.</h2>
-                    <p class="section-desc">
-                        We embrace skeptical diligence. Rather than dance around it, we put it on the table and show how these common questions are accounted for before we get into anything further.
-                    </p>
-                </div>
-
-                <div class="ama-stack">
-                    <div class="ama-row">
-                        <div class="ama-q">Q1 ("Scope Creep Trap"): Why doesn't EMX do full resource leveling, earned value accounting, or BIM/4D clash modeling?</div>
-                        <div class="ama-a">Because we are not competing with your EPC's daily scheduling team or accounting system. Your EPC already has tools to build optimistic schedules—and lenders still get hit with late COD, reserve draws, and covenant stress. EMX is a focused <strong>capital-gate underwriting filter</strong> that tests coupled cost-and-schedule fragility and produces lender-ready gate conditions (<strong>Cleared</strong> vs. <strong>Hold for Action</strong>) in 5–15 business days.</div>
-                    </div>
-
-                    <div class="ama-row">
-                        <div class="ama-q">Q2 ("Single-Variable Blowup"): If I challenge one input distribution or stress parameter, don't all your numbers change?</div>
-                        <div class="ama-a">Individual figures move when inputs change—that is expected in any quantitative review. What does not disappear by tweaking a single parameter is <strong>structural coupling</strong>: stacked dependencies, illusory float buffers, and compounding exposure when commissioning, turnover, and long-lead equipment collide. We inspect sensitivity directly rather than hiding behind static baseline assumptions.</div>
-                    </div>
-
-                    <div class="ama-row">
-                        <div class="ama-q">Q3 ("Independent Engineer Overlap"): Our Independent Engineer (IE) already delivers cost and schedule bounds at financial close. Why add EMX?</div>
-                        <div class="ama-a">EMX does not replace your Independent Engineer. Standard single-track reviews evaluate cost and schedule separately—missing how schedule slippage triggers compounding cost escalation and threatens debt coverage when late COD and capital overrun hit simultaneously. We surface those coupled thresholds early so credit committees can put reserve and draw controls in place before capital locks.</div>
-                    </div>
-
-                    <div class="ama-row">
-                        <div class="ama-q">Q4 ("Historical Transferability"): Every power plant, grid tie-in, or hyperscale facility is different—how do historical records apply?</div>
-                        <div class="ama-a">Equipment tags and megawatts vary; failure mechanics repeat. Across decades of real power and industrial execution records, the same structural patterns—logic compression, illusory float, vendor lead-time slip, and late-stage startup bottlenecks—drive compounding overruns. Committing contingency that is not actually there is preventable when those structural traps are surfaced early.</div>
-                    </div>
-
-                    <div class="ama-row">
-                        <div class="ama-q">Q5 ("Off-the-Shelf Software"): Is any of this built into standard scheduling or project risk tools?</div>
-                        <div class="ama-a">No. Standard tools evaluate schedule uncertainty and cost uncertainty largely as separate tracks. They do not come out of the box with a capital-gate underwriting workflow calibrated to power and infrastructure builds, coupled schedule-to-cost failure mechanics, or fixed-fee <strong>Cleared / Hold for Action</strong> gate deliverables.</div>
-                    </div>
-
-                    <div class="ama-row">
-                        <div class="ama-q">Q6 ("Empirical Archive &amp; Calibration"): Is this a commercial database anyone can query—and how are records handled?</div>
-                        <div class="ama-a">No. There is no off-the-shelf database behind EMX. Our calibration corpus is a proprietary field archive years in the making—built from direct EPC, construction, commissioning, turnover, and plant O&amp;M leadership across major power builds and behind-the-meter industrial and refinery assets, combined with sanitized project controls records and federal/ISO benchmarks. Raw schedules and vendor files do not speak for themselves; it takes decades of execution judgment to normalize broken WBS structures, isolate real logic traps from scheduling noise, and calibrate how field bottlenecks actually compound. Every client file and reference record is stripped of proprietary identifiers and processed on isolated, air-gapped hardware.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="pedigree">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">02 // Execution Pedigree &amp; Empirical Calibration</span>
-                    <h2 class="section-title">Why reality matters.</h2>
-                    <p class="section-desc">
-                        Built by hands-on power and infrastructure execution leaders and calibrated against real execution records—not unverified contingency guesses.
-                    </p>
-                </div>
-
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="gate-badge">FIELD EXECUTION</span>
-                        <h3>Power Builds &amp; Behind-the-Meter Assets</h3>
-                        <p>Direct EPC, construction, startup, commissioning, turnover, and plant O&amp;M leadership across major power generation builds and behind-the-meter industrial and refinery power and steam assets—where tie-ins, fuel and steam balance, and COD timing drive real money.</p>
-                        <div class="card-source">PROVEN FIELD EXECUTION PEDIGREE</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">EMPIRICAL ARCHIVE</span>
-                        <h3>Proprietary Execution &amp; Controls Corpus</h3>
-                        <p>Calibrated against a multi-decade proprietary archive of real power and industrial execution actuals, normalized schedules, and native procurement and technical records—more than an order of magnitude beyond any single career.</p>
-                        <div class="card-source">EMPIRICAL BASELINE &amp; GOVERNANCE</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">GOVERNANCE ALIGNMENT</span>
-                        <h3>DOE, GAO, EIA &amp; DCMA Standards</h3>
-                        <p>Structured to support rigorous review against <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> schedule and baseline discipline with isolated, air-gapped handling.</p>
-                        <div class="card-source">INSTITUTIONAL DILIGENCE READY</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="backtest">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">03 // Retroactive Gate-by-Gate Walk-Forward Proof</span>
-                    <h2 class="section-title">Blind gate-by-gate evaluation vs. actual project outcomes.</h2>
-                    <p class="section-desc">
-                        To eliminate hindsight bias, each gate is evaluated using <strong>only the baseline, schedule, and cost/vendor state available at that gate</strong>, updating actuals sequentially as gates advance—paired with the exact intervention that changes the outcome.
-                    </p>
-                </div>
-
+                <span class="section-label">01 // Interactive 7-Slide Gate Deck</span>
+                <h2 class="section-title">Archer-CTCE v3 — Executive Briefing</h2>
+                <p class="section-desc">Step through the seven-slide capital-gate and federal ICE briefing.</p>
                 <div class="data-panel">
                     <div class="data-panel-header">
-                        <span class="data-panel-title">Walk-Forward Gate Comparison · Uncoupled View vs. EMX Gate Call vs. Actual</span>
-                        <span class="data-panel-tag">NO HINDSIGHT BIAS · ACTIONABLE GATE LEVERS</span>
+                        <span id="slide-counter" style="color:var(--accent-green);">SLIDE 01 / 07</span>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" id="prev-btn" class="btn-secondary" style="padding:6px 12px;">Prev</button>
+                            <button type="button" id="next-btn" class="btn-primary" style="padding:7px 14px;">Next</button>
+                        </div>
+                    </div>
+                    <div id="slide-stage" style="padding:28px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="archive">
+            <div class="container">
+                <span class="section-label">02 // Dataset Hygiene &amp; Qualification Gate</span>
+                <h2 class="section-title">Not all datasets are good enough to run against live projects.</h2>
+                <p class="section-desc">Only <strong>this</strong> vetted list is cleared to calibrate active project runs; quarantined fixtures, edge-less schedules, and small/unverified files are excluded.</p>
+                <div class="data-panel">
+                    <div class="data-panel-header">
+                        <span>CORPUS INVENTORY VS. QUALIFIED PROJECT LIST</span>
+                        <span style="color:var(--accent-green);">78 CLEARED (106,756 TASKS) · 670 QUARANTINED</span>
                     </div>
                     <table class="emx-table">
                         <thead>
-                            <tr>
-                                <th>Gate Stage</th>
-                                <th>Gate Inputs</th>
-                                <th>Uncoupled Model (Missed)</th>
-                                <th>EMX Gate Call (Flagged)</th>
-                                <th>Actual Outcome (Hit What EMX Flagged)</th>
-                                <th>Gate Action That Changes It</th>
-                            </tr>
+                            <tr><th>Dataset Tier</th><th>Volume</th><th>Status</th><th>Qualification Basis</th></tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td class="mono-green">CD-1 / CD-2</td>
-                                <td>Initial WBS, conceptual BOE, preliminary logic, target COD window</td>
-                                <td>Treats contingency as adequate; misses unlinked scope/cost exposure</td>
-                                <td><span class="flag-tag">FLAGS</span> <strong>unlinked WBS-to-cost logic</strong> &amp; early coupled exposure</td>
-                                <td><span class="hit-highlight">Unlinked scope &amp; vendor lead-time hardening</span> drove early cost/schedule drift</td>
-                                <td>Lock WBS-to-cost linkage, size explicit reserve bridge, and mandate logic completeness before baseline sign-off.</td>
-                            </tr>
-                            <tr>
-                                <td class="mono-green">CD-2 / CD-3</td>
-                                <td>Locked baseline, vendor lead-time ledger, float &amp; sequence structure</td>
-                                <td>Assumes linear float burn; misses stacked logic dependencies</td>
-                                <td><span class="flag-tag flag-tag-amber">FLAGS</span> <strong>hidden float-cliff</strong> &amp; <strong>logic stacking</strong>; issues <strong>Hold for Action</strong></td>
-                                <td><span class="hit-highlight">Long-lead equipment/skid slip collapsed float</span> faster than linear forecast</td>
-                                <td>Hold NTP/draw release; enforce vendor expediting hold-points and ring-fence float buffers before execution advances.</td>
-                            </tr>
-                            <tr>
-                                <td class="mono-green">CD-3 / Pre-CD-4</td>
-                                <td>Working schedule, remaining float, commissioning &amp; tie-in sequence</td>
-                                <td>Treats startup window as recoverable buffer; ignores tail coupling</td>
-                                <td><span class="flag-tag flag-tag-amber">FLAGS</span> <strong>compounding late-stage surge</strong> &amp; <strong>startup/COD float exhaustion</strong></td>
-                                <td><span class="hit-highlight">Startup &amp; turnover compression</span> triggered simultaneous cost &amp; COD overrun</td>
-                                <td>Re-sequence turnover ahead of critical tie-ins, isolate startup float, and gate final draws on system readiness.</td>
-                            </tr>
+                            <tr><td><strong>Cleared `.xer` Schedules</strong></td><td class="mono-green">78 / 106,756 Tasks</td><td><span class="flag-tag">THIS LIST // CLEARED</span></td><td>Passed structural gate (<code>&ge;50</code> tasks, <code>&ge;40</code> logic edges, non-fixture/non-template).</td></tr>
+                            <tr><td><strong>Core Baselines &amp; Procurement</strong></td><td class="mono-green">331+ / 70,000+</td><td><span class="flag-tag">THIS LIST // CLEARED</span></td><td>Validated historical baselines and technical/procurement records backed by 25+ years empirical employment.</td></tr>
+                            <tr><td><strong>Live Indexed Repository</strong></td><td class="mono-green">1,041+ Total Files</td><td><span class="flag-tag">INDEXED</span></td><td>Total indexed files across active storage roots; only vetted subsets enter calibration.</td></tr>
+                            <tr><td><strong>Quarantined `.xer` Harvests</strong></td><td class="mono-amber">670 Schedules</td><td><span class="flag-tag flag-tag-amber">NOT GOOD ENOUGH TO RUN</span></td><td>28 fixture/template schedules (9,336 tasks), 1 zero-edge schedule (679 tasks), and 641 under-50-task files blocked.</td></tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
-        </section>
-
-        <section id="cases">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">04 // Perspective-Driven Case Studies</span>
-                    <h2 class="section-title">What early gate visibility means to the party holding the risk.</h2>
-                    <p class="section-desc">
-                        Two representative execution profiles showing how coupled gate proof changes credit sizing, covenants, and commercial commitments before capital locks.
-                    </p>
-                </div>
-
-                <div class="grid-2">
-                    <div class="card">
-                        <span class="gate-badge badge-hold">CASE 01 // PROJECT FINANCE LENDER</span>
-                        <h3>Fast-Track / Cold-Ambient Peaking &amp; Startup Build</h3>
-                        <div class="card-detail-label">The Blind Spot</div>
-                        <p>Standard single-track schedule and cost checks showed acceptable bounds prior to peak winter/startup execution, masking compressed commissioning windows and stacked dependency risk.</p>
-                        <div class="card-detail-label">What EMX Surfaces</div>
-                        <p>Exposes simultaneous cost-and-schedule breach risk and late-stage compounding severity before final debt draws lock.</p>
-                        <div class="card-detail-label">Value to the Lender</div>
-                        <p>Enables targeted covenant and reserve sizing, OEM readiness verification, and disciplined drawdown gating—protecting debt coverage and principal recovery.</p>
-                        <div class="card-source">CREDIT COMMITTEE &amp; RESERVE PROTECTION</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge badge-hold">CASE 02 // HYPERSCALE / POWER SPONSOR</span>
-                        <h3>Behind-the-Meter Generation &amp; Grid/Skid Integration</h3>
-                        <div class="card-detail-label">The Blind Spot</div>
-                        <p>Aggressive parallel commissioning and equipment delivery assumptions created a hidden float cliff across critical tie-in and power-delivery milestones.</p>
-                        <div class="card-detail-label">What EMX Surfaces</div>
-                        <p>Exposes where schedule slippage triggers compounding cost escalation and identifies exact pre-COD bottlenecks requiring action.</p>
-                        <div class="card-detail-label">Value to the Sponsor</div>
-                        <p>Protects commercial COD commitments, power and compute delivery schedules, and capital allocation before contracts and financing terms harden.</p>
-                        <div class="card-source">COD &amp; CAPITAL ALLOCATION PROTECTION</div>
-                    </div>
+                <div class="callout-amber">
+                    <strong>Strict Qualification Rule:</strong> Raw crawl and fixture schedules are not good enough to run against projects. Only <strong>this</strong> cleared list calibrates Archer-CTCE v3 runs.
                 </div>
             </div>
         </section>
 
-        <section id="deliverable">
+        <section id="ice">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-label">05 // Sample Gate Artifact Package</span>
-                    <h2 class="section-title">Fixed-fee credit &amp; capital-gate deliverables in 5–15 business days.</h2>
-                    <p class="section-desc">
-                        Collected remotely or on-site, executed in 5–15 business days by scale tier (40%–50% upfront model allocation, balance upon delivery).
-                    </p>
-                </div>
-
+                <span class="section-label">03 // Incoming Phase &amp; Leadership</span>
+                <h2 class="section-title">DOE / DoD Independent Cost Estimate (ICE) Integration</h2>
                 <div class="grid-3">
-                    <div class="card">
-                        <span class="gate-badge">ARTIFACT 01</span>
-                        <h3>Gate Determination &amp; Exposure Brief</h3>
-                        <p>Executive determination (<strong>Cleared</strong> or <strong>Hold for Action</strong>), coupled cost-schedule breach thresholds, and late-stage compounding exposure.</p>
-                        <div class="card-source">CREDIT-COMMITTEE READY</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">ARTIFACT 02</span>
-                        <h3>Schedule &amp; Float Diagnostics</h3>
-                        <p>Logic-tie and dependency stacking audit, illusory float exposure, critical/near-critical path shift sensitivity, and long-lead/turnover stress results.</p>
-                        <div class="card-source">DCMA 14-POINT ALIGNED</div>
-                    </div>
-
-                    <div class="card">
-                        <span class="gate-badge">ARTIFACT 03</span>
-                        <h3>Lender &amp; Sponsor Action Controls</h3>
-                        <p>Concrete conditions precedent, contingency/reserve bridge recommendations, and schedule/procurement remediation steps required to clear the gate.</p>
-                        <div class="card-source">GOVERNANCE &amp; COVENANT CONTROLS</div>
-                    </div>
-                </div>
-
-                <div class="whitepaper-callout">
-                    <div class="whitepaper-callout-copy">
-                        <div class="whitepaper-callout-label">Technical Architecture White Paper</div>
-                        <h3>Archer-CTCE: Coupled Tensor Compounding Environment</h3>
-                        <p>Inspect the full architecture brief—covering task-level precedence graph traversal, multi-path float-cliff detonation, reverse-sequence compound response curves, and four benchmark evaluations against legacy P6 and single-path QRA.</p>
-                    </div>
-                    <a href="/coupled-tensor-compounding-environment/" class="btn-secondary">Read White Paper</a>
+                    <div class="card"><h3>Federal ICE Coupling</h3><p>Integrating DOE and DoD Independent Cost Estimate (ICE) workflows directly with schedule topology, float cliffs, and empirical priors.</p></div>
+                    <div class="card"><h3>250K Coupled QRA</h3><p>250,000-trial coupled Monte Carlo simulations and 0.2283s multi-thousand-task revision audits delivering binary Cleared or Hold for Action calls.</p></div>
+                    <div class="card"><h3>Timothy Clark</h3><p><strong>Managing Partner / Principal</strong>, Electron Motive X LLC — 25+ years empirical employment across EPC construction, startup/commissioning, and plant O&amp;M.</p></div>
                 </div>
             </div>
         </section>
-
-        <div id="contact" class="cta-band">
-            <div class="container cta-inner">
-                <div class="cta-copy">
-                    <span class="eyebrow">Direct Package Intake</span>
-                    <h2>Stand in front of the truth.</h2>
-                    <p>Request a redacted sample gate dossier or submit project inputs for fixed-fee delivery.</p>
-                </div>
-                <div class="cta-action">
-                    <a href="mailto:deployment@electronmotive.com" class="btn-primary">deployment@electronmotive.com</a>
-                    <a href="https://electronmotive.com" class="cta-email">electronmotive.com</a>
-                </div>
-            </div>
-        </div>
     </main>
 
-    <footer>
-        <div class="container footer-bottom">
-            <div><span class="footer-brand">EMX</span> &nbsp;&middot;&nbsp; &copy; 2026 Electron Motive &nbsp;&middot;&nbsp; Houston, Texas</div>
-            <div><a href="/coupled-tensor-compounding-environment/" class="footer-link">White Paper: Coupled Tensor Compounding Environment</a></div>
-            <div>DOE O 413.3C &middot; GAO-20-195G &middot; EIA-748 &middot; DCMA 14-Point</div>
+    <footer id="contact">
+        <div class="container">
+            <strong>Electron Motive X LLC</strong> &nbsp;&middot;&nbsp; Managing Partner / Principal: Timothy Clark &nbsp;&middot;&nbsp; <a href="mailto:deployment@electronmotive.com" style="color:var(--accent-green);">deployment@electronmotive.com</a>
         </div>
     </footer>
 
+    <script>
+    (function () {
+        const slides = [
+            ["SLIDE 01 // IDENTITY", "Data & Heavy Compute Capital-Gate Underwriting", "Electron Motive X LLC memorializes the Authoritative Archive for federal and institutional capital-gate underwriting, led by Managing Partner / Principal Timothy Clark."],
+            ["SLIDE 02 // EMPIRICAL DEPTH", "25+ Years Empirical Employment & 1,041+ Indexed Files", "Grounded in 25+ years of EPC construction, startup/commissioning, and plant O&M employment across 1,041+ indexed files, 331+ baselines, and 70,000+ procurement/technical records."],
+            ["SLIDE 03 // DATASET GATE", "78 Cleared .XER Schedules (106,756 Tasks) — Not All Fit to Run", "Out of 748 scanned .xer files, 670 are quarantined (28 fixtures, 1 zero-edge file, 641 under-50-task files); only this vetted 78-schedule set runs against live projects."],
+            ["SLIDE 04 // TOPOLOGY & QRA", "Archer-CTCE v3 Heavy Compute", "Deterministic precedence graph auditing, float-cliff detection, 0.2283s revision reconciliation, and 250,000-trial coupled Monte Carlo simulations."],
+            ["SLIDE 05 // WALK-FORWARD PROOF", "Blind Gate-by-Gate Underwriting", "Evaluates CD-1 through Pre-CD-4 using point-in-time inputs under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards."],
+            ["SLIDE 06 // NEXT PHASE", "DOE & DoD Independent Cost Estimate (ICE) Integration", "Binding federal ICE packages directly to schedule logic, vendor lead-time distributions, and empirical priors."],
+            ["SLIDE 07 // GATE DECISION", "Cleared or Hold for Action in 5–15 Business Days", "Delivers actionable reserve, draw, and cure thresholds before capital commits."]
+        ];
+        let i = 0;
+        const stage = document.getElementById("slide-stage");
+        const counter = document.getElementById("slide-counter");
+        function draw() {
+            counter.textContent = `SLIDE 0${i + 1} / 07`;
+            stage.innerHTML = `<span class="eyebrow">${slides[i][0]}</span><h3 style="color:#fff;font-size:1.25rem;margin-bottom:8px;">${slides[i][1]}</h3><p style="color:var(--text-metallic);">${slides[i][2]}</p>`;
+        }
+        document.getElementById("prev-btn").onclick = () => { i = (i + slides.length - 1) % slides.length; draw(); };
+        document.getElementById("next-btn").onclick = () => { i = (i + 1) % slides.length; draw(); };
+        draw();
+    })();
+    </script>
 </body>
 </html>
