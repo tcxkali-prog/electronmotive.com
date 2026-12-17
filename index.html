@@ -1,50 +1,230 @@
-<section id="intake">
-            <div class="container">
-                <span class="section-label">05 / Engagement &amp; Qualification</span>
-                <h2 class="section-title">Start With a Critical Path &amp; Gate Diagnostic</h2>
-                <p class="section-desc">
-                    Based on the Texas Gulf Coast, Electron Motive X LLC supports federal program offices, institutional lenders, owners, and EPC leadership ahead of major capital commitments. Detailed Statement of Qualifications (SOQ) and executive execution credentials are provided upon NDA or direct institutional request.
-                </p>
-                <div class="data-panel">
-                    <div class="data-panel-header">
-                        <span>DIRECT INTAKE &middot; ELECTRON MOTIVE X LLC</span>
-                        <span class="status-badge"><span class="dot" aria-hidden="true"></span>SAM.GOV UEI: JHUELCM27M98 <!-- &middot; CAGE: XXXXX --></span>
-                    </div>
-                    <table class="emx-table">
-                        <tbody>
-                            <tr>
-                                <td><strong>Critical Path Startup Diagnostic</strong></td>
-                                <td>Rapid schedule logic, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Full Capital-Gate &amp; Federal ICE Package</strong></td>
-                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables and reserve attribution in 5–15 business days.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Federal Classifications</strong></td>
-                                <td><strong>Primary NAICS:</strong> <code>541330</code> (Engineering Services) &nbsp;&middot;&nbsp; <strong>PSC:</strong> <code>R408</code> &middot; <code>R425</code> &middot; <code>R499</code></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Statement of Qualifications (SOQ) &amp; Intake</strong></td>
-                                <td>
-                                    <a href="tel:+12818049295" class="inline-link" style="font-family:var(--font-mono);font-size:0.86rem;">281-804-9295</a> &nbsp;&middot;&nbsp;
-                                    <a href="mailto:deployment@electronmotive.com" class="inline-link" style="font-family:var(--font-mono);font-size:0.86rem;">deployment@electronmotive.com</a> &nbsp;&middot;&nbsp;
-                                    <a href="https://electronmotive.com" class="inline-link" style="font-family:var(--font-mono);font-size:0.86rem;">electronmotive.com</a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting &amp; Federal ICE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #0E1014;
+            --bg-elevated: rgba(255, 255, 255, 0.028);
+            --bg-frosted: rgba(255, 255, 255, 0.045);
+            --border-hairline: rgba(195, 195, 204, 0.14);
+            --border-strong: rgba(195, 195, 204, 0.24);
+            --text-primary: #EDEDF3;
+            --text-secondary: #C3C3CC;
+            --text-muted: #8C8C99;
+            --accent-green: #34d366;
+            --accent-green-hover: #2bc05b;
+            --accent-amber: #fbbf24;
+            --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            --radius-card: 4px;
+            --radius-pill: 40px;
+        }
 
-    <footer>
-        <div class="container footer-inner">
-            <div><strong>Electron Motive X LLC</strong> &nbsp;&middot;&nbsp; Texas Gulf Coast &nbsp;&middot;&nbsp; UEI: JHUELCM27M98 &nbsp;&middot;&nbsp; NAICS: 541330</div>
-            <div>
-                <a href="tel:+12818049295" class="inline-link" style="font-family:var(--font-mono);font-size:0.82rem;">281-804-9295</a> &nbsp;&middot;&nbsp;
-                <a href="mailto:deployment@electronmotive.com" class="inline-link" style="font-family:var(--font-mono);font-size:0.82rem;">deployment@electronmotive.com</a>
-            </div>
-        </div>
-    </footer>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border-hairline);
+            background-color: rgba(14, 16, 20, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 24px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .brand-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            display: inline-block;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .header-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .header-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 96px 0 80px;
+            border-bottom: 1px solid var(--border-hairline);
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-pill);
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .eyebrow .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            max-width: 820px;
+            margin: 0 auto 24px;
+            color: var(--text-primary);
+        }
+
+        .hero-lead {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 720px;
+            margin: 0 auto 16px;
+        }
+
+        .hero-lead strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .hero-lead code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            color: var(--text-primary);
+            background-color: var(--bg-frosted);
+            border: 1px solid var(--border-hairline);
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 36px 0 64px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 26px;
+            background-color: var(--accent-green);
+            color: #0E1014;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 1px solid var(--accent-green);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 26px;
+            background-color: var(--bg-frosted);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
