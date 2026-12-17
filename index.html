@@ -306,7 +306,7 @@
             font-weight: 500;
         }
 
-        .section-desc code {
+        .section-desc code, .card code {
             font-family: var(--font-mono);
             font-size: 0.88em;
             color: var(--text-primary);
@@ -436,6 +436,8 @@
             border: 1px solid var(--border-hairline);
             padding: 32px;
             border-radius: var(--radius-card);
+            display: flex;
+            flex-direction: column;
         }
 
         .card h3 {
@@ -451,6 +453,16 @@
             color: var(--text-secondary);
             font-size: 0.94rem;
             line-height: 1.6;
+        }
+
+        .card-meta {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
         }
 
         .step-num {
@@ -524,6 +536,7 @@
                 <a href="#problem">Exposure</a>
                 <a href="#discipline">Data Discipline</a>
                 <a href="#ice">Federal ICE</a>
+                <a href="#pricing">Pricing &amp; Tiers</a>
                 <a href="#intake">Engagement</a>
             </nav>
         </div>
@@ -544,8 +557,8 @@
                     Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, this work builds an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
                 </p>
                 <div class="hero-actions">
-                    <a href="#intake" class="btn-primary">Request 7-Day Diagnostic</a>
-                    <a href="#ice" class="btn-secondary">Preview Sample Dossier</a>
+                    <a href="#intake" class="btn-primary">Request Gate Diagnostic</a>
+                    <a href="sample-dossier.html" class="btn-secondary">Preview Sample Dossier</a>
                 </div>
                 <div class="proof-strip">
                     <div>
@@ -667,9 +680,39 @@
             </div>
         </section>
 
+        <section id="pricing">
+            <div class="container">
+                <span class="section-label">04 / Pricing &amp; Engagement Structure</span>
+                <h2 class="section-title">Scoped to capital exposure, not compute overhead.</h2>
+                <p class="section-desc">
+                    Engagements are structured around gate readiness, WBS scope, and risk attribution—with clear deliverable boundaries and data-hygiene screening up front.
+                </p>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="step-num">Tier 01 / Diagnostic</span>
+                        <h3>Critical Path &amp; Gate Diagnostic</h3>
+                        <p>Evaluates logic integrity, float cliffs, and baseline readiness ahead of final investment decision or active execution milestones.</p>
+                        <div class="card-meta">FIXED-FEE SCOPE &middot; DEFINED RE-RUN BOUNDARIES</div>
+                    </div>
+                    <div class="card">
+                        <span class="step-num">Tier 02 / Full Gate &amp; ICE</span>
+                        <h3>Capital-Gate &amp; Federal ICE Package</h3>
+                        <p>Delivers coupled schedule-cost confidence (<code>P50 / P80 / P90</code>), BOE traceability, reserve attribution, and minimum-intervention cures aligned with federal standards.</p>
+                        <div class="card-meta">FIXED-FEE OR MILESTONE &middot; SCOPED BY WBS &amp; URGENCY</div>
+                    </div>
+                    <div class="card">
+                        <span class="step-num">Tier 03 / Program Retainer</span>
+                        <h3>Multi-Gate &amp; Commissioning Retainer</h3>
+                        <p>Supports recurring capital gates, rolling baseline re-audits, outage stress checks, and hands-on startup/commissioning readiness across multi-asset portfolios.</p>
+                        <div class="card-meta">COMMITTED RETAINER &middot; DEFINED SCOPE ALLOWANCE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="intake">
             <div class="container">
-                <span class="section-label">04 / Engagement &amp; Qualification</span>
+                <span class="section-label">05 / Engagement &amp; Qualification</span>
                 <h2 class="section-title">Start With a Critical Path &amp; Gate Diagnostic</h2>
                 <p class="section-desc">
                     Based on the Texas Gulf Coast, Electron Motive X LLC supports federal program offices, institutional lenders, owners, and EPC leadership ahead of major capital commitments. Detailed Statement of Qualifications (SOQ) and executive execution credentials are provided upon NDA or direct institutional request.
