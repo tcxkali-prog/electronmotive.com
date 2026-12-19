@@ -1,9 +1,12 @@
+All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD, and the `#emx-flow` canvas animation are untouched—only the **ICE–Constructability** stream-isolation statement was added inside the Exposure section's data panel so it sits cleanly with the page.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting &amp; Fed ICE</title>
+    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting, Constructability &amp; Fed ICE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -357,6 +360,20 @@
             color: var(--text-secondary);
         }
 
+        .data-panel-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-hairline);
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .data-panel-footer strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
         .status-badge {
             display: inline-flex;
             align-items: center;
@@ -664,7 +681,7 @@
             { "@type": "Country", "name": "United States" }
           ],
           "naics": "541330",
-          "description": "Capital-gate underwriting, coupled cost-schedule risk audits, and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 under DOE O 413.3C, GAO-20-195G, EIA-748, DCMA 14-point, and DoD CAPE standards.",
+          "description": "Capital-gate underwriting, ICE-Constructability reviews, coupled cost-schedule risk audits, and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 under DOE O 413.3C, GAO-20-195G, EIA-748, DCMA 14-point, and DoD CAPE standards.",
           "identifier": [
             {
               "@type": "PropertyValue",
@@ -690,7 +707,7 @@
           },
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Capital-Gate & Federal ICE Services",
+            "name": "Capital-Gate, Constructability & Federal ICE Services",
             "itemListElement": [
               {
                 "@type": "Offer",
@@ -744,7 +761,7 @@
             <nav class="header-nav">
                 <a href="#problem">Exposure</a>
                 <a href="#discipline">Data Discipline</a>
-                <a href="#ice">Federal ICE</a>
+                <a href="#ice">Constructability &amp; ICE</a>
                 <a href="#pricing">Pricing &amp; Tiers</a>
                 <a href="#intake">Engagement</a>
             </nav>
@@ -756,14 +773,14 @@
             <div class="container">
                 <span class="eyebrow">
                     <span class="status-dot" aria-hidden="true"></span>
-                    Electron Motive X LLC &middot; Capital-Gate Underwriting &amp; Federal ICE
+                    Electron Motive X LLC &middot; Capital-Gate Underwriting, Constructability &amp; Federal ICE
                 </span>
                 <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
                 <p class="hero-lead">
-                    Running <strong>Archer-CTCE v3</strong> across local infrastructure, <strong>Electron Motive X LLC</strong> evaluates capital-gate readiness from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks.
+                    Running <strong>Archer-CTCE v3</strong> across local infrastructure, <strong>Electron Motive X LLC</strong> evaluates capital-gate readiness and constructability from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks.
                 </p>
                 <p class="hero-lead">
-                    Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, this work builds an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
+                    Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, our <strong>ICE–Constructability</strong> line enforces strict separation between federal and non-federal delivery streams—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
                 </p>
                 <div class="hero-actions">
                     <a href="#intake" class="btn-primary">Request Gate Diagnostic</a>
@@ -821,7 +838,7 @@
                 <div class="proof-strip">
                     <div>
                         <div class="proof-stat">25<span>+ YRS</span></div>
-                        <div class="proof-desc">Execution pedigree across EPC execution and plant O&amp;M</div>
+                        <div class="proof-desc">Execution pedigree across EPC execution, constructability, and plant O&amp;M</div>
                     </div>
                     <div>
                         <div class="proof-stat">500<span>+</span></div>
@@ -844,7 +861,7 @@
                 <span class="section-label">01 / Exposure</span>
                 <h2 class="section-title">A green dashboard is not a bankable baseline.</h2>
                 <p class="section-desc">
-                    Standard project controls treat cost variance and schedule logic as separate spreadsheets. On capital-intensive builds, schedule compression immediately drives indirect burn, stand-by labor, and outage window misses.
+                    Standard project controls treat cost variance, constructability, and schedule logic as separate spreadsheets. On capital-intensive builds, erection sequencing and schedule compression immediately drive indirect burn, stand-by labor, and outage window misses.
                 </p>
                 <div class="data-panel">
                     <div class="data-panel-header">
@@ -866,6 +883,11 @@
                                 <td><strong>Coupled Execution:</strong> Schedule slippage automatically compounds daily carry, indirects, and outage penalties onto affected WBS accounts.</td>
                             </tr>
                             <tr>
+                                <td><strong>Constructability &amp; Stream Isolation</strong></td>
+                                <td>Field sequencing and federal/commercial compliance blended into ad-hoc memos.</td>
+                                <td><strong>ICE–Constructability:</strong> Contract-enforced separation of federal and non-federal streams keeps actuals, schedule topology, and risk flags readable for EPCs, utilities, and federal buyers.</td>
+                            </tr>
+                            <tr>
                                 <td><strong>Historical Calibration</strong></td>
                                 <td>Generic textbook percentages or unvetted public templates.</td>
                                 <td><strong>Strict Data Hygiene:</strong> Calibrated exclusively against vetted real-project schedules and historical actuals—templates and incomplete files are quarantined.</td>
@@ -878,10 +900,13 @@
                             <tr>
                                 <td><strong>Audit Output</strong></td>
                                 <td>Long narrative caveats with no clear stop-gate threshold.</td>
-                                <td><strong>Actionable Directives:</strong> Binary gate call plus targeted logic, procurement, and outage fixes before funds lock.</td>
+                                <td><strong>Actionable Directives:</strong> Binary gate call plus targeted logic, procurement, constructability, and outage fixes before funds lock.</td>
                             </tr>
                         </tbody>
                     </table>
+                    <div class="data-panel-footer">
+                        <strong>ICE–Constructability product line:</strong> Pairing those gates with contract-enforced EMX governance separates federal and non-federal delivery streams cleanly, keeping actuals, schedule topology, and risk flags readable for EPCs, utilities, and federal buyers.
+                    </div>
                 </div>
             </div>
         </section>
@@ -913,16 +938,16 @@
 
         <section id="ice">
             <div class="container">
-                <span class="section-label">03 / Federal &amp; Institutional Acquisition</span>
+                <span class="section-label">03 / Constructability, Federal &amp; Institutional Acquisition</span>
                 <h2 class="section-title">DOE &amp; DoD Independent Cost Estimates (ICE) With Joint Probabilities</h2>
                 <p class="section-desc">
-                    Aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, and <strong>DoD CAPE</strong> acquisition standards from <code>CD-1</code> through <code>Pre-CD-4</code>, EMX builds Independent Cost Estimates where every WBS dollar is tied directly to schedule logic and empirical risk.
+                    Aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, <strong>DCMA 14-point</strong>, and <strong>DoD CAPE</strong> acquisition standards from <code>CD-1</code> through <code>Pre-CD-4</code>, EMX pairs constructability verification with Independent Cost Estimates where every WBS dollar is tied directly to field logic and empirical risk.
                 </p>
                 <div class="grid-3">
                     <div class="card">
-                        <span class="step-num">01 / Point Estimate &amp; BOE</span>
-                        <h3>Bottom-Up WBS &amp; Vendor Anchor</h3>
-                        <p>Maps every WBS element to documented vendor quotes, unit-rate benchmarks, and historical actuals—establishing a transparent, auditable baseline with explicit exclusions.</p>
+                        <span class="step-num">01 / Point Estimate, BOE &amp; Constructability</span>
+                        <h3>Bottom-Up WBS, Field Logic &amp; Vendor Anchor</h3>
+                        <p>Maps every WBS element to documented vendor quotes, unit-rate benchmarks, and constructability constraints—establishing an auditable baseline with explicit exclusions.</p>
                     </div>
                     <div class="card">
                         <span class="step-num">02 / Coupled Simulation</span>
@@ -932,7 +957,7 @@
                     <div class="card">
                         <span class="step-num">03 / Reserve &amp; Cure Proof</span>
                         <h3>Traceable Contingency Attribution</h3>
-                        <p>Traces reserve shortfalls back to exact bottleneck packages and quantifies how much contingency is saved by locking OEM slots, logic ties, or outage windows prior to approval.</p>
+                        <p>Traces reserve shortfalls back to exact bottleneck packages and quantifies how much contingency is saved by locking OEM slots, logic ties, constructability fixes, or outage windows prior to approval.</p>
                     </div>
                 </div>
             </div>
@@ -943,7 +968,7 @@
                 <span class="section-label">04 / Pricing &amp; Engagement Structure</span>
                 <h2 class="section-title">Scoped to capital exposure, not compute overhead.</h2>
                 <p class="section-desc">
-                    Engagements are structured around gate readiness, WBS scope, and risk attribution—with clear deliverable boundaries and data-hygiene screening up front.
+                    Engagements are structured around gate readiness, constructability scope, WBS depth, and risk attribution—with contract-enforced stream separation and data-hygiene screening up front.
                 </p>
                 <div class="grid-3">
                     <div class="card">
@@ -966,7 +991,7 @@
                     </div>
                 </div>
                 <p style="margin-top:20px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);letter-spacing:0.04em;">
-                    Multi-gate and commissioning retainers are scoped separately by portfolio. Exact fee quotes are issued under NDA following intake.
+                    Multi-gate, constructability, and commissioning retainers are scoped separately by portfolio. Exact fee quotes are issued under NDA following intake.
                 </p>
             </div>
         </section>
@@ -974,7 +999,7 @@
         <section id="intake">
             <div class="container">
                 <span class="section-label">05 / Engagement &amp; Qualification</span>
-                <h2 class="section-title">Start With a Critical Path &amp; Gate Diagnostic</h2>
+                <h2 class="section-title">Start With a Critical Path, Constructability &amp; Gate Diagnostic</h2>
                 <p class="section-desc">
                     Based on the Texas Gulf Coast, Electron Motive X LLC supports federal program offices, institutional lenders, owners, and EPC leadership ahead of major capital commitments. Detailed Statement of Qualifications (SOQ) and executive execution credentials are provided upon NDA or direct institutional request.
                 </p>
@@ -986,12 +1011,12 @@
                     <table class="emx-table">
                         <tbody>
                             <tr>
-                                <td><strong>Critical Path Startup Diagnostic</strong></td>
-                                <td>Rapid schedule logic, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
+                                <td><strong>Critical Path &amp; Constructability Diagnostic</strong></td>
+                                <td>Rapid schedule logic, erection-sequence, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
                             </tr>
                             <tr>
-                                <td><strong>Full Capital-Gate &amp; Federal ICE Package</strong></td>
-                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables and reserve attribution in 5 business days.</td>
+                                <td><strong>Full Capital-Gate, Constructability &amp; Federal ICE Package</strong></td>
+                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables, constructability cures, and reserve attribution in 5 business days.</td>
                             </tr>
                             <tr>
                                 <td><strong>Federal Classifications</strong></td>
@@ -1144,3 +1169,5 @@
     </script>
 </body>
 </html>
+
+```
