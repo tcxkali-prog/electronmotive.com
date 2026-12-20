@@ -1,12 +1,17 @@
-All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD, and the `#emx-flow` canvas animation are untouched—only the **ICE–Constructability** stream-isolation statement was added inside the Exposure section's data panel so it sits cleanly with the page.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting, Constructability &amp; Fed ICE</title>
+    <title>EMX | Electron Motive X LLC — Capital-Gate Underwriting &amp; Federal ICE</title>
+    <meta name="description" content="Electron Motive X LLC (EMX) delivers coupled capital-gate underwriting, schedule-cost risk audits, and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 under DOE O 413.3C, GAO-20-195G, EIA-748, and DCMA 14-point standards.">
+    <link rel="canonical" href="https://electronmotive.com/">
+    <meta property="og:title" content="EMX | Electron Motive X LLC — Capital-Gate Underwriting &amp; Federal ICE">
+    <meta property="og:description" content="Coupled capital-gate readiness reviews and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 from CD-1 through Pre-CD-4.">
+    <meta property="og:url" content="https://electronmotive.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1014' stroke='%23C3C3CC' stroke-opacity='0.24'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2334d366'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -290,6 +295,7 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
         section {
             padding: 80px 0;
             border-bottom: 1px solid var(--border-hairline);
+            scroll-margin-top: 84px;
         }
 
         .section-label {
@@ -358,20 +364,6 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
             font-size: 0.74rem;
             letter-spacing: 0.08em;
             color: var(--text-secondary);
-        }
-
-        .data-panel-footer {
-            padding: 16px 24px;
-            border-top: 1px solid var(--border-hairline);
-            background-color: rgba(255, 255, 255, 0.02);
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.55;
-        }
-
-        .data-panel-footer strong {
-            color: var(--text-primary);
-            font-weight: 500;
         }
 
         .status-badge {
@@ -646,6 +638,109 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
             }
         }
 
+        .header-cta-mobile {
+            display: none;
+            padding: 9px 16px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .convergence-mobile {
+            display: none;
+        }
+
+        .conv-m-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .conv-m-pill {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            background-color: var(--bg-frosted);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-pill);
+            padding: 7px 12px;
+        }
+
+        .conv-m-arrow {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .conv-m-engine {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            background-color: #0E1014;
+            border: 1px solid var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+        }
+
+        .conv-m-engine .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+        }
+
+        .conv-m-out-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            background-color: rgba(52, 211, 102, 0.08);
+            border: 1px solid rgba(52, 211, 102, 0.45);
+            border-radius: var(--radius-pill);
+            padding: 7px 14px;
+        }
+
+        .conv-m-out-green .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+        }
+
+        .conv-m-out-amber {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            background-color: rgba(251, 191, 36, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-radius: var(--radius-pill);
+            padding: 7px 14px;
+        }
+
+        .conv-m-out-amber .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-amber);
+        }
+
         @media (max-width: 900px) {
             .proof-strip,
             .grid-3,
@@ -655,11 +750,223 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
             .header-nav {
                 display: none;
             }
+            .header-cta-mobile {
+                display: inline-flex;
+            }
             .hero {
                 padding: 72px 0 56px;
             }
             .proof-strip {
                 gap: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .convergence-svg {
+                display: none;
+            }
+            .convergence-mobile {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+            }
+        }
+        .corpus-strip {
+            margin-top: 24px;
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+        }
+        .corpus-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .corpus-header-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-primary);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .corpus-header-meta {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+        .corpus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .corpus-cell {
+            padding: 22px 24px;
+            border-right: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .corpus-cell:nth-child(3n) {
+            border-right: none;
+        }
+        .corpus-cell:nth-last-child(-n+3) {
+            border-bottom: none;
+        }
+        .corpus-num {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .corpus-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .corpus-sub {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .corpus-foot {
+            padding: 14px 24px;
+            border-top: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        @media (max-width: 900px) {
+            .corpus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .corpus-cell:nth-child(3n) {
+                border-right: 1px solid var(--border-hairline);
+            }
+            .corpus-cell:nth-child(2n) {
+                border-right: none;
+            }
+            .corpus-cell:nth-last-child(-n+3) {
+                border-bottom: 1px solid var(--border-hairline);
+            }
+            .corpus-cell:nth-last-child(-n+2) {
+                border-bottom: none;
+            }
+        }
+        @media (max-width: 560px) {
+            .corpus-grid {
+                grid-template-columns: 1fr;
+            }
+            .corpus-cell {
+                border-right: none !important;
+                border-bottom: 1px solid var(--border-hairline) !important;
+            }
+            .corpus-cell:last-child {
+                border-bottom: none !important;
+            }
+        }
+        .subs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 8px;
+        }
+        .subs-card {
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+        .subs-card.featured {
+            border-color: var(--border-strong);
+        }
+        .subs-price {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin: 6px 0 4px;
+        }
+        .subs-cadence {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+        .subs-list {
+            list-style: none;
+            margin: 0 0 22px 0;
+            padding: 0;
+            flex: 1;
+        }
+        .subs-list li {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            padding: 7px 0;
+            border-top: 1px solid var(--border-hairline);
+            line-height: 1.45;
+        }
+        .subs-list li:first-child {
+            border-top: none;
+        }
+        .subs-cta {
+            display: inline-block;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-frosted);
+            border-radius: var(--radius-pill);
+            padding: 10px 16px;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .subs-cta:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+        .subs-note {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            background-color: var(--bg-elevated);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+        .subs-note-meta {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            color: var(--text-muted);
+        }
+        @media (max-width: 900px) {
+            .subs-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -673,15 +980,21 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
           "@id": "https://electronmotive.com/#organization",
           "name": "Electron Motive X LLC",
           "alternateName": "EMX",
-          "url": "https://electronmotive.com",
+          "url": "https://electronmotive.com/",
           "telephone": "+1-281-804-9295",
           "email": "deployment@electronmotive.com",
           "areaServed": [
-            { "@type": "Place", "name": "Texas Gulf Coast" },
-            { "@type": "Country", "name": "United States" }
+            {
+              "@type": "Place",
+              "name": "Texas Gulf Coast"
+            },
+            {
+              "@type": "Country",
+              "name": "United States"
+            }
           ],
           "naics": "541330",
-          "description": "Capital-gate underwriting, ICE-Constructability reviews, coupled cost-schedule risk audits, and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 under DOE O 413.3C, GAO-20-195G, EIA-748, DCMA 14-point, and DoD CAPE standards.",
+          "description": "Capital-gate underwriting, coupled cost-schedule risk audits, and DOE/DoD Independent Cost Estimates (ICE) powered by Archer-CTCE v3 under DOE O 413.3C, GAO-20-195G, EIA-748, DCMA 14-point, and DoD CAPE standards.",
           "identifier": [
             {
               "@type": "PropertyValue",
@@ -707,30 +1020,30 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
           },
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Capital-Gate, Constructability & Federal ICE Services",
+            "name": "Capital-Gate & Federal ICE Services",
             "itemListElement": [
               {
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Tier 1: Micro / Single-Scope Diagnostic",
-                  "description": "Single constructability review, commissioning check, or forensic schedule audit."
+                  "name": "Critical Path & Gate Diagnostic",
+                  "description": "Fixed-fee 7-day evaluation of schedule logic integrity, float cliffs, and baseline readiness ahead of FID or active execution milestones."
                 }
               },
               {
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Tier 2: Critical Decision / Gate Dossier",
-                  "description": "CD-1 through CD-4 readiness review, coupled Monte Carlo exposure, and gate briefing."
+                  "name": "Capital-Gate & Federal ICE Package",
+                  "description": "Coupled 250,000-trial schedule-cost confidence (P50/P80/P90), BOE traceability, reserve attribution, and cures aligned with DOE O 413.3C, GAO-20-195G, and DoD CAPE standards."
                 }
               },
               {
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Tier 3: Full Constructability / ICE",
-                  "description": "Multi-discipline constructability review or DOE 413.3 Independent Cost Estimate."
+                  "name": "Multi-Gate & Commissioning Retainer",
+                  "description": "Recurring capital-gate audits, rolling baseline re-audits, outage stress checks, and startup/commissioning readiness across multi-asset portfolios."
                 }
               }
             ]
@@ -739,11 +1052,43 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
         {
           "@type": "WebSite",
           "@id": "https://electronmotive.com/#website",
-          "url": "https://electronmotive.com",
+          "url": "https://electronmotive.com/",
           "name": "EMX | Electron Motive X LLC",
           "publisher": {
             "@id": "https://electronmotive.com/#organization"
           }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://electronmotive.com/#principal",
+          "name": "Timothy Clark",
+          "jobTitle": "Principal & Managing Member",
+          "url": "https://electronmotive.com/",
+          "email": "mailto:deployment@electronmotive.com",
+          "telephone": "+1-281-804-9295",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Maine Maritime Academy"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "@id": "https://electronmotive.com/#organization",
+            "name": "Electron Motive X LLC",
+            "url": "https://electronmotive.com/",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SAM.gov UEI",
+              "value": "JHUELCM27M98"
+            }
+          },
+          "knowsAbout": [
+            "Capital-Gate Underwriting",
+            "DOE O 413.3C",
+            "Independent Cost Estimates (ICE)",
+            "Monte Carlo Cost-Schedule Risk Analysis",
+            "Power Plant Commissioning",
+            "Combined Cycle Gas Turbines (CCGT)"
+          ]
         }
       ]
     }
@@ -761,10 +1106,11 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
             <nav class="header-nav">
                 <a href="#problem">Exposure</a>
                 <a href="#discipline">Data Discipline</a>
-                <a href="#ice">Constructability &amp; ICE</a>
+                <a href="#ice">Federal ICE</a>
                 <a href="#pricing">Pricing &amp; Tiers</a>
                 <a href="#intake">Engagement</a>
             </nav>
+            <a href="#intake" class="btn-primary header-cta-mobile">Request Diagnostic</a>
         </div>
     </header>
 
@@ -773,21 +1119,22 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
             <div class="container">
                 <span class="eyebrow">
                     <span class="status-dot" aria-hidden="true"></span>
-                    Electron Motive X LLC &middot; Capital-Gate Underwriting, Constructability &amp; Federal ICE
+                    Federal Agencies &middot; Institutional Lenders &middot; Private Capital &middot; EPC Contractors
                 </span>
-                <h1>Unparalleled Visibility, Unprecedented Speed.</h1>
+                <h1>Independent Capital-Gate Underwriting &amp; Live EPC Intelligence.</h1>
                 <p class="hero-lead">
-                    Running <strong>Archer-CTCE v3</strong> across local infrastructure, <strong>Electron Motive X LLC</strong> evaluates capital-gate readiness and constructability from <code>CD-1</code> through <code>Pre-CD-4</code> under <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, and <strong>DCMA 14-point</strong> standards—while integrating DOE and DoD Independent Cost Estimate (ICE) packages before capital locks.
+                    Direct live indexing of official public SEC EDGAR, FERC Form 1, USAspending.gov, and state regulatory filings.
                 </p>
                 <p class="hero-lead">
-                    Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, our <strong>ICE–Constructability</strong> line enforces strict separation between federal and non-federal delivery streams—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
+                    Backed by <strong>25+ years of hands-on EPC execution and plant O&amp;M</strong>, this work builds an <strong>Authoritative Archive</strong> for federal agencies and institutional lenders—ending every review with a binary <strong>Cleared</strong> or <strong>Hold for Action</strong> call, quantified cost-schedule exposure, and the exact fixes required before capital commits.
                 </p>
                 <div class="hero-actions">
                     <a href="#intake" class="btn-primary">Request Gate Diagnostic</a>
                     <a href="sample-dossier.html" class="btn-secondary">Preview Sample Dossier</a>
                 </div>
-                <div class="convergence-wrap" aria-label="EMX convergence model: schedule, cost, vendor, and outage inputs flowing into Archer-CTCE v3 to produce a Cleared or Hold for Action gate call">
-                    <svg class="convergence-svg" viewBox="0 0 960 220" role="img">
+                <div class="convergence-wrap">
+                    <svg class="convergence-svg" viewBox="0 0 960 220" role="img" aria-label="EMX convergence model: schedule, cost, vendor, and outage inputs flowing into Archer-CTCE v3 to produce a Cleared or Hold for Action gate call">
+                        <title>EMX convergence model: schedule logic, WBS cost ledger, vendor/OEM slots, and outage windows flowing into Archer-CTCE v3 to produce a Cleared or Hold for Action gate call</title>
                         <!-- Base hairline tracks (Inputs -> Engine) -->
                         <path class="conv-track" d="M 190 34 C 360 34, 420 110, 550 110" />
                         <path class="conv-track" d="M 190 84 C 340 84, 430 110, 550 110" />
@@ -834,11 +1181,26 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                         <circle cx="780" cy="140" r="3.5" fill="#fbbf24" />
                         <text x="794" y="144" class="conv-label" style="fill:#EDEDF3;">HOLD FOR ACTION</text>
                     </svg>
+                    <div class="convergence-mobile" aria-label="EMX convergence model: schedule, cost, vendor, and outage inputs flowing into Archer-CTCE v3 to produce a Cleared or Hold for Action gate call">
+                        <div class="conv-m-group">
+                            <span class="conv-m-pill">SCHEDULE LOGIC</span>
+                            <span class="conv-m-pill">WBS COST LEDGER</span>
+                            <span class="conv-m-pill">VENDOR / OEM SLOTS</span>
+                            <span class="conv-m-pill">OUTAGE WINDOWS</span>
+                        </div>
+                        <div class="conv-m-arrow" aria-hidden="true">&#8595;</div>
+                        <div class="conv-m-engine"><span class="dot" aria-hidden="true"></span>ARCHER-CTCE v3</div>
+                        <div class="conv-m-arrow" aria-hidden="true">&#8595;</div>
+                        <div class="conv-m-group">
+                            <span class="conv-m-out-green"><span class="dot" aria-hidden="true"></span>CLEARED</span>
+                            <span class="conv-m-out-amber"><span class="dot" aria-hidden="true"></span>HOLD FOR ACTION</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="proof-strip">
                     <div>
                         <div class="proof-stat">25<span>+ YRS</span></div>
-                        <div class="proof-desc">Execution pedigree across EPC execution, constructability, and plant O&amp;M</div>
+                        <div class="proof-desc">Execution pedigree across EPC execution and plant O&amp;M</div>
                     </div>
                     <div>
                         <div class="proof-stat">500<span>+</span></div>
@@ -861,7 +1223,7 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                 <span class="section-label">01 / Exposure</span>
                 <h2 class="section-title">A green dashboard is not a bankable baseline.</h2>
                 <p class="section-desc">
-                    Standard project controls treat cost variance, constructability, and schedule logic as separate spreadsheets. On capital-intensive builds, erection sequencing and schedule compression immediately drive indirect burn, stand-by labor, and outage window misses.
+                    Standard project controls treat cost variance and schedule logic as separate spreadsheets. On capital-intensive builds, schedule compression immediately drives indirect burn, stand-by labor, and outage window misses.
                 </p>
                 <div class="data-panel">
                     <div class="data-panel-header">
@@ -883,11 +1245,6 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                                 <td><strong>Coupled Execution:</strong> Schedule slippage automatically compounds daily carry, indirects, and outage penalties onto affected WBS accounts.</td>
                             </tr>
                             <tr>
-                                <td><strong>Constructability &amp; Stream Isolation</strong></td>
-                                <td>Field sequencing and federal/commercial compliance blended into ad-hoc memos.</td>
-                                <td><strong>ICE–Constructability:</strong> Contract-enforced separation of federal and non-federal streams keeps actuals, schedule topology, and risk flags readable for EPCs, utilities, and federal buyers.</td>
-                            </tr>
-                            <tr>
                                 <td><strong>Historical Calibration</strong></td>
                                 <td>Generic textbook percentages or unvetted public templates.</td>
                                 <td><strong>Strict Data Hygiene:</strong> Calibrated exclusively against vetted real-project schedules and historical actuals—templates and incomplete files are quarantined.</td>
@@ -900,13 +1257,10 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                             <tr>
                                 <td><strong>Audit Output</strong></td>
                                 <td>Long narrative caveats with no clear stop-gate threshold.</td>
-                                <td><strong>Actionable Directives:</strong> Binary gate call plus targeted logic, procurement, constructability, and outage fixes before funds lock.</td>
+                                <td><strong>Actionable Directives:</strong> Binary gate call plus targeted logic, procurement, and outage fixes before funds lock.</td>
                             </tr>
                         </tbody>
                     </table>
-                    <div class="data-panel-footer">
-                        <strong>ICE–Constructability product line:</strong> Pairing those gates with contract-enforced EMX governance separates federal and non-federal delivery streams cleanly, keeping actuals, schedule topology, and risk flags readable for EPCs, utilities, and federal buyers.
-                    </div>
                 </div>
             </div>
         </section>
@@ -930,6 +1284,48 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                         <p>Nearly nine out of ten raw external schedule files fail basic structural integrity checks—missing predecessor logic, synthetic holiday calendars, or fragmentary task lists—and are quarantined before any calibration run begins.</p>
                     </div>
                 </div>
+                <div class="corpus-strip" id="corpus" aria-label="Empirical Benchmark Corpus">
+                    <div class="corpus-header">
+                        <span class="corpus-header-title">Empirical Benchmark Corpus &middot; Audited Dec 19, 2026</span>
+                        <span class="corpus-header-meta">4 SQLite DBs &middot; PRAGMA quick_check: ok</span>
+                    </div>
+                    <div class="corpus-grid">
+                        <div class="corpus-cell">
+                            <div class="corpus-num">1,256</div>
+                            <div class="corpus-label">Canonical Spine Projects</div>
+                            <div class="corpus-sub">1,506 cross-database source links across power, EPC, and federal records.</div>
+                        </div>
+                        <div class="corpus-cell">
+                            <div class="corpus-num">229,448</div>
+                            <div class="corpus-label">FERC Form 1 Plant Actuals</div>
+                            <div class="corpus-sub">1994&ndash;2025 (32 yrs) &middot; 615 U.S. utilities via PUDL &middot; 1,310 view rows.</div>
+                        </div>
+                        <div class="corpus-cell">
+                            <div class="corpus-num">8,292</div>
+                            <div class="corpus-label">SEC EDGAR Filings Indexed</div>
+                            <div class="corpus-sub">37 public EPCs, SMR developers &amp; utilities (2015&ndash;2026) &middot; 1,725 risk events.</div>
+                        </div>
+                        <div class="corpus-cell">
+                            <div class="corpus-num">245</div>
+                            <div class="corpus-label">Federal EPC Awards</div>
+                            <div class="corpus-sub">11 federal agencies (USAspending.gov) &middot; 8,045 modification transactions.</div>
+                        </div>
+                        <div class="corpus-cell">
+                            <div class="corpus-num">3,285</div>
+                            <div class="corpus-label">State DOT Bid Contracts</div>
+                            <div class="corpus-sub">TxDOT roll-up from 150,000 raw bid lines comparing estimate vs. winning bid.</div>
+                        </div>
+                        <div class="corpus-cell">
+                            <div class="corpus-num">29</div>
+                            <div class="corpus-label">Regulatory Outcome Audits</div>
+                            <div class="corpus-sub">GAO, DOE OIG, GA PSC, TX, CA, NC &amp; WA filings &middot; segregated from .xer files.</div>
+                        </div>
+                    </div>
+                    <div class="corpus-foot">
+                        Open-web pre-flight sweep audited 1,257 URLs confirming native public <code>.xer</code> scarcity (0 valid public files &ge; 100 tasks); native schedule calibration is sourced via FOIA/open-records requests and EMX&rsquo;s Anonymized XER Exchange Addendum.
+                    </div>
+                </div>
+
                 <div class="callout-amber">
                     <strong>Proprietary Protection:</strong> EMX publishes verified gate thresholds, joint confidence distributions, and traceable Basis of Estimate (BOE) attribution—while keeping underlying model weights and scoring mechanics strictly internal.
                 </div>
@@ -938,16 +1334,16 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
 
         <section id="ice">
             <div class="container">
-                <span class="section-label">03 / Constructability, Federal &amp; Institutional Acquisition</span>
+                <span class="section-label">03 / Federal &amp; Institutional Acquisition</span>
                 <h2 class="section-title">DOE &amp; DoD Independent Cost Estimates (ICE) With Joint Probabilities</h2>
                 <p class="section-desc">
-                    Aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, <strong>EIA-748</strong>, <strong>DCMA 14-point</strong>, and <strong>DoD CAPE</strong> acquisition standards from <code>CD-1</code> through <code>Pre-CD-4</code>, EMX pairs constructability verification with Independent Cost Estimates where every WBS dollar is tied directly to field logic and empirical risk.
+                    Aligned with <strong>DOE O 413.3C</strong>, <strong>GAO-20-195G</strong>, and <strong>DoD CAPE</strong> acquisition standards from <code>CD-1</code> through <code>Pre-CD-4</code>, EMX builds Independent Cost Estimates where every WBS dollar is tied directly to schedule logic and empirical risk.
                 </p>
                 <div class="grid-3">
                     <div class="card">
-                        <span class="step-num">01 / Point Estimate, BOE &amp; Constructability</span>
-                        <h3>Bottom-Up WBS, Field Logic &amp; Vendor Anchor</h3>
-                        <p>Maps every WBS element to documented vendor quotes, unit-rate benchmarks, and constructability constraints—establishing an auditable baseline with explicit exclusions.</p>
+                        <span class="step-num">01 / Point Estimate &amp; BOE</span>
+                        <h3>Bottom-Up WBS &amp; Vendor Anchor</h3>
+                        <p>Maps every WBS element to documented vendor quotes, unit-rate benchmarks, and historical actuals—establishing a transparent, auditable baseline with explicit exclusions.</p>
                     </div>
                     <div class="card">
                         <span class="step-num">02 / Coupled Simulation</span>
@@ -957,7 +1353,7 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                     <div class="card">
                         <span class="step-num">03 / Reserve &amp; Cure Proof</span>
                         <h3>Traceable Contingency Attribution</h3>
-                        <p>Traces reserve shortfalls back to exact bottleneck packages and quantifies how much contingency is saved by locking OEM slots, logic ties, constructability fixes, or outage windows prior to approval.</p>
+                        <p>Traces reserve shortfalls back to exact bottleneck packages and quantifies how much contingency is saved by locking OEM slots, logic ties, or outage windows prior to approval.</p>
                     </div>
                 </div>
             </div>
@@ -968,38 +1364,94 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                 <span class="section-label">04 / Pricing &amp; Engagement Structure</span>
                 <h2 class="section-title">Scoped to capital exposure, not compute overhead.</h2>
                 <p class="section-desc">
-                    Engagements are structured around gate readiness, constructability scope, WBS depth, and risk attribution—with contract-enforced stream separation and data-hygiene screening up front.
+                    Engagements are structured around gate readiness, WBS scope, and risk attribution—with clear deliverable boundaries and data-hygiene screening up front.
                 </p>
                 <div class="grid-3">
                     <div class="card">
-                        <span class="step-num">Tier 1 / Micro</span>
-                        <h3>Single-Scope Diagnostic</h3>
-                        <p>Single constructability review, commissioning check, or forensic schedule audit ahead of final investment decision or active execution milestones.</p>
-                        <div class="card-meta">FIXED-FEE SCOPE &middot; QUOTED AT INTAKE</div>
+                        <span class="step-num">Tier 01 / Diagnostic</span>
+                        <h3>Critical Path &amp; Gate Diagnostic</h3>
+                        <p>7-day diagnostic evaluating logic integrity, float cliffs, and baseline readiness ahead of final investment decision or active execution milestones.</p>
+                        <div class="card-meta">7-DAY FIXED-FEE SCOPE &middot; DEFINED RE-RUN BOUNDARIES</div>
                     </div>
                     <div class="card">
-                        <span class="step-num">Tier 2 / Critical Decision</span>
-                        <h3>Gate Dossier</h3>
-                        <p><code>CD-1</code> through <code>CD-4</code> readiness review, coupled Monte Carlo exposure, and gate briefing with binary <strong>Cleared</strong> or <strong>Hold for Action</strong> determinations.</p>
-                        <div class="card-meta">FIXED-FEE OR MILESTONE &middot; SCOPED BY WBS</div>
+                        <span class="step-num">Tier 02 / Full Gate &amp; ICE</span>
+                        <h3>Capital-Gate &amp; Federal ICE Package</h3>
+                        <p>Delivers coupled schedule-cost confidence (<code>P50 / P80 / P90</code>), BOE traceability, reserve attribution, and minimum-intervention cures aligned with federal standards.</p>
+                        <div class="card-meta">FIXED-FEE OR MILESTONE &middot; SCOPED BY WBS &amp; URGENCY</div>
                     </div>
                     <div class="card">
-                        <span class="step-num">Tier 3 / Full Scope</span>
-                        <h3>Full Constructability / ICE</h3>
-                        <p>Multi-discipline constructability review or DOE 413.3 Independent Cost Estimate with BOE traceability, reserve attribution, and minimum-intervention cures.</p>
-                        <div class="card-meta">SCOPED BY WBS &amp; URGENCY &middot; UNDER NDA</div>
+                        <span class="step-num">Tier 03 / Program Retainer</span>
+                        <h3>Multi-Gate &amp; Commissioning Retainer</h3>
+                        <p>Supports recurring capital gates, rolling baseline re-audits, outage stress checks, and hands-on startup/commissioning readiness across multi-asset portfolios.</p>
+                        <div class="card-meta">COMMITTED RETAINER &middot; DEFINED SCOPE ALLOWANCE</div>
                     </div>
                 </div>
-                <p style="margin-top:20px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);letter-spacing:0.04em;">
-                    Multi-gate, constructability, and commissioning retainers are scoped separately by portfolio. Exact fee quotes are issued under NDA following intake.
+            </div>
+        </section>
+
+
+        <section id="subscriptions">
+            <div class="container">
+                <span class="section-label">04B / Intelligence Subscriptions &amp; Underwriting Packages</span>
+                <h2 class="section-title">Delta-only underwriting intelligence. No raw archive dumps.</h2>
+                <p class="section-desc">
+                    Watermark-protected, single-firm-seat PDF briefs drawn from EMX&rsquo;s audited December 19, 2026 EPC Intelligence Spine (1,256 linked projects, 229,448 FERC Form 1 records across 615 utilities, 8,292 SEC EDGAR filings, 245 federal EPC awards, 3,285 TxDOT contracts, and 29 regulatory outcome PDFs). Subscriptions contain <strong>no raw database dumps</strong> and <strong>no proprietary model equations</strong>.
                 </p>
+                <div class="subs-grid">
+                    <div class="subs-card">
+                        <span class="step-num">Tier A / Monthly Intel Brief</span>
+                        <h3>EMX Capital-Gate Radar</h3>
+                        <div class="subs-price">$950/mo</div>
+                        <div class="subs-cadence">$9,500/yr billed annually &middot; single-firm seat</div>
+                        <ul class="subs-list">
+                            <li>6&ndash;8 page monochrome executive PDF covering strictly the last 30 days&rsquo; delta</li>
+                            <li>New SEC loss provisions, impairments &amp; COD slip disclosures</li>
+                            <li>Major federal contract modification spikes &amp; TxDOT bid-vs-estimate shifts</li>
+                            <li>One rotating regulatory prudency / outcome case study per issue</li>
+                            <li>Watermarked single-firm-seat PDF; no raw DB dumps or model equations</li>
+                        </ul>
+                        <a class="subs-cta" href="mailto:deployment@electronmotive.com?subject=EMX%20Capital-Gate%20Radar%20Subscription">Subscribe via Email</a>
+                    </div>
+                    <div class="subs-card featured">
+                        <span class="step-num">Tier B / Quarterly Pack + Live Readout</span>
+                        <h3>EMX Underwriting Desk</h3>
+                        <div class="subs-price">$4,000/qtr</div>
+                        <div class="subs-cadence">$14,500/yr billed annually &middot; single-firm seat</div>
+                        <ul class="subs-list">
+                            <li>Everything in EMX Capital-Gate Radar (12 monthly delta briefs annually)</li>
+                            <li>Quarterly rotating sector deep dive: Nuclear/SMR, BTM Gas/Turbines, Transmission/Grid, or Heavy Civil</li>
+                            <li>One 45-minute live underwriting Q&amp;A briefing each quarter</li>
+                            <li>Peer-calibrated overrun, modification &amp; schedule-variance synthesis</li>
+                            <li>Watermarked single-firm-seat PDFs; no raw DB dumps or model equations</li>
+                        </ul>
+                        <a class="subs-cta" href="mailto:deployment@electronmotive.com?subject=EMX%20Underwriting%20Desk%20Subscription">Request Desk Briefing</a>
+                    </div>
+                    <div class="subs-card">
+                        <span class="step-num">Tier C / Project-Scoped Fixed Fee</span>
+                        <h3>Deal-Specific Underwriting Package</h3>
+                        <div class="subs-price">$15,000&ndash;$35,000</div>
+                        <div class="subs-cadence">Per project &middot; FFP scope &middot; rapid turnaround</div>
+                        <ul class="subs-list">
+                            <li>Dedicated Capital-Gate or schedule-integrity diagnostic scoped to your live deal</li>
+                            <li>Targeted baseline fragility, logic-tie &amp; long-lead procurement risk audit</li>
+                            <li>Calibrated against verified EPC, utility, federal &amp; regulatory benchmarks</li>
+                            <li>Executive underwriting memo aligned to DOE O 413.3C / GAO-20-195G / DCMA 14-point</li>
+                            <li>Proprietary scoring mechanics &amp; raw corpora remain strictly internal</li>
+                        </ul>
+                        <a class="subs-cta" href="mailto:deployment@electronmotive.com?subject=EMX%20Deal-Specific%20Underwriting%20Package">Scope a Live Deal</a>
+                    </div>
+                </div>
+                <div class="subs-note">
+                    <span><strong>Anonymized .xer Exchange Credit:</strong> Firms contributing scrubbed native <code>.xer</code> schedules under the EMX Anonymized XER Exchange Addendum qualify for <strong>15&ndash;20% off</strong> annual Radar subscriptions.</span>
+                    <span class="subs-note-meta">Inquiries: <a href="mailto:deployment@electronmotive.com" style="color: var(--text-primary); text-decoration: none;">deployment@electronmotive.com</a></span>
+                </div>
             </div>
         </section>
 
         <section id="intake">
             <div class="container">
                 <span class="section-label">05 / Engagement &amp; Qualification</span>
-                <h2 class="section-title">Start With a Critical Path, Constructability &amp; Gate Diagnostic</h2>
+                <h2 class="section-title">Start With a Critical Path &amp; Gate Diagnostic</h2>
                 <p class="section-desc">
                     Based on the Texas Gulf Coast, Electron Motive X LLC supports federal program offices, institutional lenders, owners, and EPC leadership ahead of major capital commitments. Detailed Statement of Qualifications (SOQ) and executive execution credentials are provided upon NDA or direct institutional request.
                 </p>
@@ -1011,12 +1463,12 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
                     <table class="emx-table">
                         <tbody>
                             <tr>
-                                <td><strong>Critical Path &amp; Constructability Diagnostic</strong></td>
-                                <td>Rapid schedule logic, erection-sequence, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
+                                <td><strong>Critical Path Startup Diagnostic</strong></td>
+                                <td>7-day rapid schedule logic, float-cliff, and readiness audit for active builds or pre-FID packages.</td>
                             </tr>
                             <tr>
-                                <td><strong>Full Capital-Gate, Constructability &amp; Federal ICE Package</strong></td>
-                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables, constructability cures, and reserve attribution in 5 business days.</td>
+                                <td><strong>Full Capital-Gate &amp; Federal ICE Package</strong></td>
+                                <td>Complete DOE O 413.3C / GAO-20-195G / DoD ICE dossier with P50/P80/P90 joint confidence tables and reserve attribution in 5 business days.</td>
                             </tr>
                             <tr>
                                 <td><strong>Federal Classifications</strong></td>
@@ -1169,5 +1621,3 @@ All colors, typography, layout, CSS variables, SVG convergence diagram, JSON-LD,
     </script>
 </body>
 </html>
-
-```
