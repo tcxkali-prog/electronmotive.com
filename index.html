@@ -263,9 +263,15 @@
             border-top: 1px solid var(--border-hairline);
             padding-top: 32px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 32px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
             text-align: left;
+        }
+        @media (max-width: 1060px) and (min-width: 901px) {
+            .proof-strip {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
         }
 
         .proof-stat {
@@ -1203,8 +1209,12 @@
                         <div class="proof-desc">Execution pedigree across EPC execution and plant O&amp;M</div>
                     </div>
                     <div>
-                        <div class="proof-stat">500<span>+</span></div>
-                        <div class="proof-desc">Historical project baselines backed by vetted real-world schedules and cost ledgers</div>
+                        <div class="proof-stat">1,250<span>+</span></div>
+                        <div class="proof-desc">Linked project records across baselines, cost ledgers, and public regulatory filings.</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat">249K<span>+</span></div>
+                        <div class="proof-desc">30+ years of direct-indexed public FERC, SEC, federal award, and DOT contract records, 100% audited.</div>
                     </div>
                     <div>
                         <div class="proof-stat">250<span>K</span></div>
