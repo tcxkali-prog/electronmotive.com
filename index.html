@@ -975,6 +975,166 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* Recent Signals Ledger */
+        .signal-ledger {
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+        }
+        .signal-ledger-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .signal-ledger-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-primary);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .signal-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-pill);
+            background-color: var(--bg-frosted);
+        }
+        .signal-row {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .signal-row:last-child {
+            border-bottom: none;
+        }
+        .signal-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .signal-dot-green,
+        .signal-dot-amber {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .signal-dot-green {
+            background-color: var(--accent-green);
+        }
+        .signal-dot-amber {
+            background-color: var(--accent-amber);
+        }
+        .signal-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .signal-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .signal-disclaimer {
+            padding: 12px 24px;
+            border-top: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.45;
+        }
+        .radar-offer-bar {
+            margin-top: 20px;
+            padding: 24px 28px;
+            background-color: var(--bg-frosted);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .radar-offer-copy {
+            max-width: 680px;
+        }
+        .radar-offer-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .radar-offer-headline {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .radar-offer-sub {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .radar-offer-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .radar-link-subtle {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 2px;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .radar-link-subtle:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+        @media (max-width: 780px) {
+            .signal-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .radar-offer-bar {
+                padding: 20px;
+            }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -1400,6 +1560,56 @@
         </section>
 
 
+        <section id="signals">
+            <div class="container">
+                <span class="section-label">04A / Recent Signals</span>
+                <h2 class="section-title">Verified public-record signals tracked by EMX.</h2>
+                <p class="section-desc">
+                    Five representative public-record signals illustrating the filtered delta format delivered to EMX Capital-Gate Radar subscribers.
+                </p>
+                <div class="signal-ledger" aria-label="Recent Public-Record EPC Signals">
+                    <div class="signal-ledger-header">
+                        <span class="signal-ledger-title">Public-Disclosure Signal Ledger &middot; Dec 19, 2026</span>
+                        <span class="signal-live-pill">Representative Sample &middot; Dec 2026</span>
+                    </div>
+                    <div class="signal-row">
+                        <div class="signal-tag"><span class="signal-dot-amber" aria-hidden="true"></span>LOSS PROVISION &middot; Q4 2026</div>
+                        <div class="signal-text">Public EPC contractor disclosed <strong>$196.5M</strong> accrued loss provision on active capital execution.</div>
+                    </div>
+                    <div class="signal-row">
+                        <div class="signal-tag"><span class="signal-dot-green" aria-hidden="true"></span>COD TIMELINE &middot; Q3 2026</div>
+                        <div class="signal-text">Regulated utility generation buildouts disclosed <strong>2029&ndash;2031</strong> commercial operation targets.</div>
+                    </div>
+                    <div class="signal-row">
+                        <div class="signal-tag"><span class="signal-dot-amber" aria-hidden="true"></span>CLAIM RULING &middot; Q1 2026</div>
+                        <div class="signal-text">Major EPC contractor disclosed <strong>$30.0M</strong> federal contract claim determination.</div>
+                    </div>
+                    <div class="signal-row">
+                        <div class="signal-tag"><span class="signal-dot-amber" aria-hidden="true"></span>MOD VELOCITY &middot; FEDERAL</div>
+                        <div class="signal-text">Single federal energy EPC award tracked at <strong>499 cumulative contract modifications</strong> against initial baseline.</div>
+                    </div>
+                    <div class="signal-row">
+                        <div class="signal-tag"><span class="signal-dot-green" aria-hidden="true"></span>PRUDENCY BENCHMARK &middot; STATE</div>
+                        <div class="signal-text">State commission prudence disallowance of <strong>$108.0M</strong> indexed for comparative underwriting calibration.</div>
+                    </div>
+                    <div class="signal-disclaimer">
+                        Factual public-disclosure event monitoring only. Not investment advice, credit rating, or security recommendation.
+                    </div>
+                </div>
+                <div class="radar-offer-bar">
+                    <div class="radar-offer-copy">
+                        <div class="radar-offer-kicker">EMX Capital-Gate Radar + Event-Driven Flash Alerts</div>
+                        <div class="radar-offer-headline">Receive material EPC risk alerts when disclosures hit &mdash; not noisy filing feeds.</div>
+                        <div class="radar-offer-sub">Filtered delta flash notes and the monthly Radar executive brief, calibrated against EMX&rsquo;s audited historical spine. Single-firm institutional license.</div>
+                    </div>
+                    <div class="radar-offer-actions">
+                        <a class="btn-primary" href="mailto:deployment@electronmotive.com?subject=EMX%20Capital-Gate%20Radar%20%26%20Alert%20Access">Request Radar Access</a>
+                        <a class="radar-link-subtle" href="#subscriptions">View Subscription Tiers &darr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="subscriptions">
             <div class="container">
                 <span class="section-label">04B / Intelligence Subscriptions &amp; Underwriting Packages</span>
@@ -1415,6 +1625,7 @@
                         <div class="subs-cadence">Institutional License &middot; single-firm seat</div>
                         <ul class="subs-list">
                             <li>6&ndash;8 page monochrome executive PDF covering strictly the last 30 days&rsquo; delta</li>
+                            <li>Event-driven filing flash alerts on material EPC risk disclosures</li>
                             <li>New SEC loss provisions, impairments &amp; COD slip disclosures</li>
                             <li>Major federal contract modification spikes &amp; state DOT bid-vs-estimate shifts</li>
                             <li>One rotating regulatory prudency / outcome case study per issue</li>
